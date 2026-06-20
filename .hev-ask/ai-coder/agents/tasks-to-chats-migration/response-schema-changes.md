@@ -1,0 +1,16 @@
+---
+id: "ai-coder/agents/tasks-to-chats-migration#response-schema-changes"
+title: "Tasks to Chats API Migration"
+heading: "Response schema changes"
+group: "Run AI Coding Agents in Coder"
+order: 807
+url: "/docs/ai-coder/agents/tasks-to-chats-migration#response-schema-changes"
+anchor: "response-schema-changes"
+terms: ["response","schema","changes","compares","workspace","centric","task","object","conversation","chat","mapping","fields","such","prompt","living","message","rather","level","field","display","name","title","status","different","enum","values","nullable","owner","notes","tasks","like","template","equivalent","because","agent","selects","templates","internally","lifecycle","managed"]
+hash: "11ba47615fdc2df3656ad3d98f8d8cdfda5517a2d71a64978ffacf441ceb554e"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"Task","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"Chat","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"id","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"initial_prompt","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"GET /chats/{chat}/messages","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"display_name","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"title","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"PATCH","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"status","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"current_state","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"workspace_id","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"null","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"workspace_status","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"template_id","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"owner_id","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"},{"kind":"code","literal":"name","chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes"}]
+sources: [{"chunkId":"ai-coder/agents/tasks-to-chats-migration#response-schema-changes","url":"/docs/ai-coder/agents/tasks-to-chats-migration#response-schema-changes","anchor":"response-schema-changes"}]
+---
+
+Compares the workspace-centric Task response object with the conversation-centric Chat object, mapping fields such as id, the prompt now living as a message rather than a top-level field, display name to title, status with different enum values, a nullable workspace id, and owner id. It notes Tasks fields like template id and workspace status that have no Chat equivalent because the agent selects templates internally and the workspace lifecycle is managed separately.

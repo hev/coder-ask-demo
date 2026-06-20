@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdktemplate"
+title: "Schemas"
+heading: "codersdk.Template"
+group: "Reference"
+order: 1709
+url: "/docs/reference/api/schemas#codersdktemplate"
+anchor: "codersdktemplate"
+terms: ["codersdk","template","schema","describing","object","coder","public","active","user","count","version","activity","bump","allow","autostart","autostop","cancel","workspace","jobs","requirement","build","time","stats","cors","behavior","created","name","default","deleted","deprecated","deprecation","message","description","disable","module","cache","display","failure","icon","port"]
+hash: "73457da4151a42a7a3c4f05fba92ed758ec72069a79dd7931c3d267ae460e93c"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"active_user_count","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"active_version_id","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"activity_bump_ms","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"allow_user_autostart","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"allow_user_autostop","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"allow_user_cancel_workspace_jobs","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"autostart_requirement","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"autostop_requirement","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"build_time_stats","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"cors_behavior","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"created_at","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"created_by_id","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"created_by_name","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"default_ttl_ms","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"deleted","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"deprecated","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"deprecation_message","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"description","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"disable_module_cache","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"display_name","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"failure_ttl_ms","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"icon","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"id","chunkId":"reference/api/schemas#codersdktemplate"},{"kind":"code","literal":"max_port_share_level","chunkId":"reference/api/schemas#codersdktemplate"}]
+sources: [{"chunkId":"reference/api/schemas#codersdktemplate","url":"/docs/reference/api/schemas#codersdktemplate","anchor":"codersdktemplate"}]
+---
+
+Schema describing the template object in the Coder SDK / public API.

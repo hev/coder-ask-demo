@@ -1,0 +1,16 @@
+---
+id: "admin/templates/extending-templates/parameters#types"
+title: "Build Parameters"
+heading: "Types"
+group: "Administration"
+order: 466
+url: "/docs/admin/templates/extending-templates/parameters#types"
+anchor: "types"
+terms: ["types","lists","supported","parameter","string","bool","number","list","strings","explains","defaults","json","encoded","array","notes","shell","quoting","difficulties","overriding","value","recommending","yaml","rich","file","simpler","alternative","data","coder","security","groups","name","icon","type","description","select","appropriate","mutable","true","default","jsonencode"]
+hash: "aab35053f5cf490e6ccd0f04b652b2b6e49e54c80f57ff49ddb7ef445b257856"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"data \"coder_parameter\" \"security_groups\" {\n  name        = \"Security groups\"\n  icon        = \"/icon/aws.png\"\n  type        = \"list(string)\"\n  description = \"Select appropriate security groups.\"\n  mutable     = true\n  default = jsonencode([\n    \"Web Server Security Group\",\n    \"Database Security Group\",\n    \"Backend Security Group\"\n  ])\n}","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"\u003e --parameter \"\\\"security_groups=[\\\"\\\"DevOps Security Group\\\"\\\",\\\"\\\"Backend Security Group\\\"\\\"]\\\"\"\n\u003e","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"\u003e security_groups:\n\u003e   - DevOps Security Group\n\u003e   - Backend Security Group\n\u003e","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"string","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"bool","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"number","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"list(string)","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"--parameter \"parameter_name=parameter_value\"","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"parameter_value","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"--parameter","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"security_groups","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"coder create","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"code","literal":"--rich-parameter-file","chunkId":"admin/templates/extending-templates/parameters#types"},{"kind":"value","literal":"developer.hashicorp.com","chunkId":"admin/templates/extending-templates/parameters#types"}]
+sources: [{"chunkId":"admin/templates/extending-templates/parameters#types","url":"/docs/admin/templates/extending-templates/parameters#types","anchor":"types"}]
+---
+
+Lists the supported parameter types (string, bool, number, and list of strings), explains that list defaults use a JSON-encoded array, and notes the CSV/JSON/shell quoting difficulties of overriding a list value via the CLI, recommending a YAML rich-parameter file as a simpler alternative.

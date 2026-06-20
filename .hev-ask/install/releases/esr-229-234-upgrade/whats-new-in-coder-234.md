@@ -1,0 +1,16 @@
+---
+id: "install/releases/esr-229-234-upgrade#whats-new-in-coder-234"
+title: "Upgrading from ESR 2.29 to 2.34"
+heading: "What's New in Coder 2.34"
+group: "Install"
+order: 1079
+url: "/docs/install/releases/esr-229-234-upgrade#whats-new-in-coder-234"
+anchor: "whats-new-in-coder-234"
+terms: ["coder","highlights","agents","native","centrally","controlled","long","term","replacement","deprecated","tasks","expanded","gateway","governance","layer","stronger","agent","firewall","service","accounts","integrated","across","product","template","prebuild","user","secret","improvements","numerous","security","networking","controls","operational","scaling","enhancements","dashboard","workflow","merge","strategy","access"]
+hash: "c02681af9ed457be7058fbd959225d4a1e9f110177280f6a763815bc14425d5a"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"coder_env","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"merge_strategy","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"CODER_ACCESS_URL","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"HTTPRoute","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"dbpurge","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"chatd","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"coder_build_info","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"coder create --no-wait","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"coder logs","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"coder login token","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"coder support bundle","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"code","literal":"coder groups list -o json","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"value","literal":"2.34","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"value","literal":"v2.32","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"value","literal":"v2.33","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"},{"kind":"value","literal":"2.29","chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234"}]
+sources: [{"chunkId":"install/releases/esr-229-234-upgrade#whats-new-in-coder-234","url":"/docs/install/releases/esr-229-234-upgrade#whats-new-in-coder-234","anchor":"whats-new-in-coder-234"}]
+---
+
+Highlights what is new in 2.34: Coder Agents as the native, centrally controlled long-term replacement for the now-deprecated Coder Tasks; an expanded AI Gateway and AI Governance layer; a stronger Agent Firewall; service accounts integrated across the product; template, prebuild, and user-secret improvements; numerous security and networking controls; operational and scaling enhancements; and CLI and dashboard workflow improvements.

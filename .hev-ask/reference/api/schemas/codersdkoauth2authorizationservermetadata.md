@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdkoauth2authorizationservermetadata"
+title: "Schemas"
+heading: "codersdk.OAuth2AuthorizationServerMetadata"
+group: "Reference"
+order: 1597
+url: "/docs/reference/api/schemas#codersdkoauth2authorizationservermetadata"
+anchor: "codersdkoauth2authorizationservermetadata"
+terms: ["codersdk","oauth2authorizationservermetadata","schema","describing","auth2","authorization","server","metadata","object","coder","public","endpoint","code","challenge","methods","supported","grant","types","issuer","registration","response","revocation","scopes","token","auth","oauth2pkcecodechallengemethod","oauth2providergranttype","oauth2providerresponsetype","oauth2tokenendpointauthmethod","authorizationendpoint","string","codechallengemethodssupported","s256","granttypessupported","authorizationcode","registrationendpoint","responsetypessupported","revocationendpoint","scopessupported","tokenendpoint"]
+hash: "4fbedb3153d06245a6cc17b1321ba65e17a2c68658b00042f3c8c29bb170083b"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"authorization_endpoint","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"code_challenge_methods_supported","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"grant_types_supported","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"issuer","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"registration_endpoint","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"response_types_supported","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"revocation_endpoint","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"scopes_supported","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"token_endpoint","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"code","literal":"token_endpoint_auth_methods_supported","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"value","literal":"codersdk.OAuth2AuthorizationServerMetadata","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"value","literal":"codersdk.OAuth2PKCECodeChallengeMethod","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"value","literal":"codersdk.OAuth2ProviderGrantType","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"value","literal":"codersdk.OAuth2ProviderResponseType","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"},{"kind":"value","literal":"codersdk.OAuth2TokenEndpointAuthMethod","chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata"}]
+sources: [{"chunkId":"reference/api/schemas#codersdkoauth2authorizationservermetadata","url":"/docs/reference/api/schemas#codersdkoauth2authorizationservermetadata","anchor":"codersdkoauth2authorizationservermetadata"}]
+---
+
+Schema describing the o auth2 authorization server metadata object in the Coder SDK / public API.

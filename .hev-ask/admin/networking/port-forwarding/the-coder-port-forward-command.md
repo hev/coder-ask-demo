@@ -1,0 +1,16 @@
+---
+id: "admin/networking/port-forwarding#the-coder-port-forward-command"
+title: "Port Forwarding"
+heading: "The coder port-forward command"
+group: "Administration"
+order: 295
+url: "/docs/admin/networking/port-forwarding#the-coder-port-forward-command"
+anchor: "the-coder-port-forward-command"
+terms: ["coder","port","forward","command","documents","forwarding","ports","workspace","local","including","supported","syntax","single","optional","remote","comma","separated","lists","ranges","combinations","examples","multi","agent","workspaces","myworkspace","8000","8080","3000","9990","9999","port1","port2","start","help","accessed","locally","both","line","flags","given"]
+hash: "279d889ef1d142b89f9d26b66d41932f0896ab9b8df482ae6f94a7c8a0d007aa"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"coder port-forward myworkspace --tcp 8000:8080","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"coder port-forward myworkspace --tcp 3000,9990-9999","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"coder port-forward myworkspace.agent --tcp 3000,9990-9999","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"coder port-forward","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"--tcp","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"--udp","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"local_port[:remote_port]","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"local_port1,local_port2","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"start_port-end_port","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"8080","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"8000","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"3000","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"9990","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"9999","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"agent","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"},{"kind":"code","literal":"coder port-forward --help","chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command"}]
+sources: [{"chunkId":"admin/networking/port-forwarding#the-coder-port-forward-command","url":"/docs/admin/networking/port-forwarding#the-coder-port-forward-command","anchor":"the-coder-port-forward-command"}]
+---
+
+Documents the CLI port-forward command for forwarding TCP or UDP ports from a workspace to local ports, including the supported syntax for single ports with optional remote port, comma-separated lists, ranges, and combinations, with examples for single and multi-agent workspaces.

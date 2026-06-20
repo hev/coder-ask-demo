@@ -1,0 +1,16 @@
+---
+id: "reference/api/notifications#send-a-custom-notification"
+title: "Notifications"
+heading: "Send a custom notification"
+group: "Reference"
+order: 1346
+url: "/docs/reference/api/notifications#send-a-custom-notification"
+anchor: "send-a-custom-notification"
+terms: ["send","custom","notification","sends","title","message","system","users","forbidden","sending","these","example","request","curl","post","http","coder","server","8080","notifications","content","type","application","json","accept","session","token","string","detail","validations","field","body","section","codersdk","customnotificationrequest","tools","ietf","response","code","samples"]
+hash: "56c0642e0a85cf30816129752e555a9d5e880d1892fd220156d73ba81bc341d7"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X POST http://coder-server:8080/api/v2/notifications/custom \\\n  -H 'Content-Type: application/json' \\\n  -H 'Accept: application/json' \\\n  -H 'Coder-Session-Token: API_KEY'","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"code","literal":"{\n  \"content\": {\n    \"message\": \"string\",\n    \"title\": \"string\"\n  }\n}","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"code","literal":"{\n  \"detail\": \"string\",\n  \"message\": \"string\",\n  \"validations\": [\n    {\n      \"detail\": \"string\",\n      \"field\": \"string\"\n    }\n  ]\n}","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"code","literal":"POST /api/v2/notifications/custom","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"code","literal":"body","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"section-6","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"codersdk.CustomNotificationRequest","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"tools.ietf.org","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"section-6.3.5","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"section-6.5.1","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"codersdk.Response","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"section-6.5.3","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"section-6.6.1","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"6.3.5","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"6.5.1","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"6.5.3","chunkId":"reference/api/notifications#send-a-custom-notification"},{"kind":"value","literal":"6.6.1","chunkId":"reference/api/notifications#send-a-custom-notification"}]
+sources: [{"chunkId":"reference/api/notifications#send-a-custom-notification","url":"/docs/reference/api/notifications#send-a-custom-notification","anchor":"send-a-custom-notification"}]
+---
+
+Sends a custom notification with a title and message; system users are forbidden from sending these.

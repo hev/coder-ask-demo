@@ -1,0 +1,16 @@
+---
+id: "reference/api/authorization#convert-user-from-password-to-oauth-authentication"
+title: "Authorization"
+heading: "Convert user from password to oauth authentication"
+group: "Reference"
+order: 1169
+url: "/docs/reference/api/authorization#convert-user-from-password-to-oauth-authentication"
+anchor: "convert-user-from-password-to-oauth-authentication"
+terms: ["convert","user","password","oauth","authentication","documents","endpoint","converts","account","login","type","example","request","curl","post","http","coder","server","8080","users","content","application","json","accept","session","token","string","expires","2019","24t14","state","a169451c","8525","4352","b8ca","070dd449a1a5","body","section","codersdk","convertloginrequest"]
+hash: "e67494b31c4f685b719cc0aea13ee3cc13285356828c20b6d2070e8e05fb23da"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X POST http://coder-server:8080/api/v2/users/{user}/convert-login \\\n  -H 'Content-Type: application/json' \\\n  -H 'Accept: application/json' \\\n  -H 'Coder-Session-Token: API_KEY'","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"code","literal":"{\n  \"password\": \"string\",\n  \"to_type\": \"\"\n}","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"code","literal":"{\n  \"expires_at\": \"2019-08-24T14:15:22Z\",\n  \"state_string\": \"string\",\n  \"to_type\": \"\",\n  \"user_id\": \"a169451c-8525-4352-b8ca-070dd449a1a5\"\n}","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"code","literal":"POST /api/v2/users/{user}/convert-login","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"code","literal":"user","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"code","literal":"body","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"value","literal":"section-6","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"value","literal":"codersdk.ConvertLoginRequest","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"value","literal":"tools.ietf.org","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"value","literal":"section-6.3.2","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"value","literal":"codersdk.OAuthConversionResponse","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"},{"kind":"value","literal":"6.3.2","chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication"}]
+sources: [{"chunkId":"reference/api/authorization#convert-user-from-password-to-oauth-authentication","url":"/docs/reference/api/authorization#convert-user-from-password-to-oauth-authentication","anchor":"convert-user-from-password-to-oauth-authentication"}]
+---
+
+Documents the endpoint that converts a user account from password authentication to an OAuth login type.

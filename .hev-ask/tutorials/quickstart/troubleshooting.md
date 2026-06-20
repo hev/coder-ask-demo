@@ -1,0 +1,16 @@
+---
+id: "tutorials/quickstart#troubleshooting"
+title: "Quickstart"
+heading: "Troubleshooting"
+group: "About"
+order: 2675
+url: "/docs/tutorials/quickstart#troubleshooting"
+anchor: "troubleshooting"
+terms: ["troubleshooting","troubleshoots","common","quickstart","problems","workspace","failing","because","docker","daemon","running","platform","steps","install","start","runtime","server","another","process","already","uses","port","3000","find","stop","error","pinging","cannot","connect","unix","sock","brew","colima","curl","https","sudo","systemctl","usermod","user","newgrp"]
+hash: "6a051862d9053f98a27962299013306f4c408f66c1480f6835b910d13deecfb8"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"Error: Error pinging Docker server: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"brew install colima docker","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"colima start","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"docker ps","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"curl -sSL https://get.docker.com | sh","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"sudo systemctl start docker","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"sudo usermod -aG docker $USER\n   newgrp docker","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"$ groups\n   docker sudo users","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"Encountered an error running \"coder server\", see \"coder server --help\" for more information\nerror: configure http(s): listen tcp 127.0.0.1:3000: bind: address already in use","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"sudo systemctl stop coder","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"coder server","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"lsof -i :3000","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"kill \u003cPID\u003e","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"kill -9 \u003cPID\u003e","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"Get-NetTCPConnection -LocalPort 3000 | Select-Object OwningProcess","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"Stop-Process -Id \u003cPID\u003e","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"code","literal":"docker","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"value","literal":"brew.sh","chunkId":"tutorials/quickstart#troubleshooting"},{"kind":"value","literal":"podman-desktop.io","chunkId":"tutorials/quickstart#troubleshooting"}]
+sources: [{"chunkId":"tutorials/quickstart#troubleshooting","url":"/docs/tutorials/quickstart#troubleshooting","anchor":"troubleshooting"}]
+---
+
+Troubleshoots two common quickstart problems: a workspace failing because the Docker daemon isn't running (with per-platform steps to install and start a runtime) and the server failing because another process already uses port 3000 (with per-platform steps to find and stop it).

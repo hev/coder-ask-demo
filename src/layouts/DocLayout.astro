@@ -1,0 +1,232 @@
+---
+import SearchOverlay from '@hevmind/ask/components/SearchOverlay.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+const docs = await getCollection('docs');
+const ORDER = [
+  'About',
+  'Install',
+  'User Guides',
+  'Administration',
+  'Run AI Coding Agents in Coder',
+  'Tutorials',
+  'Reference',
+];
+const rank = (g: string) => {
+  const i = ORDER.indexOf(g);
+  return i < 0 ? ORDER.length : i;
+};
+const groups = new Map<string, { slug: string; title: string; order: number }[]>();
+for (const d of docs) {
+  const g = d.data.group ?? 'Reference';
+  if (!groups.has(g)) groups.set(g, []);
+  groups.get(g)!.push({ slug: d.id, title: d.data.title, order: d.data.order ?? 9999 });
+}
+for (const items of groups.values()) items.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+const nav = [...groups.entries()].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Coder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- PostHog analytics -->
+    <script is:inline>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_rZbCMBpeYIhMWpZCWUycgO512oyAO9RxCFexuWCqVRv',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',defaults:'2025-05-24'})
+    </script>
+    <style is:global>
+      :root {
+        /* Coder brand (coder.com/brand): monochrome + vibrant violet accent. */
+        --ink: #18171a;        /* Cinder */
+        --dim: #6b6870;
+        --line: #eceaee;
+        --bg: #ffffff;
+        --sidebar: #fbf8f8;    /* Linen */
+        --code-bg: #f8f2f1;    /* Shell */
+        --violet: #7511e2;
+        --violet-dark: #5e0fb6;
+        --sans: 'Inter', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        --mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+        /* hev ask overlay theme hooks — light, Coder palette (border/hover are
+           auto-derived from --ink, so they adapt to the white background). */
+        --paper: #ffffff;
+        --muted: #6b6870;
+        --signal: #7511e2;
+        --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-padding-top: 5rem; background: var(--bg); color-scheme: light; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+
+      /* Demo banner — makes clear this is a hev ask showcase, not official Coder docs */
+      .demo-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+                     gap: .35rem .9rem; background: var(--ink); color: #cfc9d6;
+                     font-size: .82rem; line-height: 1.4; padding: .5rem 1rem;
+                     border-bottom: 1px solid #000; }
+      .demo-banner .badge { background: var(--violet); color: #fff; font-weight: 700;
+                            font-family: var(--mono); font-size: .66rem; letter-spacing: .06em;
+                            padding: .12rem .45rem; border-radius: 4px; }
+      .demo-banner strong { color: #fff; }
+      .demo-banner .links { display: inline-flex; gap: 1rem; }
+      .demo-banner a { color: #c9a6f5; text-decoration: none; white-space: nowrap; }
+      .demo-banner a:hover { text-decoration: underline; }
+      @media (max-width: 640px) { .demo-banner .links { width: 100%; justify-content: center; } }
+
+      /* Navbar */
+      .nav { display: flex; align-items: center; gap: 1.25rem; padding: 0 1.25rem; height: 60px;
+             border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,.92);
+             backdrop-filter: saturate(150%) blur(6px); z-index: 20; }
+      .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; }
+      .brand img { height: 26px; width: auto; display: block; }
+      .nav .links { display: flex; gap: 1.1rem; }
+      .nav .links a { color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; }
+      .nav .links a:hover { color: var(--violet); }
+      .nav .ver { font-family: var(--mono); font-size: .78rem; color: var(--violet); border: 1px solid var(--line);
+                  border-radius: 999px; padding: .15rem .55rem; }
+      .nav .spacer { margin-left: auto; }
+      .nav .search { display: flex; align-items: center; gap: .55rem; background: var(--bg); color: var(--dim);
+                     border: 1px solid var(--line); border-radius: 8px; padding: .42rem .7rem; cursor: pointer;
+                     font: inherit; font-size: .88rem; box-shadow: 0 1px 2px rgba(24,23,26,.04); }
+      .nav .search:hover { border-color: var(--violet); color: var(--ink); }
+      .nav .search kbd { font-family: var(--mono); font-size: .72rem; border: 1px solid var(--line);
+                         border-radius: 5px; padding: 1px 5px; }
+      .nav .demo { font-size: .72rem; color: #fff; background: var(--violet); border-radius: 999px; padding: .15rem .55rem; }
+
+      .wrap { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 2.5rem;
+              max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+      /* Sidebar — collapsible groups (458 pages; Reference alone is ~200) */
+      nav.side { font-size: .9rem; position: sticky; top: 4.5rem; align-self: start;
+                 max-height: calc(100vh - 6rem); overflow: auto; padding-right: .5rem; }
+      nav.side details { margin-bottom: .15rem; }
+      nav.side summary { color: var(--ink); font-family: var(--mono); font-size: .76rem; font-weight: 700;
+                         letter-spacing: .01em; margin: .9rem 0 .35rem; cursor: pointer; list-style: none;
+                         display: flex; align-items: center; gap: .4rem; }
+      nav.side summary::-webkit-details-marker { display: none; }
+      nav.side summary::before { content: '▸'; color: var(--dim); font-size: .7rem; transition: transform .15s; }
+      nav.side details[open] > summary::before { transform: rotate(90deg); }
+      nav.side ul { list-style: none; margin: 0 0 .4rem; padding: 0; border-left: 1px solid var(--line); }
+      nav.side a { display: block; color: var(--dim); text-decoration: none; padding: .2rem 0 .2rem .8rem;
+                   margin-left: -1px; border-left: 2px solid transparent; }
+      nav.side a:hover { color: var(--ink); }
+      nav.side a[aria-current='page'] { color: var(--violet); font-weight: 600; border-left-color: var(--violet); }
+
+      /* Content */
+      main { min-width: 0; }
+      .crumb { color: var(--dim); font-size: .82rem; margin-bottom: .4rem; }
+      main h1 { font-family: var(--mono); font-size: 2rem; line-height: 1.2; color: var(--ink); margin: .1rem 0 1.2rem; letter-spacing: -.02em; }
+      article :is(h2, h3, h4) { font-family: var(--mono); color: var(--ink); scroll-margin-top: 5rem; letter-spacing: -.01em; }
+      article h2 { font-size: 1.4rem; margin-top: 2.2rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+      article h3 { font-size: 1.12rem; margin-top: 1.6rem; }
+      article a { color: var(--violet); text-decoration: none; }
+      article a:hover { text-decoration: underline; }
+      article p, article li { color: var(--ink); }
+      article pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; overflow: auto; font-size: .86rem; }
+      article code { background: var(--code-bg); padding: .12rem .35rem; border-radius: 4px; font-family: var(--mono); font-size: .85em; }
+      article pre code { background: none; padding: 0; }
+      article img, article svg, article video { max-width: 100%; border-radius: 6px; }
+      article table { border-collapse: collapse; width: 100%; font-size: .9rem; display: block; overflow-x: auto; }
+      article th, article td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; }
+      article blockquote { border-left: 3px solid var(--violet); margin: 1rem 0; padding: .2rem 1rem; color: var(--dim); background: var(--sidebar); }
+
+      /* Footer */
+      footer { border-top: 1px solid var(--line); background: var(--ink); color: #b8b3bf; }
+      footer .fwrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+      footer .note { font-size: .85rem; }
+      footer .note b { color: #fff; }
+      footer .lic { margin-left: auto; font-size: .8rem; color: #8f8a98; }
+      footer a { color: #c9a6f5; }
+
+      @media (max-width: 860px) {
+        .wrap { grid-template-columns: 1fr; }
+        nav.side { position: static; max-height: none; }
+        .nav .links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-banner">
+      <span class="badge">DEMO</span>
+      <span>
+        A showcase of <strong>hev ask</strong> — <strong>⌘K</strong> agentic search — running on
+        Coder's real docs. Unaffiliated with Coder; not the official documentation.
+      </span>
+      <span class="links">
+        <a href="https://coder.com/docs/" target="_blank" rel="noopener">Official Coder docs ↗</a>
+        <a href="https://hevask.com" target="_blank" rel="noopener">Add ask to your docs ↗</a>
+      </span>
+    </div>
+    <header class="nav">
+      <a class="brand" href="/docs/about">
+        <img src="/coder.png" alt="Coder" height="26" />
+      </a>
+      <div class="links">
+        <a href="/docs/about">Documentation</a>
+        <a href="/docs/install">Install</a>
+        <a href="/docs/ai-coder">AI Coder</a>
+        <a href="/docs/reference/api">API</a>
+      </div>
+      <span class="ver">v2.34.3</span>
+      <div class="spacer"></div>
+      <span class="demo">⌘K powered by hev ask</span>
+      <button class="search" data-hev-ask-open>
+        <span>Search the docs</span>
+        <kbd>⌘K</kbd>
+      </button>
+    </header>
+
+    <div class="wrap">
+      <nav class="side">
+        {nav.map(([g, items]) => {
+          const open = items.some((it) => current === `/docs/${it.slug}`);
+          return (
+            <details open={open || undefined}>
+              <summary>{g}</summary>
+              <ul>
+                {items.map((it) => (
+                  <li>
+                    <a href={`/docs/${it.slug}`} aria-current={current === `/docs/${it.slug}` ? 'page' : undefined}>{it.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </nav>
+      <main>
+        <div class="crumb">Documentation › {title}</div>
+        <h1>{title}</h1>
+        <article><slot /></article>
+      </main>
+    </div>
+
+    <footer>
+      <div class="fwrap">
+        <div class="note">
+          <b>Coder</b> — secure, self-hosted development environments for developers and their agents.
+        </div>
+        <div class="lic">
+          Demo · search by <a href="https://hevask.com">hev ask</a> · docs from
+          <a href="https://github.com/coder/coder" target="_blank" rel="noopener"> coder/coder</a>
+        </div>
+      </div>
+    </footer>
+
+    <SearchOverlay />
+  </body>
+</html>

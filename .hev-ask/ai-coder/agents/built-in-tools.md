@@ -1,0 +1,16 @@
+---
+id: "ai-coder/agents#built-in-tools"
+title: "Coder Agents"
+heading: "Built-in tools"
+group: "Run AI Coding Agents in Coder"
+order: 701
+url: "/docs/ai-coder/agents#built-in-tools"
+anchor: "built-in-tools"
+terms: ["built","tools","catalogs","agent","tool","grouped","purpose","workspace","file","process","execution","platform","templates","creation","orchestration","agents","plus","skill","search","computer","explains","restricted","root","chats","versus","plan","mode","provider","support","contents","gate","availability","list","read","template","create","start","propose","user","question"]
+hash: "e2aa98156761392f42866a3466895668df8c19972f90094c6584c188143577e6"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"list_templates","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"read_template","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"create_workspace","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"start_workspace","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"propose_plan","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"ask_user_question","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"read_file","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"write_file","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"edit_files","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"execute","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"process_output","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"process_list","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"process_signal","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"attach_file","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"spawn_agent","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"type=general","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"explore","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"wait_agent","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"message_agent","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"close_agent","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"type=computer_use","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"read_skill","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"read_skill_file","chunkId":"ai-coder/agents#built-in-tools"},{"kind":"code","literal":"web_search","chunkId":"ai-coder/agents#built-in-tools"}]
+sources: [{"chunkId":"ai-coder/agents#built-in-tools","url":"/docs/ai-coder/agents#built-in-tools","anchor":"built-in-tools"}]
+---
+
+Catalogs the agent's built-in tool set, grouped by purpose: workspace file/process/execution tools, platform tools for templates and workspace creation, orchestration tools for sub-agents, plus skill, web search, and computer-use tools. Explains which tools are restricted to root chats versus sub-agents and how plan mode, provider support, and workspace contents gate availability.

@@ -1,0 +1,16 @@
+---
+id: "reference/api/templates#get-previous-template-version-by-organization-template-and-name"
+title: "Templates"
+heading: "Get previous template version by organization, template, and name"
+group: "Reference"
+order: 1933
+url: "/docs/reference/api/templates#get-previous-template-version-by-organization-template-and-name"
+anchor: "get-previous-template-version-by-organization-template-and-name"
+terms: ["previous","template","version","organization","name","returns","immediately","preceding","named","within","example","request","curl","http","coder","server","8080","organizations","templates","templatename","versions","templateversionname","accept","application","json","session","token","section","tools","ietf","codersdk","templateversion","code","samples","apikey","parameters","type","required","description","path"]
+hash: "d36b3d68260fe69c5dd62d755fbeb44b13a341613163e45145997ab31ebdac67"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X GET http://coder-server:8080/api/v2/organizations/{organization}/templates/{templatename}/versions/{templateversionname}/previous \\\n  -H 'Accept: application/json' \\\n  -H 'Coder-Session-Token: API_KEY'","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"code","literal":"GET /api/v2/organizations/{organization}/templates/{templatename}/versions/{templateversionname}/previous","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"code","literal":"organization","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"code","literal":"templatename","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"code","literal":"templateversionname","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"section-6","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"tools.ietf.org","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"section-6.3.1","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"codersdk.TemplateVersion","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"section-6.3.5","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"6.3.1","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"},{"kind":"value","literal":"6.3.5","chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name"}]
+sources: [{"chunkId":"reference/api/templates#get-previous-template-version-by-organization-template-and-name","url":"/docs/reference/api/templates#get-previous-template-version-by-organization-template-and-name","anchor":"get-previous-template-version-by-organization-template-and-name"}]
+---
+
+Returns the template version immediately preceding the named version within an organization's template.

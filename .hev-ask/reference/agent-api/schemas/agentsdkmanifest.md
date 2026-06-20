@@ -1,0 +1,16 @@
+---
+id: "reference/agent-api/schemas#agentsdkmanifest"
+title: "Schemas"
+heading: "agentsdk.Manifest"
+group: "Reference"
+order: 1118
+url: "/docs/reference/agent-api/schemas#agentsdkmanifest"
+anchor: "agentsdkmanifest"
+terms: ["agentsdk","manifest","documents","agent","schema","describes","workspace","identity","apps","derp","environment","directory","metadata","startup","scripts","name","owner","auth","configs","vscode","port","proxy","derpmap","force","websockets","variables","motd","file","disable","direct","connections","codersdk","workspaceapp","tailcfg","workspaceagentmetadatadescription","workspaceagentscript","agentid","151321db","0713","473c"]
+hash: "06e8b6ac171eb5d69dd33f8ff23c994c74778a178724aa72732c53941e75087c"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"agent_id","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"agent_name","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"owner_name","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"workspace_id","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"workspace_name","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"git_auth_configs","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"vscode_port_proxy_uri","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"apps","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"derpmap","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"derp_force_websockets","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"environment_variables","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"directory","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"motd_file","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"disable_direct_connections","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"metadata","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"code","literal":"scripts","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"value","literal":"agentsdk.Manifest","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"value","literal":"codersdk.WorkspaceApp","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"value","literal":"tailcfg.DERPMap","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"value","literal":"codersdk.WorkspaceAgentMetadataDescription","chunkId":"reference/agent-api/schemas#agentsdkmanifest"},{"kind":"value","literal":"codersdk.WorkspaceAgentScript","chunkId":"reference/agent-api/schemas#agentsdkmanifest"}]
+sources: [{"chunkId":"reference/agent-api/schemas#agentsdkmanifest","url":"/docs/reference/agent-api/schemas#agentsdkmanifest","anchor":"agentsdkmanifest"}]
+---
+
+Documents the agent manifest schema, which describes the workspace agent's identity, apps, DERP map, environment, directory, metadata, and startup scripts.

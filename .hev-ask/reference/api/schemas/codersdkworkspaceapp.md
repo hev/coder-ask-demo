@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdkworkspaceapp"
+title: "Schemas"
+heading: "codersdk.WorkspaceApp"
+group: "Reference"
+order: 1825
+url: "/docs/reference/api/schemas#codersdkworkspaceapp"
+anchor: "codersdkworkspaceapp"
+terms: ["codersdk","workspaceapp","schema","describing","workspace","object","coder","public","command","display","name","external","group","health","healthcheck","hidden","icon","open","sharing","level","slug","statuses","subdomain","server","tooltip","authenticated","organization","owner","workspaceapphealth","string","displayname","true","disabled","interval","threshold","497f6eca","6276","4993","bfeb","53cbbbba6f08"]
+hash: "cb5bd26dc76ddc6508136a2faacfd7126724e3f870a263cb37b35735db10b1a5"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"command","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"display_name","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"external","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"group","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"health","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"healthcheck","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"hidden","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"icon","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"id","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"open_in","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"sharing_level","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"slug","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"statuses","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"subdomain","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"coder server","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"subdomain_name","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"tooltip","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"url","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"authenticated","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"organization","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"owner","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"code","literal":"public","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"value","literal":"codersdk.WorkspaceApp","chunkId":"reference/api/schemas#codersdkworkspaceapp"},{"kind":"value","literal":"codersdk.WorkspaceAppHealth","chunkId":"reference/api/schemas#codersdkworkspaceapp"}]
+sources: [{"chunkId":"reference/api/schemas#codersdkworkspaceapp","url":"/docs/reference/api/schemas#codersdkworkspaceapp","anchor":"codersdkworkspaceapp"}]
+---
+
+Schema describing the workspace app object in the Coder SDK / public API.

@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdktemplateuser"
+title: "Schemas"
+heading: "codersdk.TemplateUser"
+group: "Reference"
+order: 1725
+url: "/docs/reference/api/schemas#codersdktemplateuser"
+anchor: "codersdktemplateuser"
+terms: ["codersdk","templateuser","schema","describing","template","user","object","coder","public","avatar","created","email","seat","service","account","last","seen","login","type","name","organization","role","roles","status","theme","preference","userpreferencesettings","updated","username","admin","active","suspended","logintype","templaterole","avatarurl","http","example","createdat","2019","24t14"]
+hash: "b84450ab24dcde21cc02c1ab605374c36024f301f28bede3e38451c463a3a3cb"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"avatar_url","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"created_at","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"email","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"has_ai_seat","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"id","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"is_service_account","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"last_seen_at","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"login_type","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"name","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"organization_ids","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"role","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"roles","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"status","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"theme_preference","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"codersdk.UserPreferenceSettings","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"updated_at","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"username","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"admin","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"use","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"active","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"code","literal":"suspended","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"value","literal":"codersdk.TemplateUser","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"value","literal":"codersdk.LoginType","chunkId":"reference/api/schemas#codersdktemplateuser"},{"kind":"value","literal":"codersdk.TemplateRole","chunkId":"reference/api/schemas#codersdktemplateuser"}]
+sources: [{"chunkId":"reference/api/schemas#codersdktemplateuser","url":"/docs/reference/api/schemas#codersdktemplateuser","anchor":"codersdktemplateuser"}]
+---
+
+Schema describing the template user object in the Coder SDK / public API.

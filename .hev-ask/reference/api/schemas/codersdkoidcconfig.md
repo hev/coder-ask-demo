@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdkoidcconfig"
+title: "Schemas"
+heading: "codersdk.OIDCConfig"
+group: "Reference"
+order: 1614
+url: "/docs/reference/api/schemas#codersdkoidcconfig"
+anchor: "codersdkoidcconfig"
+terms: ["codersdk","oidcconfig","configuration","block","oidc","settings","coder","public","allow","signups","auth","params","auto","repair","links","client","cert","file","secret","email","domain","field","group","list","create","mapping","regex","filter","groups","icon","ignore","verified","user","info","access","token","issuer","name","organization","assign"]
+hash: "97af4cbb634909203a964364b2e049f0dddda5cabd2c7fb1274e445aa5764957"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"allow_signups","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"auth_url_params","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"auto_repair_links","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"client_cert_file","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"client_id","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"client_key_file","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"client_secret","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"email_domain","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"email_field","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"group_allow_list","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"group_auto_create","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"group_mapping","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"group_regex_filter","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"groups_field","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"icon_url","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"ignore_email_verified","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"ignore_user_info","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"access_token","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"issuer_url","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"name_field","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"organization_assign_default","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"organization_field","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"organization_mapping","chunkId":"reference/api/schemas#codersdkoidcconfig"},{"kind":"code","literal":"redirect_url","chunkId":"reference/api/schemas#codersdkoidcconfig"}]
+sources: [{"chunkId":"reference/api/schemas#codersdkoidcconfig","url":"/docs/reference/api/schemas#codersdkoidcconfig","anchor":"codersdkoidcconfig"}]
+---
+
+Configuration block for OIDC settings in the Coder SDK / public API.

@@ -1,0 +1,16 @@
+---
+id: "user-guides/workspace-access/port-forwarding#accessing-workspace-ports"
+title: "Port Forwarding"
+heading: "Accessing workspace ports"
+group: "User Guides"
+order: 2811
+url: "/docs/user-guides/workspace-access/port-forwarding#accessing-workspace-ports"
+anchor: "accessing-workspace-ports"
+terms: ["accessing","workspace","ports","describes","opening","arbitrary","port","dashboard","coder","also","auto","detects","apps","listening","covers","sharing","urls","owner","organization","authenticated","public","levels","shared","stay","pinned","template","maximum","level","limits","http","https","protocol","including","suffix","uses","33295","agent","user","example","33295s"]
+hash: "f0a16102393c978d4ccc6621423c30db57ccf9fbe4b3e9c0c170b3fc13d46ab5"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"# Uses HTTP\nhttps://33295--agent--workspace--user--apps.example.com/\n# Uses HTTPS\nhttps://33295s--agent--workspace--user--apps.example.com/","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"coder_app","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"owner","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"organization","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"authenticated","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"public","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"share","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"HTTP","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"code","literal":"HTTPS","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"value","literal":"raw.githubusercontent.com","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"value","literal":"v2.34.3","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"value","literal":"listeningports.png","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"value","literal":"registry.terraform.io","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"},{"kind":"value","literal":"annotatedports.png","chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports"}]
+sources: [{"chunkId":"user-guides/workspace-access/port-forwarding#accessing-workspace-ports","url":"/docs/user-guides/workspace-access/port-forwarding#accessing-workspace-ports","anchor":"accessing-workspace-ports"}]
+---
+
+Describes opening an arbitrary port from the dashboard, where Coder also auto-detects ports apps are listening on. Covers sharing ports as URLs at owner, organization, authenticated, or public levels, how shared ports stay pinned, how the template's maximum sharing level limits this, and how to set the HTTP or HTTPS protocol including via a URL suffix.

@@ -1,0 +1,2899 @@
+---
+version: 2
+generatedAt: "2026-06-20T13:40:14.831Z"
+contentHash: "738fbd2aa4d0897f54af03568bb890ea77a44357d2121ac4f3e92807656482c4"
+suggestions: ["How do I run an AI coding agent in a Coder workspace?","What do I need to install and start a Coder server?","How do I set up single sign-on with OIDC or GitHub?","How do I connect to my workspace from VS Code or JetBrains?","How do I write a template that gives workspaces a GPU or persists the home directory?"]
+---
+
+## Context
+
+Coder is an open-source platform for **self-hosted cloud development environments** — developer "workspaces" defined as code and run on your own infrastructure (Kubernetes, Docker, VMs, or the major clouds). A central **control plane** (`coderd`) manages users, templates, and workspaces; **provisioners** (`provisionerd`) run Terraform to build them; and a lightweight **agent** in each workspace brokers IDE, SSH, and port-forwarding connections over a Tailscale-based tunnel.
+
+The docs span six areas: **About** (what Coder is, contributing); **Install** (Linux/macOS/Windows, Docker, Kubernetes/Helm, OpenShift, the clouds, air-gapped, upgrades, release channels); **User Guides** (connecting via VS Code, JetBrains, SSH, web IDEs, Coder Desktop; port forwarding/sharing; workspace lifecycle, scheduling, dotfiles); **Administration** (users, authentication/SSO via OIDC/GitHub/SCIM/IdP sync, template authoring with Terraform, networking, monitoring, security, provisioners, infrastructure sizing); **Run AI Coding Agents in Coder** (Coder Tasks, the control-plane Agents chat/API, AI Gateway LLM proxy, Agent Firewall, MCP); and **Reference** (the auto-generated `coder` CLI command reference and the REST API endpoints + schemas). Many advanced features (audit logs, IdP sync, SCIM, custom roles, organizations, AI Governance) are Premium/Enterprise-gated. Users ask operationally — "how do I install/connect/configure/secure X", "what flag or command does Y", or by a specific CLI command or API type name.
+## Overview
+
+## About
+- About — `about`
+- Coder Agents — `about#coder-agents`
+- Coder Workspaces — `about#coder-workspaces`
+- How Coder works — `about#how-coder-works`
+- IDE support — `about#ide-support`
+- Learn more — `about#learn-more`
+- Pricing — `about#pricing`
+- What Coder is not — `about#what-coder-is-not`
+- Why Coder — `about#why-coder`
+- Why remote development — `about#why-remote-development`
+- AI Contribution Guidelines — `about/contributing/AI_CONTRIBUTING`
+- Disclosure — `about/contributing/AI_CONTRIBUTING#disclosure`
+- Human Ownership and Attribution — `about/contributing/AI_CONTRIBUTING#human-ownership-and-attribution`
+- Verification and Evidence — `about/contributing/AI_CONTRIBUTING#verification-and-evidence`
+- Why These Rules Exist — `about/contributing/AI_CONTRIBUTING#why-these-rules-exist`
+- Code of Conduct — `about/contributing/CODE_OF_CONDUCT`
+- Attribution — `about/contributing/CODE_OF_CONDUCT#attribution`
+- Enforcement — `about/contributing/CODE_OF_CONDUCT#enforcement`
+- Our Pledge — `about/contributing/CODE_OF_CONDUCT#our-pledge`
+- Our Responsibilities — `about/contributing/CODE_OF_CONDUCT#our-responsibilities`
+- Our Standards — `about/contributing/CODE_OF_CONDUCT#our-standards`
+- Scope — `about/contributing/CODE_OF_CONDUCT#scope`
+- Contributing — `about/contributing/CONTRIBUTING`
+- Development workflow — `about/contributing/CONTRIBUTING#development-workflow`
+- Pull Requests — `about/contributing/CONTRIBUTING#pull-requests`
+- Releases — `about/contributing/CONTRIBUTING#releases`
+- Requirements — `about/contributing/CONTRIBUTING#requirements`
+- Reviews — `about/contributing/CONTRIBUTING#reviews`
+- Styling — `about/contributing/CONTRIBUTING#styling`
+- Troubleshooting — `about/contributing/CONTRIBUTING#troubleshooting`
+- Security — `about/contributing/SECURITY`
+- Backend — `about/contributing/backend`
+- Platform Architecture — `about/contributing/backend#platform-architecture`
+- Quiz — `about/contributing/backend#quiz`
+- Recipes — `about/contributing/backend#recipes`
+- Repository Structure — `about/contributing/backend#repository-structure`
+- Tech Stack — `about/contributing/backend#tech-stack`
+- Testing — `about/contributing/backend#testing`
+- Documentation — `about/contributing/documentation`
+- General guidelines — `about/contributing/documentation#general-guidelines`
+- How to format text — `about/contributing/documentation#how-to-format-text`
+- Product-specific references — `about/contributing/documentation#product-specific-references`
+- Standardized spellings — `about/contributing/documentation#standardized-spellings`
+- Third-party references — `about/contributing/documentation#third-party-references`
+- Tools — `about/contributing/documentation#tools`
+- Frontend — `about/contributing/frontend`
+- Components and Modules — `about/contributing/frontend#components-and-modules`
+- Data Fetching — `about/contributing/frontend#data-fetching`
+- Forms — `about/contributing/frontend#forms`
+- Pages — `about/contributing/frontend#pages`
+- Routing — `about/contributing/frontend#routing`
+- Running the UI — `about/contributing/frontend#running-the-ui`
+- Structure — `about/contributing/frontend#structure`
+- Styling — `about/contributing/frontend#styling`
+- Tech Stack Overview — `about/contributing/frontend#tech-stack-overview`
+- Testing — `about/contributing/frontend#testing`
+- Modules — `about/contributing/modules`
+- Common issues and solutions — `about/contributing/modules#common-issues-and-solutions`
+- Contribute to existing modules — `about/contributing/modules#contribute-to-existing-modules`
+- Create your first module — `about/contributing/modules#create-your-first-module`
+- Get help — `about/contributing/modules#get-help`
+- Module best practices — `about/contributing/modules#module-best-practices`
+- Next steps — `about/contributing/modules#next-steps`
+- Prerequisites — `about/contributing/modules#prerequisites`
+- Setup your development environment — `about/contributing/modules#setup-your-development-environment`
+- Submit your contribution — `about/contributing/modules#submit-your-contribution`
+- Test your module — `about/contributing/modules#test-your-module`
+- Versioning — `about/contributing/modules#versioning`
+- What are Coder modules — `about/contributing/modules#what-are-coder-modules`
+- Templates — `about/contributing/templates`
+- Common issues and solutions — `about/contributing/templates#common-issues-and-solutions`
+- Contribute to existing templates — `about/contributing/templates#contribute-to-existing-templates`
+- Create your first template — `about/contributing/templates#create-your-first-template`
+- Get help — `about/contributing/templates#get-help`
+- Next steps — `about/contributing/templates#next-steps`
+- Prerequisites — `about/contributing/templates#prerequisites`
+- Setup your development environment — `about/contributing/templates#setup-your-development-environment`
+- Submit your contribution — `about/contributing/templates#submit-your-contribution`
+- Template best practices — `about/contributing/templates#template-best-practices`
+- Template examples — `about/contributing/templates#template-examples`
+- Test your template — `about/contributing/templates#test-your-template`
+- What are Coder templates — `about/contributing/templates#what-are-coder-templates`
+- Screenshots — `about/screenshots`
+- Administration — `about/screenshots#administration`
+- Log in — `about/screenshots#log-in`
+- Templates — `about/screenshots#templates`
+- Workspaces — `about/screenshots#workspaces`
+- Why use Coder — `about/why-coder`
+- Your first template — `start/first-template`
+- 1. Log in to Coder — `start/first-template#1-log-in-to-coder`
+- 2. Choose a starter template — `start/first-template#2-choose-a-starter-template`
+- 3. Create your template — `start/first-template#3-create-your-template`
+- 6. Modify your template — `start/first-template#6-modify-your-template`
+- Before you start — `start/first-template#before-you-start`
+- Next steps — `start/first-template#next-steps`
+- Creating your first coder workspace — `start/first-workspace`
+- 1. Create a workspace from your template through the GUI — `start/first-workspace#1-create-a-workspace-from-your-template-through-the-gui`
+- 2. Try out your new workspace — `start/first-workspace#2-try-out-your-new-workspace`
+- 3. Modify your workspace settings — `start/first-workspace#3-modify-your-workspace-settings`
+- Before you begin — `start/first-workspace#before-you-begin`
+- Next Steps — `start/first-workspace#next-steps`
+- Setting up a Coder deployment — `start/local-deploy`
+- Install Coder daemon — `start/local-deploy#install-coder-daemon`
+- Linux/macOS — `start/local-deploy#linuxmacos`
+- Next steps — `start/local-deploy#next-steps`
+- Start the server — `start/local-deploy#start-the-server`
+- Windows — `start/local-deploy#windows`
+- Support — `support`
+- Generate a Support Bundle — `support/support-bundle`
+- How do I generate a Support Bundle? — `support/support-bundle#how-do-i-generate-a-support-bundle`
+- What is a Support Bundle? — `support/support-bundle#what-is-a-support-bundle`
+- Quickstart — `tutorials/quickstart`
+- A 30-second metaphor for Coder — `tutorials/quickstart#a-30-second-metaphor-for-coder`
+- Prerequisites — `tutorials/quickstart#prerequisites`
+- Step 1: Install a container runtime — `tutorials/quickstart#step-1-install-a-container-runtime`
+- Step 2: Install and start Coder — `tutorials/quickstart#step-2-install-and-start-coder`
+- Step 3: Initial setup — `tutorials/quickstart#step-3-initial-setup`
+- Step 4: Create your first template and workspace — `tutorials/quickstart#step-4-create-your-first-template-and-workspace`
+- Step 5: Launch your workspace — `tutorials/quickstart#step-5-launch-your-workspace`
+- Step 6: Connect your IDE — `tutorials/quickstart#step-6-connect-your-ide`
+- Success! You're coding in Coder — `tutorials/quickstart#success-youre-coding-in-coder`
+- Troubleshooting — `tutorials/quickstart#troubleshooting`
+- What you'll do — `tutorials/quickstart#what-youll-do`
+## Administration
+- Administration — `admin`
+- What is an image, template, dev container, or workspace — `admin#what-is-an-image-template-dev-container-or-workspace`
+- External Authentication — `admin/external-auth`
+- Configuration — `admin/external-auth#configuration`
+- Custom scopes — `admin/external-auth#custom-scopes`
+- Git Authentication in Workspaces — `admin/external-auth#git-authentication-in-workspaces`
+- Git-provider specific env variables — `admin/external-auth#git-provider-specific-env-variables`
+- Multiple External Providers (Premium) — `admin/external-auth#multiple-external-providers-premium`
+- OAuth provider — `admin/external-auth#oauth-provider`
+- PKCE Support — `admin/external-auth#pkce-support`
+- Self-managed Git providers — `admin/external-auth#self-managed-git-providers`
+- Infrastructure — `admin/infrastructure`
+- Architecture — `admin/infrastructure#architecture`
+- Monitoring — `admin/infrastructure#monitoring`
+- Reference Architectures — `admin/infrastructure#reference-architectures`
+- Scale Tests — `admin/infrastructure#scale-tests`
+- Architecture — `admin/infrastructure/architecture`
+- Community and Premium editions — `admin/infrastructure/architecture#community-and-premium-editions`
+- Data Layer — `admin/infrastructure/architecture#data-layer`
+- Governance Layer — `admin/infrastructure/architecture#governance-layer`
+- Multi-Region Premium edition — `admin/infrastructure/architecture#multi-region-premium-edition`
+- Primary components — `admin/infrastructure/architecture#primary-components`
+- Service Bundling — `admin/infrastructure/architecture#service-bundling`
+- Scale Testing — `admin/infrastructure/scale-testing`
+- Available reference architectures — `admin/infrastructure/scale-testing#available-reference-architectures`
+- Hardware recommendation — `admin/infrastructure/scale-testing#hardware-recommendation`
+- Infrastructure and setup requirements — `admin/infrastructure/scale-testing#infrastructure-and-setup-requirements`
+- Methodology — `admin/infrastructure/scale-testing#methodology`
+- Traffic Projections — `admin/infrastructure/scale-testing#traffic-projections`
+- Scaling Utilities — `admin/infrastructure/scale-utility`
+- Autoscaling — `admin/infrastructure/scale-utility#autoscaling`
+- Recent scale tests — `admin/infrastructure/scale-utility#recent-scale-tests`
+- Scale testing template — `admin/infrastructure/scale-utility#scale-testing-template`
+- Scale testing utility — `admin/infrastructure/scale-utility#scale-testing-utility`
+- Troubleshooting — `admin/infrastructure/scale-utility#troubleshooting`
+- Validated Architectures — `admin/infrastructure/validated-architectures`
+- CVA Guidance — `admin/infrastructure/validated-architectures#cva-guidance`
+- General concepts — `admin/infrastructure/validated-architectures#general-concepts`
+- Kubernetes Infrastructure — `admin/infrastructure/validated-architectures#kubernetes-infrastructure`
+- Operational readiness — `admin/infrastructure/validated-architectures#operational-readiness`
+- PostgreSQL database — `admin/infrastructure/validated-architectures#postgresql-database`
+- Who is this document for? — `admin/infrastructure/validated-architectures#who-is-this-document-for`
+- Up to 10,000 Users — `admin/infrastructure/validated-architectures/10k-users`
+- Footnotes for AWS instance types — `admin/infrastructure/validated-architectures/10k-users#footnotes-for-aws-instance-types`
+- Hardware recommendations — `admin/infrastructure/validated-architectures/10k-users#hardware-recommendations`
+- Up to 1,000 Users — `admin/infrastructure/validated-architectures/1k-users`
+- Footnotes for AWS instance types — `admin/infrastructure/validated-architectures/1k-users#footnotes-for-aws-instance-types`
+- Hardware recommendations — `admin/infrastructure/validated-architectures/1k-users#hardware-recommendations`
+- Up to 2,000 Users — `admin/infrastructure/validated-architectures/2k-users`
+- Footnotes for AWS instance types — `admin/infrastructure/validated-architectures/2k-users#footnotes-for-aws-instance-types`
+- Hardware recommendations — `admin/infrastructure/validated-architectures/2k-users#hardware-recommendations`
+- Up to 3,000 Users — `admin/infrastructure/validated-architectures/3k-users`
+- Footnotes for AWS instance types — `admin/infrastructure/validated-architectures/3k-users#footnotes-for-aws-instance-types`
+- Hardware recommendations — `admin/infrastructure/validated-architectures/3k-users#hardware-recommendations`
+- Integrations — `admin/integrations`
+- Dev Containers — `admin/integrations/devcontainers`
+- Dev Containers Integration — `admin/integrations/devcontainers#dev-containers-integration`
+- Envbuilder — `admin/integrations/devcontainers#envbuilder`
+- Envbuilder — `admin/integrations/devcontainers/envbuilder`
+- Coder Envbuilder — `admin/integrations/devcontainers/envbuilder#coder-envbuilder`
+- Devcontainer Features — `admin/integrations/devcontainers/envbuilder#devcontainer-features`
+- Next steps — `admin/integrations/devcontainers/envbuilder#next-steps`
+- Prerequisites — `admin/integrations/devcontainers/envbuilder#prerequisites`
+- Add an Envbuilder template — `admin/integrations/devcontainers/envbuilder/add-envbuilder`
+- CLI — `admin/integrations/devcontainers/envbuilder/add-envbuilder#cli`
+- Dashboard — `admin/integrations/devcontainers/envbuilder/add-envbuilder#dashboard`
+- Dev container lifecycle scripts — `admin/integrations/devcontainers/envbuilder/add-envbuilder#dev-container-lifecycle-scripts`
+- Envbuilder Terraform provider — `admin/integrations/devcontainers/envbuilder/add-envbuilder#envbuilder-terraform-provider`
+- Example templates — `admin/integrations/devcontainers/envbuilder/add-envbuilder#example-templates`
+- Next steps — `admin/integrations/devcontainers/envbuilder/add-envbuilder#next-steps`
+- Registry — `admin/integrations/devcontainers/envbuilder/add-envbuilder#registry`
+- Releases and known issues — `admin/integrations/devcontainers/envbuilder/envbuilder-releases-known-issues`
+- Known issues — `admin/integrations/devcontainers/envbuilder/envbuilder-releases-known-issues#known-issues`
+- Release channels — `admin/integrations/devcontainers/envbuilder/envbuilder-releases-known-issues#release-channels`
+- Security and caching — `admin/integrations/devcontainers/envbuilder/envbuilder-security-caching`
+- Configure registry authentication — `admin/integrations/devcontainers/envbuilder/envbuilder-security-caching#configure-registry-authentication`
+- Layer and image caching — `admin/integrations/devcontainers/envbuilder/envbuilder-security-caching#layer-and-image-caching`
+- Next steps — `admin/integrations/devcontainers/envbuilder/envbuilder-security-caching#next-steps`
+- Dev Containers Integration — `admin/integrations/devcontainers/integration`
+- Attach Resources to Dev Containers — `admin/integrations/devcontainers/integration#attach-resources-to-dev-containers`
+- Complete Template Example — `admin/integrations/devcontainers/integration#complete-template-example`
+- Configuration Modes — `admin/integrations/devcontainers/integration#configuration-modes`
+- Configure Automatic Dev Container Startup — `admin/integrations/devcontainers/integration#configure-automatic-dev-container-startup`
+- Enable Dev Containers Integration — `admin/integrations/devcontainers/integration#enable-dev-containers-integration`
+- Environment Variables — `admin/integrations/devcontainers/integration#environment-variables`
+- Example Template — `admin/integrations/devcontainers/integration#example-template`
+- Install the Dev Containers CLI — `admin/integrations/devcontainers/integration#install-the-dev-containers-cli`
+- Next Steps — `admin/integrations/devcontainers/integration#next-steps`
+- Per-Container Customizations — `admin/integrations/devcontainers/integration#per-container-customizations`
+- DX Data Cloud — `admin/integrations/dx-data-cloud`
+- Contact your DX Customer Success Manager — `admin/integrations/dx-data-cloud#contact-your-dx-customer-success-manager`
+- Extract Your Coder User List — `admin/integrations/dx-data-cloud#extract-your-coder-user-list`
+- Related Resources — `admin/integrations/dx-data-cloud#related-resources`
+- Requirements — `admin/integrations/dx-data-cloud#requirements`
+- Island Secure Browser — `admin/integrations/island`
+- Advanced Data Loss Protection — `admin/integrations/island#advanced-data-loss-protection`
+- Application Awareness and Boundaries — `admin/integrations/island#application-awareness-and-boundaries`
+- Browser Activity Logging — `admin/integrations/island#browser-activity-logging`
+- General Configuration — `admin/integrations/island#general-configuration`
+- Identity-aware logins (SSO) — `admin/integrations/island#identity-aware-logins-sso`
+- JFrog Artifactory — `admin/integrations/jfrog-artifactory`
+- Air-Gapped Deployments — `admin/integrations/jfrog-artifactory#air-gapped-deployments`
+- Next Steps — `admin/integrations/jfrog-artifactory#next-steps`
+- Provisioner Authentication — `admin/integrations/jfrog-artifactory#provisioner-authentication`
+- Requirements — `admin/integrations/jfrog-artifactory#requirements`
+- Kubernetes Logging — `admin/integrations/kubernetes-logs`
+- Example logs — `admin/integrations/kubernetes-logs#example-logs`
+- How it works — `admin/integrations/kubernetes-logs#how-it-works`
+- Installation — `admin/integrations/kubernetes-logs#installation`
+- Additional Kubernetes Clusters — `admin/integrations/multiple-kube-clusters`
+- Option 1) Kubernetes contexts and kubeconfig — `admin/integrations/multiple-kube-clusters#option-1-kubernetes-contexts-and-kubeconfig`
+- Option 2) Kubernetes ServiceAccounts — `admin/integrations/multiple-kube-clusters#option-2-kubernetes-serviceaccounts`
+- OAuth2 Provider — `admin/integrations/oauth2-provider`
+- Callback URL schemes — `admin/integrations/oauth2-provider#callback-url-schemes`
+- Common Issues — `admin/integrations/oauth2-provider#common-issues`
+- Creating OAuth2 Applications — `admin/integrations/oauth2-provider#creating-oauth2-applications`
+- Discovery Endpoints — `admin/integrations/oauth2-provider#discovery-endpoints`
+- Enable OAuth2 Provider — `admin/integrations/oauth2-provider#enable-oauth2-provider`
+- Feedback — `admin/integrations/oauth2-provider#feedback`
+- Integration Patterns — `admin/integrations/oauth2-provider#integration-patterns`
+- Limitations — `admin/integrations/oauth2-provider#limitations`
+- Next Steps — `admin/integrations/oauth2-provider#next-steps`
+- Requirements — `admin/integrations/oauth2-provider#requirements`
+- Security Considerations — `admin/integrations/oauth2-provider#security-considerations`
+- Standards Compliance — `admin/integrations/oauth2-provider#standards-compliance`
+- Testing and Development — `admin/integrations/oauth2-provider#testing-and-development`
+- Token Management — `admin/integrations/oauth2-provider#token-management`
+- Provisioning with OpenTofu — `admin/integrations/opentofu`
+- Using a custom Terraform binary — `admin/integrations/opentofu#using-a-custom-terraform-binary`
+- DX PlatformX — `admin/integrations/platformx`
+- coder-platformx-events-middleware — `admin/integrations/platformx#coder-platformx-events-middleware`
+- Requirements — `admin/integrations/platformx#requirements`
+- Prometheus — `admin/integrations/prometheus`
+- Available metrics — `admin/integrations/prometheus#available-metrics`
+- Enable Prometheus metrics — `admin/integrations/prometheus#enable-prometheus-metrics`
+- Hashicorp Vault — `admin/integrations/vault`
+- The vault-github module — `admin/integrations/vault#the-vault-github-module`
+- Licensing — `admin/licensing`
+- Adding your license key — `admin/licensing#adding-your-license-key`
+- FAQ — `admin/licensing#faq`
+- Offline license validation — `admin/licensing#offline-license-validation`
+- Monitoring — `admin/monitoring`
+- Quick Start: Observability Helm Chart — `admin/monitoring#quick-start-observability-helm-chart`
+- Table of Contents — `admin/monitoring#table-of-contents`
+- Connection Logs — `admin/monitoring/connection-logs`
+- Browser Port Forwarding — `admin/monitoring/connection-logs#browser-port-forwarding`
+- Capturing/Exporting Connection Logs — `admin/monitoring/connection-logs#capturingexporting-connection-logs`
+- Data Retention — `admin/monitoring/connection-logs#data-retention`
+- How to Enable Connection Logs — `admin/monitoring/connection-logs#how-to-enable-connection-logs`
+- How to Filter Connection Logs — `admin/monitoring/connection-logs#how-to-filter-connection-logs`
+- SSH and IDE Sessions — `admin/monitoring/connection-logs#ssh-and-ide-sessions`
+- Workspace App Connections — `admin/monitoring/connection-logs#workspace-app-connections`
+- Health Check — `admin/monitoring/health-check`
+- Access URL — `admin/monitoring/health-check#access-url`
+- Database — `admin/monitoring/health-check#database`
+- DERP — `admin/monitoring/health-check#derp`
+- Websocket — `admin/monitoring/health-check#websocket`
+- Workspace Proxy — `admin/monitoring/health-check#workspace-proxy`
+- Logs — `admin/monitoring/logs`
+- coderd Logs — `admin/monitoring/logs#coderd-logs`
+- Kubernetes Event Logs — `admin/monitoring/logs#kubernetes-event-logs`
+- provisionerd Logs — `admin/monitoring/logs#provisionerd-logs`
+- Workspace Logs — `admin/monitoring/logs#workspace-logs`
+- Metrics — `admin/monitoring/metrics`
+- Setting up metrics — `admin/monitoring/metrics#setting-up-metrics`
+- Notifications — `admin/monitoring/notifications`
+- Configuration — `admin/monitoring/notifications#configuration`
+- Custom notifications — `admin/monitoring/notifications#custom-notifications`
+- Delivery Methods — `admin/monitoring/notifications#delivery-methods`
+- Delivery Preferences — `admin/monitoring/notifications#delivery-preferences`
+- Event Types — `admin/monitoring/notifications#event-types`
+- Internals — `admin/monitoring/notifications#internals`
+- SMTP (Email) — `admin/monitoring/notifications#smtp-email`
+- Stop sending notifications — `admin/monitoring/notifications#stop-sending-notifications`
+- Troubleshooting — `admin/monitoring/notifications#troubleshooting`
+- User Preferences — `admin/monitoring/notifications#user-preferences`
+- Webhook — `admin/monitoring/notifications#webhook`
+- Slack Notifications — `admin/monitoring/notifications/slack`
+- Build a Webserver to Receive Webhooks — `admin/monitoring/notifications/slack#build-a-webserver-to-receive-webhooks`
+- Create Slack Application — `admin/monitoring/notifications/slack#create-slack-application`
+- Enable Interactivity in Slack — `admin/monitoring/notifications/slack#enable-interactivity-in-slack`
+- Enable Webhook Integration in Coder — `admin/monitoring/notifications/slack#enable-webhook-integration-in-coder`
+- Requirements — `admin/monitoring/notifications/slack#requirements`
+- Microsoft Teams Notifications — `admin/monitoring/notifications/teams`
+- Build Teams Workflow — `admin/monitoring/notifications/teams#build-teams-workflow`
+- Enable Webhook Integration — `admin/monitoring/notifications/teams#enable-webhook-integration`
+- Limitations — `admin/monitoring/notifications/teams#limitations`
+- Requirements — `admin/monitoring/notifications/teams#requirements`
+- Networking — `admin/networking`
+- Browser-only connections — `admin/networking#browser-only-connections`
+- coder server — `admin/networking#coder-server`
+- External Network Access — `admin/networking#external-network-access`
+- Geo-distribution — `admin/networking#geo-distribution`
+- Latency — `admin/networking#latency`
+- Requirements — `admin/networking#requirements`
+- Up next — `admin/networking#up-next`
+- Web Apps — `admin/networking#web-apps`
+- High Availability — `admin/networking/high-availability`
+- Kubernetes — `admin/networking/high-availability#kubernetes`
+- Setup — `admin/networking/high-availability#setup`
+- Up next — `admin/networking/high-availability#up-next`
+- Port Forwarding — `admin/networking/port-forwarding`
+- Accessing workspace ports — `admin/networking/port-forwarding#accessing-workspace-ports`
+- Coder Desktop — `admin/networking/port-forwarding#coder-desktop`
+- Dashboard — `admin/networking/port-forwarding#dashboard`
+- SSH — `admin/networking/port-forwarding#ssh`
+- The coder port-forward command — `admin/networking/port-forwarding#the-coder-port-forward-command`
+- STUN and NAT — `admin/networking/stun`
+- Examples — `admin/networking/stun#examples`
+- Hard NAT — `admin/networking/stun#hard-nat`
+- Overview — `admin/networking/stun#overview`
+- Troubleshooting — `admin/networking/troubleshooting`
+- Common Problems with Direct Connections — `admin/networking/troubleshooting#common-problems-with-direct-connections`
+- Throughput — `admin/networking/troubleshooting#throughput`
+- Wildcard Access URL — `admin/networking/wildcard-access-url`
+- Configuration — `admin/networking/wildcard-access-url#configuration`
+- See also — `admin/networking/wildcard-access-url#see-also`
+- Template Configuration — `admin/networking/wildcard-access-url#template-configuration`
+- Troubleshooting — `admin/networking/wildcard-access-url#troubleshooting`
+- Why configure wildcard access URLs? — `admin/networking/wildcard-access-url#why-configure-wildcard-access-urls`
+- Workspace Proxies — `admin/networking/workspace-proxies`
+- Deploy a workspace proxy — `admin/networking/workspace-proxies#deploy-a-workspace-proxy`
+- Multiple workspace proxies — `admin/networking/workspace-proxies#multiple-workspace-proxies`
+- Observability — `admin/networking/workspace-proxies#observability`
+- Requirements — `admin/networking/workspace-proxies#requirements`
+- Step 1: Create the proxy — `admin/networking/workspace-proxies#step-1-create-the-proxy`
+- Step 2: Deploy the proxy — `admin/networking/workspace-proxies#step-2-deploy-the-proxy`
+- External Provisioners — `admin/provisioners`
+- Authentication — `admin/provisioners#authentication`
+- Disable built-in provisioners — `admin/provisioners#disable-built-in-provisioners`
+- Example: Running an external provisioner on a VM — `admin/provisioners#example-running-an-external-provisioner-on-a-vm`
+- Example: Running an external provisioner via Docker — `admin/provisioners#example-running-an-external-provisioner-via-docker`
+- Example: Running an external provisioner with Helm — `admin/provisioners#example-running-an-external-provisioner-with-helm`
+- Global PSK (Not Recommended) — `admin/provisioners#global-psk-not-recommended`
+- Next — `admin/provisioners#next`
+- Prometheus metrics — `admin/provisioners#prometheus-metrics`
+- Provisioner Tags — `admin/provisioners#provisioner-tags`
+- Scoped Key (Recommended) — `admin/provisioners#scoped-key-recommended`
+- Types of provisioners — `admin/provisioners#types-of-provisioners`
+- User Tokens — `admin/provisioners#user-tokens`
+- Manage Provisioner Jobs — `admin/provisioners/manage-provisioner-jobs`
+- How to find provisioner jobs — `admin/provisioners/manage-provisioner-jobs#how-to-find-provisioner-jobs`
+- Manage provisioner jobs from the dashboard — `admin/provisioners/manage-provisioner-jobs#manage-provisioner-jobs-from-the-dashboard`
+- Provisioner job status — `admin/provisioners/manage-provisioner-jobs#provisioner-job-status`
+- Troubleshoot provisioner jobs — `admin/provisioners/manage-provisioner-jobs#troubleshoot-provisioner-jobs`
+- When to cancel provisioner jobs — `admin/provisioners/manage-provisioner-jobs#when-to-cancel-provisioner-jobs`
+- Security — `admin/security`
+- Security Advisories — `admin/security#security-advisories`
+- API Tokens of deleted users not invalidated — `admin/security/0001_user_apikeys_invalidation`
+- Affected Versions — `admin/security/0001_user_apikeys_invalidation#affected-versions`
+- Details — `admin/security/0001_user_apikeys_invalidation#details`
+- Exploitability: HIGH — `admin/security/0001_user_apikeys_invalidation#exploitability-high`
+- Impact: HIGH — `admin/security/0001_user_apikeys_invalidation#impact-high`
+- Indications of Compromise — `admin/security/0001_user_apikeys_invalidation#indications-of-compromise`
+- Summary — `admin/security/0001_user_apikeys_invalidation#summary`
+- Audit Logs — `admin/security/audit-logs`
+- Capturing/Exporting Audit Logs — `admin/security/audit-logs#capturingexporting-audit-logs`
+- How to Enable Audit Logs — `admin/security/audit-logs#how-to-enable-audit-logs`
+- How to Filter Audit Logs — `admin/security/audit-logs#how-to-filter-audit-logs`
+- Purging Old Audit Logs — `admin/security/audit-logs#purging-old-audit-logs`
+- Tracked Events — `admin/security/audit-logs#tracked-events`
+- Database Encryption — `admin/security/database-encryption`
+- Deleting Encrypted Data — `admin/security/database-encryption#deleting-encrypted-data`
+- Disabling encryption — `admin/security/database-encryption#disabling-encryption`
+- Enabling encryption — `admin/security/database-encryption#enabling-encryption`
+- How it works — `admin/security/database-encryption#how-it-works`
+- Next steps — `admin/security/database-encryption#next-steps`
+- Rotating keys — `admin/security/database-encryption#rotating-keys`
+- Troubleshooting — `admin/security/database-encryption#troubleshooting`
+- Secrets — `admin/security/secrets`
+- Before you begin — `admin/security/secrets#before-you-begin`
+- Displaying Secrets — `admin/security/secrets#displaying-secrets`
+- Dynamic Secrets — `admin/security/secrets#dynamic-secrets`
+- Next steps — `admin/security/secrets#next-steps`
+- Secrets Management — `admin/security/secrets#secrets-management`
+- SSH Keys — `admin/security/secrets#ssh-keys`
+- User secrets (Beta) — `admin/security/secrets#user-secrets-beta`
+- Setup — `admin/setup`
+- Access URL — `admin/setup#access-url`
+- Address — `admin/setup#address`
+- Configuring Coder behind a proxy — `admin/setup#configuring-coder-behind-a-proxy`
+- Continue your setup with external authentication — `admin/setup#continue-your-setup-with-external-authentication`
+- PostgreSQL Database — `admin/setup#postgresql-database`
+- TLS and Reverse Proxy — `admin/setup#tls-and-reverse-proxy`
+- Up Next — `admin/setup#up-next`
+- Wildcard access URL — `admin/setup#wildcard-access-url`
+- Appearance — `admin/setup/appearance`
+- Announcement Banners — `admin/setup/appearance#announcement-banners`
+- Application Name — `admin/setup/appearance#application-name`
+- Logo URL — `admin/setup/appearance#logo-url`
+- OIDC Login Button Customization — `admin/setup/appearance#oidc-login-button-customization`
+- Support Links — `admin/setup/appearance#support-links`
+- Data Retention — `admin/setup/data-retention`
+- Best Practices — `admin/setup/data-retention#best-practices`
+- Configuration — `admin/setup/data-retention#configuration`
+- How Retention Works — `admin/setup/data-retention#how-retention-works`
+- Keeping Data Indefinitely — `admin/setup/data-retention#keeping-data-indefinitely`
+- Monitoring — `admin/setup/data-retention#monitoring`
+- Overview — `admin/setup/data-retention#overview`
+- Related Documentation — `admin/setup/data-retention#related-documentation`
+- Telemetry — `admin/setup/telemetry`
+- Security — `admin/setup/telemetry#security`
+- Toggling — `admin/setup/telemetry#toggling`
+- What we collect — `admin/setup/telemetry#what-we-collect`
+- Why we collect — `admin/setup/telemetry#why-we-collect`
+- Templates — `admin/templates`
+- Best Practices — `admin/templates#best-practices`
+- Extending templates — `admin/templates#extending-templates`
+- Learn the concepts — `admin/templates#learn-the-concepts`
+- Starter templates — `admin/templates#starter-templates`
+- Creating Templates — `admin/templates/creating-templates`
+- From a starter template — `admin/templates/creating-templates#from-a-starter-template`
+- From an existing template — `admin/templates/creating-templates#from-an-existing-template`
+- From scratch (advanced) — `admin/templates/creating-templates#from-scratch-advanced`
+- Extending Templates — `admin/templates/extending-templates`
+- code-server — `admin/templates/extending-templates#code-server`
+- Coder apps — `admin/templates/extending-templates#coder-apps`
+- Environment variables — `admin/templates/extending-templates#environment-variables`
+- Filebrowser — `admin/templates/extending-templates#filebrowser`
+- Resource persistence — `admin/templates/extending-templates#resource-persistence`
+- Running scripts on workspace lifecycle — `admin/templates/extending-templates#running-scripts-on-workspace-lifecycle`
+- Workspace agents — `admin/templates/extending-templates#workspace-agents`
+- Zed — `admin/templates/extending-templates#zed`
+- Agent Metadata — `admin/templates/extending-templates/agent-metadata`
+- Examples — `admin/templates/extending-templates/agent-metadata#examples`
+- Managing the database load — `admin/templates/extending-templates/agent-metadata#managing-the-database-load`
+- Next Steps — `admin/templates/extending-templates/agent-metadata#next-steps`
+- Useful utilities — `admin/templates/extending-templates/agent-metadata#useful-utilities`
+- Dev Containers — `admin/templates/extending-templates/devcontainers`
+- Docker in Workspaces — `admin/templates/extending-templates/docker-in-workspaces`
+- Envbox — `admin/templates/extending-templates/docker-in-workspaces#envbox`
+- Privileged sidecar container — `admin/templates/extending-templates/docker-in-workspaces#privileged-sidecar-container`
+- Rootless podman — `admin/templates/extending-templates/docker-in-workspaces#rootless-podman`
+- Sysbox container runtime — `admin/templates/extending-templates/docker-in-workspaces#sysbox-container-runtime`
+- Systemd in Docker — `admin/templates/extending-templates/docker-in-workspaces#systemd-in-docker`
+- Dynamic Parameters — `admin/templates/extending-templates/dynamic-parameters`
+- Available Form Input Types — `admin/templates/extending-templates/dynamic-parameters#available-form-input-types`
+- Dynamic Validation — `admin/templates/extending-templates/dynamic-parameters#dynamic-validation`
+- Features and Capabilities — `admin/templates/extending-templates/dynamic-parameters#features-and-capabilities`
+- How to enable Dynamic Parameters — `admin/templates/extending-templates/dynamic-parameters#how-to-enable-dynamic-parameters`
+- Use Case Examples — `admin/templates/extending-templates/dynamic-parameters#use-case-examples`
+- When You Should Upgrade to Dynamic Parameters — `admin/templates/extending-templates/dynamic-parameters#when-you-should-upgrade-to-dynamic-parameters`
+- Environment Variables — `admin/templates/extending-templates/environment-variables`
+- Agent env override — `admin/templates/extending-templates/environment-variables#agent-env-override`
+- Basic usage — `admin/templates/extending-templates/environment-variables#basic-usage`
+- Merge strategies — `admin/templates/extending-templates/environment-variables#merge-strategies`
+- Ordering — `admin/templates/extending-templates/environment-variables#ordering`
+- External Authentication — `admin/templates/extending-templates/external-auth`
+- External Auth Providers — `admin/templates/extending-templates/external-auth#external-auth-providers`
+- Git Providers — `admin/templates/extending-templates/external-auth#git-providers`
+- Icons — `admin/templates/extending-templates/icons`
+- Bundled icons — `admin/templates/extending-templates/icons#bundled-icons`
+- External icons — `admin/templates/extending-templates/icons#external-icons`
+- JetBrains IDEs in Air-Gapped Deployments — `admin/templates/extending-templates/jetbrains-airgapped`
+- 1. Deploy the server and install the Client Downloader — `admin/templates/extending-templates/jetbrains-airgapped#1-deploy-the-server-and-install-the-client-downloader`
+- 2. Install backends and clients — `admin/templates/extending-templates/jetbrains-airgapped#2-install-backends-and-clients`
+- 3. Install a web server — `admin/templates/extending-templates/jetbrains-airgapped#3-install-a-web-server`
+- 4. Add Client Files — `admin/templates/extending-templates/jetbrains-airgapped#4-add-client-files`
+- 5. Setup SSH connection with JetBrains Gateway — `admin/templates/extending-templates/jetbrains-airgapped#5-setup-ssh-connection-with-jetbrains-gateway`
+- Next steps — `admin/templates/extending-templates/jetbrains-airgapped#next-steps`
+- Pre-install JetBrains IDEs — `admin/templates/extending-templates/jetbrains-preinstall`
+- Configure JetBrains Gateway Module — `admin/templates/extending-templates/jetbrains-preinstall#configure-jetbrains-gateway-module`
+- Dockerfile example — `admin/templates/extending-templates/jetbrains-preinstall#dockerfile-example`
+- Install Gateway backend — `admin/templates/extending-templates/jetbrains-preinstall#install-gateway-backend`
+- Install the Client Downloader — `admin/templates/extending-templates/jetbrains-preinstall#install-the-client-downloader`
+- Next steps — `admin/templates/extending-templates/jetbrains-preinstall#next-steps`
+- Register the Gateway backend — `admin/templates/extending-templates/jetbrains-preinstall#register-the-gateway-backend`
+- Terraform Modules — `admin/templates/extending-templates/modules`
+- Coder modules — `admin/templates/extending-templates/modules#coder-modules`
+- Offline installations — `admin/templates/extending-templates/modules#offline-installations`
+- Build Parameters — `admin/templates/extending-templates/parameters`
+- Create Autofill — `admin/templates/extending-templates/parameters#create-autofill`
+- Dynamic Parameters — `admin/templates/extending-templates/parameters#dynamic-parameters`
+- Ephemeral parameters — `admin/templates/extending-templates/parameters#ephemeral-parameters`
+- Mutability — `admin/templates/extending-templates/parameters#mutability`
+- Options — `admin/templates/extending-templates/parameters#options`
+- Required and optional parameters — `admin/templates/extending-templates/parameters#required-and-optional-parameters`
+- Types — `admin/templates/extending-templates/parameters#types`
+- Validating parameters — `admin/templates/extending-templates/parameters#validating-parameters`
+- Workspace presets — `admin/templates/extending-templates/parameters#workspace-presets`
+- Prebuilt workspaces — `admin/templates/extending-templates/prebuilt-workspaces`
+- Administration and troubleshooting — `admin/templates/extending-templates/prebuilt-workspaces#administration-and-troubleshooting`
+- Enable prebuilt workspaces for template presets — `admin/templates/extending-templates/prebuilt-workspaces#enable-prebuilt-workspaces-for-template-presets`
+- Prebuilt workspace lifecycle — `admin/templates/extending-templates/prebuilt-workspaces#prebuilt-workspace-lifecycle`
+- Prerequisites — `admin/templates/extending-templates/prebuilt-workspaces#prerequisites`
+- Relationship to workspace presets — `admin/templates/extending-templates/prebuilt-workspaces#relationship-to-workspace-presets`
+- Process Logging — `admin/templates/extending-templates/process-logging`
+- Configuring custom templates to use workspace process logging — `admin/templates/extending-templates/process-logging#configuring-custom-templates-to-use-workspace-process-logging`
+- Example templates — `admin/templates/extending-templates/process-logging#example-templates`
+- How this works — `admin/templates/extending-templates/process-logging#how-this-works`
+- Requirements — `admin/templates/extending-templates/process-logging#requirements`
+- Usage considerations — `admin/templates/extending-templates/process-logging#usage-considerations`
+- Viewing workspace process logs — `admin/templates/extending-templates/process-logging#viewing-workspace-process-logs`
+- Improving Agent Resiliency — `admin/templates/extending-templates/process-priority`
+- Environment variables — `admin/templates/extending-templates/process-priority#environment-variables`
+- Example — `admin/templates/extending-templates/process-priority#example`
+- Prerequisites — `admin/templates/extending-templates/process-priority#prerequisites`
+- Troubleshooting — `admin/templates/extending-templates/process-priority#troubleshooting`
+- Provider Authentication — `admin/templates/extending-templates/provider-authentication`
+- Use a remote Docker host for authentication — `admin/templates/extending-templates/provider-authentication#use-a-remote-docker-host-for-authentication`
+- Resource Metadata — `admin/templates/extending-templates/resource-metadata`
+- Example — `admin/templates/extending-templates/resource-metadata#example`
+- Hiding resources in the dashboard — `admin/templates/extending-templates/resource-metadata#hiding-resources-in-the-dashboard`
+- Up next — `admin/templates/extending-templates/resource-metadata#up-next`
+- Using a custom resource icon — `admin/templates/extending-templates/resource-metadata#using-a-custom-resource-icon`
+- Resource Monitoring — `admin/templates/extending-templates/resource-monitoring`
+- Example — `admin/templates/extending-templates/resource-monitoring#example`
+- Prerequisites — `admin/templates/extending-templates/resource-monitoring#prerequisites`
+- Resource Ordering — `admin/templates/extending-templates/resource-ordering`
+- Inherit order from file — `admin/templates/extending-templates/resource-ordering#inherit-order-from-file`
+- Using "order" property — `admin/templates/extending-templates/resource-ordering#using-order-property`
+- Resource Persistence — `admin/templates/extending-templates/resource-persistence`
+- Bulletproofing — `admin/templates/extending-templates/resource-persistence#bulletproofing`
+- Disabling persistence — `admin/templates/extending-templates/resource-persistence#disabling-persistence`
+- Persistence pitfalls — `admin/templates/extending-templates/resource-persistence#persistence-pitfalls`
+- Terraform Variables — `admin/templates/extending-templates/variables`
+- Default value — `admin/templates/extending-templates/variables#default-value`
+- Input options — `admin/templates/extending-templates/variables#input-options`
+- Terraform .tfvars files — `admin/templates/extending-templates/variables#terraform-tfvars-files`
+- Web IDEs and Coder Apps — `admin/templates/extending-templates/web-ides`
+- Airflow — `admin/templates/extending-templates/web-ides#airflow`
+- code-server — `admin/templates/extending-templates/web-ides#code-server`
+- File Browser — `admin/templates/extending-templates/web-ides#file-browser`
+- Jupyter Notebook — `admin/templates/extending-templates/web-ides#jupyter-notebook`
+- JupyterLab — `admin/templates/extending-templates/web-ides#jupyterlab`
+- RStudio — `admin/templates/extending-templates/web-ides#rstudio`
+- SSH Fallback — `admin/templates/extending-templates/web-ides#ssh-fallback`
+- VS Code Web — `admin/templates/extending-templates/web-ides#vs-code-web`
+- Workspace Tags — `admin/templates/extending-templates/workspace-tags`
+- Constraints — `admin/templates/extending-templates/workspace-tags#constraints`
+- Dynamic tag selection — `admin/templates/extending-templates/workspace-tags#dynamic-tag-selection`
+- How it Works — `admin/templates/extending-templates/workspace-tags#how-it-works`
+- Managing Templates — `admin/templates/managing-templates`
+- Community Templates — `admin/templates/managing-templates#community-templates`
+- Delete templates — `admin/templates/managing-templates#delete-templates`
+- Editing templates — `admin/templates/managing-templates#editing-templates`
+- Next steps — `admin/templates/managing-templates#next-steps`
+- Starter templates — `admin/templates/managing-templates#starter-templates`
+- Updating templates — `admin/templates/managing-templates#updating-templates`
+- Who creates templates? — `admin/templates/managing-templates#who-creates-templates`
+- Change Management — `admin/templates/managing-templates/change-management`
+- Coder CLI — `admin/templates/managing-templates/change-management#coder-cli`
+- coderd Terraform Provider — `admin/templates/managing-templates/change-management#coderd-terraform-provider`
+- Testing and Publishing Coder Templates in CI/CD — `admin/templates/managing-templates/change-management#testing-and-publishing-coder-templates-in-cicd`
+- Template Dependencies — `admin/templates/managing-templates/dependencies`
+- Lock your provider and module versions — `admin/templates/managing-templates/dependencies#lock-your-provider-and-module-versions`
+- Use a Dependency Lock File — `admin/templates/managing-templates/dependencies#use-a-dependency-lock-file`
+- Envbuilder — `admin/templates/managing-templates/envbuilder`
+- External Workspaces — `admin/templates/managing-templates/external-workspaces`
+- Benefits — `admin/templates/managing-templates/external-workspaces#benefits`
+- How to use it? — `admin/templates/managing-templates/external-workspaces#how-to-use-it`
+- Known limitations — `admin/templates/managing-templates/external-workspaces#known-limitations`
+- Prerequisites — `admin/templates/managing-templates/external-workspaces#prerequisites`
+- When to use it? — `admin/templates/managing-templates/external-workspaces#when-to-use-it`
+- Image Management — `admin/templates/managing-templates/image-management`
+- Allow developers to bring their own images and customizations with Dev Containers — `admin/templates/managing-templates/image-management#allow-developers-to-bring-their-own-images-and-customizations-with-dev-containers`
+- Create a minimal base image — `admin/templates/managing-templates/image-management#create-a-minimal-base-image`
+- Create general-purpose golden image(s) with standard tooling — `admin/templates/managing-templates/image-management#create-general-purpose-golden-images-with-standard-tooling`
+- Workspace Scheduling — `admin/templates/managing-templates/schedule`
+- Allow users scheduling — `admin/templates/managing-templates/schedule#allow-users-scheduling`
+- Autostop requirement — `admin/templates/managing-templates/schedule#autostop-requirement`
+- Dormancy auto-deletion — `admin/templates/managing-templates/schedule#dormancy-auto-deletion`
+- Dormancy threshold — `admin/templates/managing-templates/schedule#dormancy-threshold`
+- Failure cleanup — `admin/templates/managing-templates/schedule#failure-cleanup`
+- Schedule — `admin/templates/managing-templates/schedule#schedule`
+- User quiet hours — `admin/templates/managing-templates/schedule#user-quiet-hours`
+- Open in Coder — `admin/templates/open-in-coder`
+- How it works — `admin/templates/open-in-coder#how-it-works`
+- Startup Dependencies — `admin/templates/startup-coordination`
+- Quick Start — `admin/templates/startup-coordination#quick-start`
+- Why use this? — `admin/templates/startup-coordination#why-use-this`
+- Examples — `admin/templates/startup-coordination/example`
+- Script Example — `admin/templates/startup-coordination/example#script-example`
+- Template Migration Example — `admin/templates/startup-coordination/example#template-migration-example`
+- Troubleshooting — `admin/templates/startup-coordination/troubleshooting`
+- Check Unit Status — `admin/templates/startup-coordination/troubleshooting#check-unit-status`
+- Common Issues — `admin/templates/startup-coordination/troubleshooting#common-issues`
+- Test Sync Availability — `admin/templates/startup-coordination/troubleshooting#test-sync-availability`
+- Usage — `admin/templates/startup-coordination/usage`
+- Best Practices — `admin/templates/startup-coordination/usage#best-practices`
+- Frequently Asked Questions — `admin/templates/startup-coordination/usage#frequently-asked-questions`
+- Requirements — `admin/templates/startup-coordination/usage#requirements`
+- What is a unit? — `admin/templates/startup-coordination/usage#what-is-a-unit`
+- Permissions & Policies — `admin/templates/template-permissions`
+- Troubleshooting Templates — `admin/templates/troubleshooting`
+- Agent connection issues — `admin/templates/troubleshooting#agent-connection-issues`
+- Docker Workspaces on Raspberry Pi OS — `admin/templates/troubleshooting#docker-workspaces-on-raspberry-pi-os`
+- Slow workspace startup times — `admin/templates/troubleshooting#slow-workspace-startup-times`
+- Startup script issues — `admin/templates/troubleshooting#startup-script-issues`
+- Users — `admin/users`
+- Activate a suspended user — `admin/users#activate-a-suspended-user`
+- Configuring SSO — `admin/users#configuring-sso`
+- Create a user — `admin/users#create-a-user`
+- Edit a user's profile — `admin/users#edit-a-users-profile`
+- Groups — `admin/users#groups`
+- Reset a password — `admin/users#reset-a-password`
+- Retrieve your list of Coder users — `admin/users#retrieve-your-list-of-coder-users`
+- Roles — `admin/users#roles`
+- Suspend a user — `admin/users#suspend-a-user`
+- User filtering — `admin/users#user-filtering`
+- User status — `admin/users#user-status`
+- GitHub Authentication — `admin/users/github-auth`
+- Default Configuration — `admin/users/github-auth#default-configuration`
+- Device Flow — `admin/users/github-auth#device-flow`
+- Disable the Default GitHub App — `admin/users/github-auth#disable-the-default-github-app`
+- Step 1: Configure the OAuth application in GitHub — `admin/users/github-auth#step-1-configure-the-oauth-application-in-github`
+- Step 2: Configure Coder with the OAuth credentials — `admin/users/github-auth#step-2-configure-coder-with-the-oauth-credentials`
+- Groups & Roles — `admin/users/groups-roles`
+- Custom Roles — `admin/users/groups-roles#custom-roles`
+- Groups — `admin/users/groups-roles#groups`
+- Roles — `admin/users/groups-roles#roles`
+- Headless Authentication — `admin/users/headless-auth`
+- Authenticate as a service account — `admin/users/headless-auth#authenticate-as-a-service-account`
+- CLI — `admin/users/headless-auth#cli`
+- Create a service account — `admin/users/headless-auth#create-a-service-account`
+- UI — `admin/users/headless-auth#ui`
+- IdP Sync — `admin/users/idp-sync`
+- Group Sync — `admin/users/idp-sync#group-sync`
+- Next Steps — `admin/users/idp-sync#next-steps`
+- Organization Sync — `admin/users/idp-sync#organization-sync`
+- Prerequisites — `admin/users/idp-sync#prerequisites`
+- Provider-Specific Guides — `admin/users/idp-sync#provider-specific-guides`
+- Role Sync — `admin/users/idp-sync#role-sync`
+- Troubleshooting group/role/organization sync — `admin/users/idp-sync#troubleshooting-grouproleorganization-sync`
+- OIDC Authentication — `admin/users/oidc-auth`
+- Configure Refresh Tokens — `admin/users/oidc-auth#configure-refresh-tokens`
+- Disable Built-in Authentication — `admin/users/oidc-auth#disable-built-in-authentication`
+- Next steps — `admin/users/oidc-auth#next-steps`
+- OIDC Claims — `admin/users/oidc-auth#oidc-claims`
+- OIDC Login Customization — `admin/users/oidc-auth#oidc-login-customization`
+- SCIM — `admin/users/oidc-auth#scim`
+- Step 1: Set Redirect URI with your OIDC provider — `admin/users/oidc-auth#step-1-set-redirect-uri-with-your-oidc-provider`
+- Step 2: Configure Coder with the OpenID Connect credentials — `admin/users/oidc-auth#step-2-configure-coder-with-the-openid-connect-credentials`
+- TLS — `admin/users/oidc-auth#tls`
+- Google — `admin/users/oidc-auth/google`
+- Enable refresh tokens (recommended) — `admin/users/oidc-auth/google#enable-refresh-tokens-recommended`
+- Prerequisites — `admin/users/oidc-auth/google#prerequisites`
+- See also — `admin/users/oidc-auth/google#see-also`
+- Step 1: Create an OAuth client in Google Cloud — `admin/users/oidc-auth/google#step-1-create-an-oauth-client-in-google-cloud`
+- Step 2: Configure Coder OIDC for Google — `admin/users/oidc-auth/google#step-2-configure-coder-oidc-for-google`
+- Troubleshooting — `admin/users/oidc-auth/google#troubleshooting`
+- Microsoft — `admin/users/oidc-auth/microsoft`
+- Enable refresh tokens (recommended) — `admin/users/oidc-auth/microsoft#enable-refresh-tokens-recommended`
+- Prerequisites — `admin/users/oidc-auth/microsoft#prerequisites`
+- See also — `admin/users/oidc-auth/microsoft#see-also`
+- Step 1: Create an OAuth App Registration in Microsoft Azure — `admin/users/oidc-auth/microsoft#step-1-create-an-oauth-app-registration-in-microsoft-azure`
+- Step 2: Configure Coder OIDC for Microsoft Entra ID — `admin/users/oidc-auth/microsoft#step-2-configure-coder-oidc-for-microsoft-entra-id`
+- Troubleshooting — `admin/users/oidc-auth/microsoft#troubleshooting`
+- Configure OIDC refresh tokens — `admin/users/oidc-auth/refresh-tokens`
+- Confirm refresh token configuration — `admin/users/oidc-auth/refresh-tokens#confirm-refresh-token-configuration`
+- Troubleshooting OIDC Refresh Tokens — `admin/users/oidc-auth/refresh-tokens#troubleshooting-oidc-refresh-tokens`
+- Organizations — `admin/users/organizations`
+- Additional organizations — `admin/users/organizations#additional-organizations`
+- Example — `admin/users/organizations#example`
+- How to create an organization — `admin/users/organizations#how-to-create-an-organization`
+- Next steps — `admin/users/organizations#next-steps`
+- The default organization — `admin/users/organizations#the-default-organization`
+- Password Authentication — `admin/users/password-auth`
+- Disable password authentication — `admin/users/password-auth#disable-password-authentication`
+- Reset a user's password — `admin/users/password-auth#reset-a-users-password`
+- Restore the Owner user — `admin/users/password-auth#restore-the-owner-user`
+- Quotas — `admin/users/quotas`
+- Definitions — `admin/users/quotas#definitions`
+- Establishing Budgets — `admin/users/quotas#establishing-budgets`
+- Establishing Costs — `admin/users/quotas#establishing-costs`
+- Quota Enforcement — `admin/users/quotas#quota-enforcement`
+- Up next — `admin/users/quotas#up-next`
+- Sessions & API Tokens — `admin/users/sessions-tokens`
+- API Key Scopes — `admin/users/sessions-tokens#api-key-scopes`
+- Long-Lived Tokens (API Tokens) — `admin/users/sessions-tokens#long-lived-tokens-api-tokens`
+- Short-Lived Tokens (Sessions) — `admin/users/sessions-tokens#short-lived-tokens-sessions`
+- Scaling best practices — `tutorials/best-practices/scale-coder`
+- Coder Server — `tutorials/best-practices/scale-coder#coder-server`
+- Networking — `tutorials/best-practices/scale-coder#networking`
+- Next steps — `tutorials/best-practices/scale-coder#next-steps`
+- Observability — `tutorials/best-practices/scale-coder#observability`
+- PostgreSQL — `tutorials/best-practices/scale-coder#postgresql`
+- Provisioner daemons — `tutorials/best-practices/scale-coder#provisioner-daemons`
+- Workspace proxies — `tutorials/best-practices/scale-coder#workspace-proxies`
+- Workspaces — `tutorials/best-practices/scale-coder#workspaces`
+## Install
+- Install — `install`
+- Hosted/Enterprise Installs — `install#hostedenterprise-installs`
+- Linux/macOS — `install#linuxmacos`
+- Local/Individual Installs — `install#localindividual-installs`
+- Starting the Coder Server — `install#starting-the-coder-server`
+- Windows — `install#windows`
+- Air-gapped Deployments — `install/airgap`
+- Air-gapped container images — `install/airgap#air-gapped-container-images`
+- Air-gapped docs — `install/airgap#air-gapped-docs`
+- Coder Modules — `install/airgap#coder-modules`
+- Firewall exceptions — `install/airgap#firewall-exceptions`
+- JetBrains IDEs — `install/airgap#jetbrains-ides`
+- Microsoft VS Code Remote - SSH — `install/airgap#microsoft-vs-code-remote---ssh`
+- Next steps — `install/airgap#next-steps`
+- Coder CLI — `install/cli`
+- Download the CLI from your deployment — `install/cli#download-the-cli-from-your-deployment`
+- Download the latest release from GitHub — `install/cli#download-the-latest-release-from-github`
+- Linux/macOS — `install/cli#linuxmacos`
+- Windows — `install/cli#windows`
+- Cloud Providers — `install/cloud`
+- AWS — `install/cloud#aws`
+- Azure — `install/cloud#azure`
+- GCP — `install/cloud#gcp`
+- Other — `install/cloud#other`
+- AWS Marketplace — `install/cloud/aws-marketplace`
+- Launch Coder Community Edition from the from AWS Marketplace — `install/cloud/aws-marketplace#launch-coder-community-edition-from-the-from-aws-marketplace`
+- Requirements — `install/cloud/aws-marketplace#requirements`
+- Azure VM — `install/cloud/azure-vm`
+- Create An Azure VM — `install/cloud/azure-vm#create-an-azure-vm`
+- Creating and Uploading Your First Template — `install/cloud/azure-vm#creating-and-uploading-your-first-template`
+- Install Coder — `install/cloud/azure-vm#install-coder`
+- Requirements — `install/cloud/azure-vm#requirements`
+- Run Coder — `install/cloud/azure-vm#run-coder`
+- GCP Compute Engine — `install/cloud/compute-engine`
+- Configuring Coder server — `install/cloud/compute-engine#configuring-coder-server`
+- Give developers VM workspaces (optional) — `install/cloud/compute-engine#give-developers-vm-workspaces-optional`
+- Launch a Coder instance from the Google Cloud Marketplace — `install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace`
+- Requirements — `install/cloud/compute-engine#requirements`
+- Docker — `install/docker`
+- Install Coder via docker compose — `install/docker#install-coder-via-docker-compose`
+- Install Coder via docker run — `install/docker#install-coder-via-docker-run`
+- Install the preview release — `install/docker#install-the-preview-release`
+- Next steps — `install/docker#next-steps`
+- Requirements — `install/docker#requirements`
+- Troubleshooting — `install/docker#troubleshooting`
+- Kubernetes — `install/kubernetes`
+- 1. Create a namespace — `install/kubernetes#1-create-a-namespace`
+- 2. Create a PostgreSQL instance — `install/kubernetes#2-create-a-postgresql-instance`
+- 3. Create the PostgreSQL secret — `install/kubernetes#3-create-the-postgresql-secret`
+- 4. Install Coder with Helm — `install/kubernetes#4-install-coder-with-helm`
+- 5. Log in to Coder — `install/kubernetes#5-log-in-to-coder`
+- Coder Observability Chart — `install/kubernetes#coder-observability-chart`
+- Kubernetes Security Reference — `install/kubernetes#kubernetes-security-reference`
+- Load balancing considerations — `install/kubernetes#load-balancing-considerations`
+- Next steps — `install/kubernetes#next-steps`
+- Requirements — `install/kubernetes#requirements`
+- Troubleshooting — `install/kubernetes#troubleshooting`
+- Upgrading Coder via Helm — `install/kubernetes#upgrading-coder-via-helm`
+- Deploy Coder on Azure with an Application Gateway — `install/kubernetes/kubernetes-azure-app-gateway`
+- Deploy Coder on Azure with an Application Gateway — `install/kubernetes/kubernetes-azure-app-gateway#deploy-coder-on-azure-with-an-application-gateway`
+- OpenShift — `install/openshift`
+- Install Coder with OpenShift — `install/openshift#install-coder-with-openshift`
+- Next steps — `install/openshift#next-steps`
+- Requirements — `install/openshift#requirements`
+- Unofficial Install Methods — `install/other`
+- Rancher — `install/rancher`
+- Create a namespace — `install/rancher#create-a-namespace`
+- Create the database connection secret — `install/rancher#create-the-database-connection-secret`
+- Install Coder through the Rancher UI — `install/rancher#install-coder-through-the-rancher-ui`
+- Manage your Rancher Coder deployment — `install/rancher#manage-your-rancher-coder-deployment`
+- Next steps — `install/rancher#next-steps`
+- Overview — `install/rancher#overview`
+- Requirements — `install/rancher#requirements`
+- Set up PostgreSQL — `install/rancher#set-up-postgresql`
+- Releases — `install/releases`
+- Installing stable — `install/releases#installing-stable`
+- Release channels — `install/releases#release-channels`
+- Release schedule — `install/releases#release-schedule`
+- Upgrading from ESR 2.24 to 2.29 — `install/releases/esr-224-229-upgrade`
+- Changes to be Aware of — `install/releases/esr-224-229-upgrade#changes-to-be-aware-of`
+- Guide Overview — `install/releases/esr-224-229-upgrade#guide-overview`
+- Upgrading — `install/releases/esr-224-229-upgrade#upgrading`
+- What's New in Coder 2.29 — `install/releases/esr-224-229-upgrade#whats-new-in-coder-229`
+- Upgrading from ESR 2.29 to 2.34 — `install/releases/esr-229-234-upgrade`
+- Changes to be Aware of — `install/releases/esr-229-234-upgrade#changes-to-be-aware-of`
+- Guide Overview — `install/releases/esr-229-234-upgrade#guide-overview`
+- Upgrading — `install/releases/esr-229-234-upgrade#upgrading`
+- What's New in Coder 2.34 — `install/releases/esr-229-234-upgrade#whats-new-in-coder-234`
+- Feature stages — `install/releases/feature-stages`
+- Beta — `install/releases/feature-stages#beta`
+- Early access features — `install/releases/feature-stages#early-access-features`
+- Feature stages — `install/releases/feature-stages#feature-stages`
+- General Availability (GA) — `install/releases/feature-stages#general-availability-ga`
+- Uninstall — `install/uninstall`
+- Alpine — `install/uninstall#alpine`
+- Coder as a system service configuration — `install/uninstall#coder-as-a-system-service-configuration`
+- Coder settings, cache, and the optional built-in PostgreSQL database — `install/uninstall#coder-settings-cache-and-the-optional-built-in-postgresql-database`
+- Debian, Ubuntu — `install/uninstall#debian-ubuntu`
+- Fedora, CentOS, RHEL, SUSE — `install/uninstall#fedora-centos-rhel-suse`
+- Linux — `install/uninstall#linux`
+- Linux — `install/uninstall#linux-1`
+- macOS — `install/uninstall#macos`
+- macOS — `install/uninstall#macos-1`
+- The Coder server binary and CLI — `install/uninstall#the-coder-server-binary-and-cli`
+- Windows — `install/uninstall#windows`
+- Windows — `install/uninstall#windows-1`
+- Upgrading — `install/upgrade`
+- Reinstall Coder to upgrade — `install/upgrade#reinstall-coder-to-upgrade`
+- Upgrading Best Practices — `install/upgrade-best-practices`
+- Before you upgrade — `install/upgrade-best-practices#before-you-upgrade`
+- Kubernetes liveness probes and long-running migrations — `install/upgrade-best-practices#kubernetes-liveness-probes-and-long-running-migrations`
+- Pre-upgrade strategy for Kubernetes HA deployments — `install/upgrade-best-practices#pre-upgrade-strategy-for-kubernetes-ha-deployments`
+- Recovering from failed database migrations — `install/upgrade-best-practices#recovering-from-failed-database-migrations`
+- When to contact support — `install/upgrade-best-practices#when-to-contact-support`
+## Reference
+- Reference — `reference`
+- Automation — `reference#automation`
+- Documentation — `reference#documentation`
+- Quickstart — `reference#quickstart`
+- Use cases — `reference#use-cases`
+- Agent API — `reference/agent-api`
+- Debug — `reference/agent-api/debug`
+- Get debug info for magicsock — `reference/agent-api/debug#get-debug-info-for-magicsock`
+- Get debug logs — `reference/agent-api/debug#get-debug-logs`
+- Get debug manifest — `reference/agent-api/debug#get-debug-manifest`
+- Toggle debug logging for magicsock — `reference/agent-api/debug#toggle-debug-logging-for-magicsock`
+- Schemas — `reference/agent-api/schemas`
+- agentsdk.Manifest — `reference/agent-api/schemas#agentsdkmanifest`
+- codersdk.WorkspaceAgentMetadataDescription — `reference/agent-api/schemas#codersdkworkspaceagentmetadatadescription`
+- REST API — `reference/api`
+- Quickstart — `reference/api#quickstart`
+- Sections — `reference/api#sections`
+- Use cases — `reference/api#use-cases`
+- Agents — `reference/api/agents`
+- Authenticate agent on AWS instance — `reference/api/agents#authenticate-agent-on-aws-instance`
+- Authenticate agent on Azure instance — `reference/api/agents#authenticate-agent-on-azure-instance`
+- Authenticate agent on Google Cloud instance — `reference/api/agents#authenticate-agent-on-google-cloud-instance`
+- Coordinate workspace agent — `reference/api/agents#coordinate-workspace-agent`
+- Delete devcontainer for workspace agent — `reference/api/agents#delete-devcontainer-for-workspace-agent`
+- Get connection info for workspace agent — `reference/api/agents#get-connection-info-for-workspace-agent`
+- Get DERP map updates — `reference/api/agents#get-derp-map-updates`
+- Get listening ports for workspace agent — `reference/api/agents#get-listening-ports-for-workspace-agent`
+- Get logs by workspace agent — `reference/api/agents#get-logs-by-workspace-agent`
+- Get running containers for workspace agent — `reference/api/agents#get-running-containers-for-workspace-agent`
+- Get workspace agent by ID — `reference/api/agents#get-workspace-agent-by-id`
+- Get workspace agent external auth — `reference/api/agents#get-workspace-agent-external-auth`
+- Get workspace agent Git SSH key — `reference/api/agents#get-workspace-agent-git-ssh-key`
+- Get workspace agent reinitialization — `reference/api/agents#get-workspace-agent-reinitialization`
+- Open PTY to workspace agent — `reference/api/agents#open-pty-to-workspace-agent`
+- Patch workspace agent app status — `reference/api/agents#patch-workspace-agent-app-status`
+- Patch workspace agent logs — `reference/api/agents#patch-workspace-agent-logs`
+- Post workspace agent log source — `reference/api/agents#post-workspace-agent-log-source`
+- Recreate devcontainer for workspace agent — `reference/api/agents#recreate-devcontainer-for-workspace-agent`
+- Removed: Get logs by workspace agent — `reference/api/agents#removed-get-logs-by-workspace-agent`
+- Removed: Get workspace agent git auth — `reference/api/agents#removed-get-workspace-agent-git-auth`
+- User-scoped tailnet RPC connection — `reference/api/agents#user-scoped-tailnet-rpc-connection`
+- Watch workspace agent for container updates — `reference/api/agents#watch-workspace-agent-for-container-updates`
+- AI Bridge — `reference/api/aibridge`
+- Get AI Bridge session threads — `reference/api/aibridge#get-ai-bridge-session-threads`
+- List AI Bridge clients — `reference/api/aibridge#list-ai-bridge-clients`
+- List AI Bridge interceptions — `reference/api/aibridge#list-ai-bridge-interceptions`
+- List AI Bridge models — `reference/api/aibridge#list-ai-bridge-models`
+- List AI Bridge sessions — `reference/api/aibridge#list-ai-bridge-sessions`
+- AI Providers — `reference/api/aiproviders`
+- Create an AI provider — `reference/api/aiproviders#create-an-ai-provider`
+- Delete an AI provider — `reference/api/aiproviders#delete-an-ai-provider`
+- Get an AI provider — `reference/api/aiproviders#get-an-ai-provider`
+- List AI providers — `reference/api/aiproviders#list-ai-providers`
+- Update an AI provider — `reference/api/aiproviders#update-an-ai-provider`
+- Applications — `reference/api/applications`
+- Get applications host — `reference/api/applications#get-applications-host`
+- Redirect to URI with encrypted API key — `reference/api/applications#redirect-to-uri-with-encrypted-api-key`
+- Audit — `reference/api/audit`
+- Get audit logs — `reference/api/audit#get-audit-logs`
+- Authentication — `reference/api/authentication`
+- Authorization — `reference/api/authorization`
+- Change password with a one-time passcode — `reference/api/authorization#change-password-with-a-one-time-passcode`
+- Check authorization — `reference/api/authorization#check-authorization`
+- Convert user from password to oauth authentication — `reference/api/authorization#convert-user-from-password-to-oauth-authentication`
+- List API key scopes — `reference/api/authorization#list-api-key-scopes`
+- Log in user — `reference/api/authorization#log-in-user`
+- Request one-time passcode — `reference/api/authorization#request-one-time-passcode`
+- Validate user password — `reference/api/authorization#validate-user-password`
+- Builds — `reference/api/builds`
+- Cancel workspace build — `reference/api/builds#cancel-workspace-build`
+- Create workspace build — `reference/api/builds#create-workspace-build`
+- Get build parameters for workspace build — `reference/api/builds#get-build-parameters-for-workspace-build`
+- Get provisioner state for workspace build — `reference/api/builds#get-provisioner-state-for-workspace-build`
+- Get workspace build — `reference/api/builds#get-workspace-build`
+- Get workspace build by user, workspace name, and build number — `reference/api/builds#get-workspace-build-by-user-workspace-name-and-build-number`
+- Get workspace build logs — `reference/api/builds#get-workspace-build-logs`
+- Get workspace build timings by ID — `reference/api/builds#get-workspace-build-timings-by-id`
+- Get workspace builds by workspace ID — `reference/api/builds#get-workspace-builds-by-workspace-id`
+- Removed: Get workspace resources for workspace build — `reference/api/builds#removed-get-workspace-resources-for-workspace-build`
+- Update workspace build state — `reference/api/builds#update-workspace-build-state`
+- Chat — `reference/api/chat`
+- Chats — `reference/api/chats`
+- Connect to chat workspace desktop via WebSockets — `reference/api/chats#connect-to-chat-workspace-desktop-via-websockets`
+- Create chat — `reference/api/chats#create-chat`
+- Edit chat message — `reference/api/chats#edit-chat-message`
+- Get chat by ID — `reference/api/chats#get-chat-by-id`
+- Get chat diff contents — `reference/api/chats#get-chat-diff-contents`
+- Get chat file — `reference/api/chats#get-chat-file`
+- Interrupt chat — `reference/api/chats#interrupt-chat`
+- List chat messages — `reference/api/chats#list-chat-messages`
+- List chat models — `reference/api/chats#list-chat-models`
+- List chat user prompts — `reference/api/chats#list-chat-user-prompts`
+- List chats — `reference/api/chats#list-chats`
+- Regenerate chat title — `reference/api/chats#regenerate-chat-title`
+- Send chat message — `reference/api/chats#send-chat-message`
+- Stream chat events via WebSockets — `reference/api/chats#stream-chat-events-via-websockets`
+- Update chat — `reference/api/chats#update-chat`
+- Upload chat file — `reference/api/chats#upload-chat-file`
+- Watch chat events for a user via WebSockets — `reference/api/chats#watch-chat-events-for-a-user-via-websockets`
+- Watch chat workspace git state via WebSockets — `reference/api/chats#watch-chat-workspace-git-state-via-websockets`
+- Debug — `reference/api/debug`
+- Debug Info Deployment Health — `reference/api/debug#debug-info-deployment-health`
+- Debug Info Tailnet — `reference/api/debug#debug-info-tailnet`
+- Debug Info Wireguard Coordinator — `reference/api/debug#debug-info-wireguard-coordinator`
+- Get health settings — `reference/api/debug#get-health-settings`
+- Update health settings — `reference/api/debug#update-health-settings`
+- Enterprise — `reference/api/enterprise`
+- Add new license — `reference/api/enterprise#add-new-license`
+- Create group for organization — `reference/api/enterprise#create-group-for-organization`
+- Create OAuth2 application — `reference/api/enterprise#create-oauth2-application`
+- Create OAuth2 application secret — `reference/api/enterprise#create-oauth2-application-secret`
+- Create provisioner key — `reference/api/enterprise#create-provisioner-key`
+- Create workspace proxy — `reference/api/enterprise#create-workspace-proxy`
+- Delete group AI budget — `reference/api/enterprise#delete-group-ai-budget`
+- Delete group by name — `reference/api/enterprise#delete-group-by-name`
+- Delete license — `reference/api/enterprise#delete-license`
+- Delete OAuth2 application — `reference/api/enterprise#delete-oauth2-application`
+- Delete OAuth2 application secret — `reference/api/enterprise#delete-oauth2-application-secret`
+- Delete OAuth2 application tokens — `reference/api/enterprise#delete-oauth2-application-tokens`
+- Delete OAuth2 client registration (RFC 7592) — `reference/api/enterprise#delete-oauth2-client-registration-rfc-7592`
+- Delete provisioner key — `reference/api/enterprise#delete-provisioner-key`
+- Delete workspace proxy — `reference/api/enterprise#delete-workspace-proxy`
+- Fetch provisioner key details — `reference/api/enterprise#fetch-provisioner-key-details`
+- Get active replicas — `reference/api/enterprise#get-active-replicas`
+- Get appearance — `reference/api/enterprise#get-appearance`
+- Get connection logs — `reference/api/enterprise#get-connection-logs`
+- Get entitlements — `reference/api/enterprise#get-entitlements`
+- Get group AI budget — `reference/api/enterprise#get-group-ai-budget`
+- Get group by ID — `reference/api/enterprise#get-group-by-id`
+- Get group by organization and group name — `reference/api/enterprise#get-group-by-organization-and-group-name`
+- Get group IdP Sync settings by organization — `reference/api/enterprise#get-group-idp-sync-settings-by-organization`
+- Get group members by group ID — `reference/api/enterprise#get-group-members-by-group-id`
+- Get group members by organization and group name — `reference/api/enterprise#get-group-members-by-organization-and-group-name`
+- Get groups — `reference/api/enterprise#get-groups`
+- Get groups by organization — `reference/api/enterprise#get-groups-by-organization`
+- Get licenses — `reference/api/enterprise#get-licenses`
+- Get OAuth2 application — `reference/api/enterprise#get-oauth2-application`
+- Get OAuth2 application secrets — `reference/api/enterprise#get-oauth2-application-secrets`
+- Get OAuth2 applications — `reference/api/enterprise#get-oauth2-applications`
+- Get OAuth2 client configuration (RFC 7592) — `reference/api/enterprise#get-oauth2-client-configuration-rfc-7592`
+- Get organization IdP Sync settings — `reference/api/enterprise#get-organization-idp-sync-settings`
+- Get role IdP Sync settings by organization — `reference/api/enterprise#get-role-idp-sync-settings-by-organization`
+- Get template ACLs — `reference/api/enterprise#get-template-acls`
+- Get template available acl users/groups — `reference/api/enterprise#get-template-available-acl-usersgroups`
+- Get the available idp sync claim fields — `reference/api/enterprise#get-the-available-idp-sync-claim-fields`
+- Get the available organization idp sync claim fields — `reference/api/enterprise#get-the-available-organization-idp-sync-claim-fields`
+- Get the idp sync claim field values — `reference/api/enterprise#get-the-idp-sync-claim-field-values`
+- Get the organization idp sync claim field values — `reference/api/enterprise#get-the-organization-idp-sync-claim-field-values`
+- Get user quiet hours schedule — `reference/api/enterprise#get-user-quiet-hours-schedule`
+- Get workspace external agent credentials — `reference/api/enterprise#get-workspace-external-agent-credentials`
+- Get workspace proxies — `reference/api/enterprise#get-workspace-proxies`
+- Get workspace proxy — `reference/api/enterprise#get-workspace-proxy`
+- Get workspace quota by user — `reference/api/enterprise#get-workspace-quota-by-user`
+- Get workspace quota by user deprecated — `reference/api/enterprise#get-workspace-quota-by-user-deprecated`
+- Get workspace sharing settings for organization — `reference/api/enterprise#get-workspace-sharing-settings-for-organization`
+- Invalidate presets for template — `reference/api/enterprise#invalidate-presets-for-template`
+- List provisioner key — `reference/api/enterprise#list-provisioner-key`
+- List provisioner key daemons — `reference/api/enterprise#list-provisioner-key-daemons`
+- OAuth2 authorization request (GET - show authorization page) — `reference/api/enterprise#oauth2-authorization-request-get---show-authorization-page`
+- OAuth2 authorization request (POST - process authorization) — `reference/api/enterprise#oauth2-authorization-request-post---process-authorization`
+- OAuth2 authorization server metadata — `reference/api/enterprise#oauth2-authorization-server-metadata`
+- OAuth2 dynamic client registration (RFC 7591) — `reference/api/enterprise#oauth2-dynamic-client-registration-rfc-7591`
+- OAuth2 protected resource metadata — `reference/api/enterprise#oauth2-protected-resource-metadata`
+- OAuth2 token exchange — `reference/api/enterprise#oauth2-token-exchange`
+- Revoke OAuth2 tokens (RFC 7009) — `reference/api/enterprise#revoke-oauth2-tokens-rfc-7009`
+- SCIM 2.0: Create new user — `reference/api/enterprise#scim-20-create-new-user`
+- SCIM 2.0: Get user by ID — `reference/api/enterprise#scim-20-get-user-by-id`
+- SCIM 2.0: Get users — `reference/api/enterprise#scim-20-get-users`
+- SCIM 2.0: Replace user account — `reference/api/enterprise#scim-20-replace-user-account`
+- SCIM 2.0: Service Provider Config — `reference/api/enterprise#scim-20-service-provider-config`
+- SCIM 2.0: Update user account — `reference/api/enterprise#scim-20-update-user-account`
+- Serve provisioner daemon — `reference/api/enterprise#serve-provisioner-daemon`
+- Update appearance — `reference/api/enterprise#update-appearance`
+- Update group by name — `reference/api/enterprise#update-group-by-name`
+- Update group IdP Sync config — `reference/api/enterprise#update-group-idp-sync-config`
+- Update group IdP Sync mapping — `reference/api/enterprise#update-group-idp-sync-mapping`
+- Update group IdP Sync settings by organization — `reference/api/enterprise#update-group-idp-sync-settings-by-organization`
+- Update license entitlements — `reference/api/enterprise#update-license-entitlements`
+- Update notification template dispatch method — `reference/api/enterprise#update-notification-template-dispatch-method`
+- Update OAuth2 application — `reference/api/enterprise#update-oauth2-application`
+- Update OAuth2 client configuration (RFC 7592) — `reference/api/enterprise#update-oauth2-client-configuration-rfc-7592`
+- Update organization IdP Sync config — `reference/api/enterprise#update-organization-idp-sync-config`
+- Update organization IdP Sync mapping — `reference/api/enterprise#update-organization-idp-sync-mapping`
+- Update organization IdP Sync settings — `reference/api/enterprise#update-organization-idp-sync-settings`
+- Update role IdP Sync config — `reference/api/enterprise#update-role-idp-sync-config`
+- Update role IdP Sync mapping — `reference/api/enterprise#update-role-idp-sync-mapping`
+- Update role IdP Sync settings by organization — `reference/api/enterprise#update-role-idp-sync-settings-by-organization`
+- Update template ACL — `reference/api/enterprise#update-template-acl`
+- Update user quiet hours schedule — `reference/api/enterprise#update-user-quiet-hours-schedule`
+- Update workspace proxy — `reference/api/enterprise#update-workspace-proxy`
+- Update workspace sharing settings for organization — `reference/api/enterprise#update-workspace-sharing-settings-for-organization`
+- Upsert group AI budget — `reference/api/enterprise#upsert-group-ai-budget`
+- Files — `reference/api/files`
+- Get file by ID — `reference/api/files#get-file-by-id`
+- Upload file — `reference/api/files#upload-file`
+- General — `reference/api/general`
+- API root handler — `reference/api/general#api-root-handler`
+- Build info — `reference/api/general#build-info`
+- Get deployment config — `reference/api/general#get-deployment-config`
+- Get deployment stats — `reference/api/general#get-deployment-stats`
+- Get enabled experiments — `reference/api/general#get-enabled-experiments`
+- Get safe experiments — `reference/api/general#get-safe-experiments`
+- Get token config — `reference/api/general#get-token-config`
+- Report CSP violations — `reference/api/general#report-csp-violations`
+- SSH Config — `reference/api/general#ssh-config`
+- Update check — `reference/api/general#update-check`
+- Git — `reference/api/git`
+- Delete external auth user link by ID — `reference/api/git#delete-external-auth-user-link-by-id`
+- Get external auth by ID — `reference/api/git#get-external-auth-by-id`
+- Get external auth device by ID — `reference/api/git#get-external-auth-device-by-id`
+- Get user external auths — `reference/api/git#get-user-external-auths`
+- Post external auth device by ID — `reference/api/git#post-external-auth-device-by-id`
+- InitScript — `reference/api/initscript`
+- Get agent init script — `reference/api/initscript#get-agent-init-script`
+- Insights — `reference/api/insights`
+- Get deployment DAUs — `reference/api/insights#get-deployment-daus`
+- Get insights about templates — `reference/api/insights#get-insights-about-templates`
+- Get insights about user activity — `reference/api/insights#get-insights-about-user-activity`
+- Get insights about user latency — `reference/api/insights#get-insights-about-user-latency`
+- Get insights about user status counts — `reference/api/insights#get-insights-about-user-status-counts`
+- Members — `reference/api/members`
+- Add organization member — `reference/api/members#add-organization-member`
+- Assign role to organization member — `reference/api/members#assign-role-to-organization-member`
+- Delete a custom organization role — `reference/api/members#delete-a-custom-organization-role`
+- Get member roles by organization — `reference/api/members#get-member-roles-by-organization`
+- Get organization member — `reference/api/members#get-organization-member`
+- Get site member roles — `reference/api/members#get-site-member-roles`
+- Insert a custom organization role — `reference/api/members#insert-a-custom-organization-role`
+- List organization members — `reference/api/members#list-organization-members`
+- Paginated organization members — `reference/api/members#paginated-organization-members`
+- Remove organization member — `reference/api/members#remove-organization-member`
+- Update a custom organization role — `reference/api/members#update-a-custom-organization-role`
+- Notifications — `reference/api/notifications`
+- Get custom notification templates — `reference/api/notifications#get-custom-notification-templates`
+- Get notification dispatch methods — `reference/api/notifications#get-notification-dispatch-methods`
+- Get notifications settings — `reference/api/notifications#get-notifications-settings`
+- Get system notification templates — `reference/api/notifications#get-system-notification-templates`
+- Get user notification preferences — `reference/api/notifications#get-user-notification-preferences`
+- List inbox notifications — `reference/api/notifications#list-inbox-notifications`
+- Mark all unread notifications as read — `reference/api/notifications#mark-all-unread-notifications-as-read`
+- Send a custom notification — `reference/api/notifications#send-a-custom-notification`
+- Send a test notification — `reference/api/notifications#send-a-test-notification`
+- Update notifications settings — `reference/api/notifications#update-notifications-settings`
+- Update read status of a notification — `reference/api/notifications#update-read-status-of-a-notification`
+- Update user notification preferences — `reference/api/notifications#update-user-notification-preferences`
+- Watch for new inbox notifications — `reference/api/notifications#watch-for-new-inbox-notifications`
+- Organizations — `reference/api/organizations`
+- Create organization — `reference/api/organizations#create-organization`
+- Delete organization — `reference/api/organizations#delete-organization`
+- Get organization by ID — `reference/api/organizations#get-organization-by-id`
+- Get organizations — `reference/api/organizations#get-organizations`
+- Get provisioner job — `reference/api/organizations#get-provisioner-job`
+- Get provisioner jobs — `reference/api/organizations#get-provisioner-jobs`
+- Update organization — `reference/api/organizations#update-organization`
+- PortSharing — `reference/api/portsharing`
+- Delete workspace agent port share — `reference/api/portsharing#delete-workspace-agent-port-share`
+- Get workspace agent port shares — `reference/api/portsharing#get-workspace-agent-port-shares`
+- Upsert workspace agent port share — `reference/api/portsharing#upsert-workspace-agent-port-share`
+- Prebuilds — `reference/api/prebuilds`
+- Get prebuilds settings — `reference/api/prebuilds#get-prebuilds-settings`
+- Update prebuilds settings — `reference/api/prebuilds#update-prebuilds-settings`
+- Provisioning — `reference/api/provisioning`
+- Get provisioner daemons — `reference/api/provisioning#get-provisioner-daemons`
+- Schemas — `reference/api/schemas`
+- agentsdk.AuthenticateResponse — `reference/api/schemas#agentsdkauthenticateresponse`
+- agentsdk.AWSInstanceIdentityToken — `reference/api/schemas#agentsdkawsinstanceidentitytoken`
+- agentsdk.AzureInstanceIdentityToken — `reference/api/schemas#agentsdkazureinstanceidentitytoken`
+- agentsdk.ExternalAuthResponse — `reference/api/schemas#agentsdkexternalauthresponse`
+- agentsdk.GitSSHKey — `reference/api/schemas#agentsdkgitsshkey`
+- agentsdk.GoogleInstanceIdentityToken — `reference/api/schemas#agentsdkgoogleinstanceidentitytoken`
+- agentsdk.Log — `reference/api/schemas#agentsdklog`
+- agentsdk.PatchAppStatus — `reference/api/schemas#agentsdkpatchappstatus`
+- agentsdk.PatchLogs — `reference/api/schemas#agentsdkpatchlogs`
+- agentsdk.PostLogSourceRequest — `reference/api/schemas#agentsdkpostlogsourcerequest`
+- agentsdk.ReinitializationEvent — `reference/api/schemas#agentsdkreinitializationevent`
+- agentsdk.ReinitializationReason — `reference/api/schemas#agentsdkreinitializationreason`
+- coderd.cspViolation — `reference/api/schemas#coderdcspviolation`
+- coderd.SCIMUser — `reference/api/schemas#coderdscimuser`
+- codersdk.ACLAvailable — `reference/api/schemas#codersdkaclavailable`
+- codersdk.AddLicenseRequest — `reference/api/schemas#codersdkaddlicenserequest`
+- codersdk.AgentChatSendShortcut — `reference/api/schemas#codersdkagentchatsendshortcut`
+- codersdk.AgentConnectionTiming — `reference/api/schemas#codersdkagentconnectiontiming`
+- codersdk.AgentDisplayMode — `reference/api/schemas#codersdkagentdisplaymode`
+- codersdk.AgentScriptTiming — `reference/api/schemas#codersdkagentscripttiming`
+- codersdk.AgentSubsystem — `reference/api/schemas#codersdkagentsubsystem`
+- codersdk.AIBridgeAgenticAction — `reference/api/schemas#codersdkaibridgeagenticaction`
+- codersdk.AIBridgeAnthropicConfig — `reference/api/schemas#codersdkaibridgeanthropicconfig`
+- codersdk.AIBridgeBedrockConfig — `reference/api/schemas#codersdkaibridgebedrockconfig`
+- codersdk.AIBridgeConfig — `reference/api/schemas#codersdkaibridgeconfig`
+- codersdk.AIBridgeInterception — `reference/api/schemas#codersdkaibridgeinterception`
+- codersdk.AIBridgeListInterceptionsResponse — `reference/api/schemas#codersdkaibridgelistinterceptionsresponse`
+- codersdk.AIBridgeListSessionsResponse — `reference/api/schemas#codersdkaibridgelistsessionsresponse`
+- codersdk.AIBridgeModelThought — `reference/api/schemas#codersdkaibridgemodelthought`
+- codersdk.AIBridgeOpenAIConfig — `reference/api/schemas#codersdkaibridgeopenaiconfig`
+- codersdk.AIBridgeProxyConfig — `reference/api/schemas#codersdkaibridgeproxyconfig`
+- codersdk.AIBridgeSession — `reference/api/schemas#codersdkaibridgesession`
+- codersdk.AIBridgeSessionThreadsResponse — `reference/api/schemas#codersdkaibridgesessionthreadsresponse`
+- codersdk.AIBridgeSessionThreadsTokenUsage — `reference/api/schemas#codersdkaibridgesessionthreadstokenusage`
+- codersdk.AIBridgeSessionTokenUsageSummary — `reference/api/schemas#codersdkaibridgesessiontokenusagesummary`
+- codersdk.AIBridgeThread — `reference/api/schemas#codersdkaibridgethread`
+- codersdk.AIBridgeTokenUsage — `reference/api/schemas#codersdkaibridgetokenusage`
+- codersdk.AIBridgeToolCall — `reference/api/schemas#codersdkaibridgetoolcall`
+- codersdk.AIBridgeToolUsage — `reference/api/schemas#codersdkaibridgetoolusage`
+- codersdk.AIBridgeUserPrompt — `reference/api/schemas#codersdkaibridgeuserprompt`
+- codersdk.AIConfig — `reference/api/schemas#codersdkaiconfig`
+- codersdk.AIProvider — `reference/api/schemas#codersdkaiprovider`
+- codersdk.AIProviderConfig — `reference/api/schemas#codersdkaiproviderconfig`
+- codersdk.AIProviderKey — `reference/api/schemas#codersdkaiproviderkey`
+- codersdk.AIProviderKeyMutation — `reference/api/schemas#codersdkaiproviderkeymutation`
+- codersdk.AIProviderSettings — `reference/api/schemas#codersdkaiprovidersettings`
+- codersdk.AIProviderType — `reference/api/schemas#codersdkaiprovidertype`
+- codersdk.APIAllowListTarget — `reference/api/schemas#codersdkapiallowlisttarget`
+- codersdk.APIKey — `reference/api/schemas#codersdkapikey`
+- codersdk.APIKeyScope — `reference/api/schemas#codersdkapikeyscope`
+- codersdk.AppearanceConfig — `reference/api/schemas#codersdkappearanceconfig`
+- codersdk.AppHostResponse — `reference/api/schemas#codersdkapphostresponse`
+- codersdk.ArchiveTemplateVersionsRequest — `reference/api/schemas#codersdkarchivetemplateversionsrequest`
+- codersdk.AssignableRoles — `reference/api/schemas#codersdkassignableroles`
+- codersdk.AuditAction — `reference/api/schemas#codersdkauditaction`
+- codersdk.AuditDiff — `reference/api/schemas#codersdkauditdiff`
+- codersdk.AuditDiffField — `reference/api/schemas#codersdkauditdifffield`
+- codersdk.AuditLog — `reference/api/schemas#codersdkauditlog`
+- codersdk.AuditLogResponse — `reference/api/schemas#codersdkauditlogresponse`
+- codersdk.AuthMethod — `reference/api/schemas#codersdkauthmethod`
+- codersdk.AuthMethods — `reference/api/schemas#codersdkauthmethods`
+- codersdk.AuthorizationCheck — `reference/api/schemas#codersdkauthorizationcheck`
+- codersdk.AuthorizationObject — `reference/api/schemas#codersdkauthorizationobject`
+- codersdk.AuthorizationRequest — `reference/api/schemas#codersdkauthorizationrequest`
+- codersdk.AuthorizationResponse — `reference/api/schemas#codersdkauthorizationresponse`
+- codersdk.AutomaticUpdates — `reference/api/schemas#codersdkautomaticupdates`
+- codersdk.BannerConfig — `reference/api/schemas#codersdkbannerconfig`
+- codersdk.BuildInfoResponse — `reference/api/schemas#codersdkbuildinforesponse`
+- codersdk.BuildReason — `reference/api/schemas#codersdkbuildreason`
+- codersdk.ChangePasswordWithOneTimePasscodeRequest — `reference/api/schemas#codersdkchangepasswordwithonetimepasscoderequest`
+- codersdk.Chat — `reference/api/schemas#codersdkchat`
+- codersdk.ChatACL — `reference/api/schemas#codersdkchatacl`
+- codersdk.ChatBusyBehavior — `reference/api/schemas#codersdkchatbusybehavior`
+- codersdk.ChatClientType — `reference/api/schemas#codersdkchatclienttype`
+- codersdk.ChatConfig — `reference/api/schemas#codersdkchatconfig`
+- codersdk.ChatDiffContents — `reference/api/schemas#codersdkchatdiffcontents`
+- codersdk.ChatDiffStatus — `reference/api/schemas#codersdkchatdiffstatus`
+- codersdk.ChatError — `reference/api/schemas#codersdkchaterror`
+- codersdk.ChatErrorKind — `reference/api/schemas#codersdkchaterrorkind`
+- codersdk.ChatFileMetadata — `reference/api/schemas#codersdkchatfilemetadata`
+- codersdk.ChatGroup — `reference/api/schemas#codersdkchatgroup`
+- codersdk.ChatInputPart — `reference/api/schemas#codersdkchatinputpart`
+- codersdk.ChatInputPartType — `reference/api/schemas#codersdkchatinputparttype`
+- codersdk.ChatMessage — `reference/api/schemas#codersdkchatmessage`
+- codersdk.ChatMessagePart — `reference/api/schemas#codersdkchatmessagepart`
+- codersdk.ChatMessagePartType — `reference/api/schemas#codersdkchatmessageparttype`
+- codersdk.ChatMessageRole — `reference/api/schemas#codersdkchatmessagerole`
+- codersdk.ChatMessagesResponse — `reference/api/schemas#codersdkchatmessagesresponse`
+- codersdk.ChatMessageUsage — `reference/api/schemas#codersdkchatmessageusage`
+- codersdk.ChatModel — `reference/api/schemas#codersdkchatmodel`
+- codersdk.ChatModelProvider — `reference/api/schemas#codersdkchatmodelprovider`
+- codersdk.ChatModelProviderUnavailableReason — `reference/api/schemas#codersdkchatmodelproviderunavailablereason`
+- codersdk.ChatModelsResponse — `reference/api/schemas#codersdkchatmodelsresponse`
+- codersdk.ChatPlanMode — `reference/api/schemas#codersdkchatplanmode`
+- codersdk.ChatPrompt — `reference/api/schemas#codersdkchatprompt`
+- codersdk.ChatPromptsResponse — `reference/api/schemas#codersdkchatpromptsresponse`
+- codersdk.ChatQueuedMessage — `reference/api/schemas#codersdkchatqueuedmessage`
+- codersdk.ChatRetentionDaysResponse — `reference/api/schemas#codersdkchatretentiondaysresponse`
+- codersdk.ChatRole — `reference/api/schemas#codersdkchatrole`
+- codersdk.ChatStatus — `reference/api/schemas#codersdkchatstatus`
+- codersdk.ChatStreamActionRequired — `reference/api/schemas#codersdkchatstreamactionrequired`
+- codersdk.ChatStreamEvent — `reference/api/schemas#codersdkchatstreamevent`
+- codersdk.ChatStreamEventType — `reference/api/schemas#codersdkchatstreameventtype`
+- codersdk.ChatStreamMessagePart — `reference/api/schemas#codersdkchatstreammessagepart`
+- codersdk.ChatStreamRetry — `reference/api/schemas#codersdkchatstreamretry`
+- codersdk.ChatStreamStatus — `reference/api/schemas#codersdkchatstreamstatus`
+- codersdk.ChatStreamToolCall — `reference/api/schemas#codersdkchatstreamtoolcall`
+- codersdk.ChatUser — `reference/api/schemas#codersdkchatuser`
+- codersdk.ChatWatchEvent — `reference/api/schemas#codersdkchatwatchevent`
+- codersdk.ChatWatchEventKind — `reference/api/schemas#codersdkchatwatcheventkind`
+- codersdk.ConnectionLatency — `reference/api/schemas#codersdkconnectionlatency`
+- codersdk.ConnectionLog — `reference/api/schemas#codersdkconnectionlog`
+- codersdk.ConnectionLogResponse — `reference/api/schemas#codersdkconnectionlogresponse`
+- codersdk.ConnectionLogSSHInfo — `reference/api/schemas#codersdkconnectionlogsshinfo`
+- codersdk.ConnectionLogWebInfo — `reference/api/schemas#codersdkconnectionlogwebinfo`
+- codersdk.ConnectionType — `reference/api/schemas#codersdkconnectiontype`
+- codersdk.ConvertLoginRequest — `reference/api/schemas#codersdkconvertloginrequest`
+- codersdk.CORSBehavior — `reference/api/schemas#codersdkcorsbehavior`
+- codersdk.CreateAIProviderRequest — `reference/api/schemas#codersdkcreateaiproviderrequest`
+- codersdk.CreateChatMessageRequest — `reference/api/schemas#codersdkcreatechatmessagerequest`
+- codersdk.CreateChatMessageResponse — `reference/api/schemas#codersdkcreatechatmessageresponse`
+- codersdk.CreateChatRequest — `reference/api/schemas#codersdkcreatechatrequest`
+- codersdk.CreateFirstUserOnboardingInfo — `reference/api/schemas#codersdkcreatefirstuseronboardinginfo`
+- codersdk.CreateFirstUserRequest — `reference/api/schemas#codersdkcreatefirstuserrequest`
+- codersdk.CreateFirstUserResponse — `reference/api/schemas#codersdkcreatefirstuserresponse`
+- codersdk.CreateFirstUserTrialInfo — `reference/api/schemas#codersdkcreatefirstusertrialinfo`
+- codersdk.CreateGroupRequest — `reference/api/schemas#codersdkcreategrouprequest`
+- codersdk.CreateOrganizationRequest — `reference/api/schemas#codersdkcreateorganizationrequest`
+- codersdk.CreateProvisionerKeyResponse — `reference/api/schemas#codersdkcreateprovisionerkeyresponse`
+- codersdk.CreateTaskRequest — `reference/api/schemas#codersdkcreatetaskrequest`
+- codersdk.CreateTemplateRequest — `reference/api/schemas#codersdkcreatetemplaterequest`
+- codersdk.CreateTemplateVersionDryRunRequest — `reference/api/schemas#codersdkcreatetemplateversiondryrunrequest`
+- codersdk.CreateTemplateVersionRequest — `reference/api/schemas#codersdkcreatetemplateversionrequest`
+- codersdk.CreateTestAuditLogRequest — `reference/api/schemas#codersdkcreatetestauditlogrequest`
+- codersdk.CreateTokenRequest — `reference/api/schemas#codersdkcreatetokenrequest`
+- codersdk.CreateUserRequestWithOrgs — `reference/api/schemas#codersdkcreateuserrequestwithorgs`
+- codersdk.CreateUserSecretRequest — `reference/api/schemas#codersdkcreateusersecretrequest`
+- codersdk.CreateUserSkillRequest — `reference/api/schemas#codersdkcreateuserskillrequest`
+- codersdk.CreateWorkspaceBuildReason — `reference/api/schemas#codersdkcreateworkspacebuildreason`
+- codersdk.CreateWorkspaceBuildRequest — `reference/api/schemas#codersdkcreateworkspacebuildrequest`
+- codersdk.CreateWorkspaceProxyRequest — `reference/api/schemas#codersdkcreateworkspaceproxyrequest`
+- codersdk.CreateWorkspaceRequest — `reference/api/schemas#codersdkcreateworkspacerequest`
+- codersdk.CryptoKey — `reference/api/schemas#codersdkcryptokey`
+- codersdk.CryptoKeyFeature — `reference/api/schemas#codersdkcryptokeyfeature`
+- codersdk.CustomNotificationContent — `reference/api/schemas#codersdkcustomnotificationcontent`
+- codersdk.CustomNotificationRequest — `reference/api/schemas#codersdkcustomnotificationrequest`
+- codersdk.CustomRoleRequest — `reference/api/schemas#codersdkcustomrolerequest`
+- codersdk.DangerousConfig — `reference/api/schemas#codersdkdangerousconfig`
+- codersdk.DAUEntry — `reference/api/schemas#codersdkdauentry`
+- codersdk.DAUsResponse — `reference/api/schemas#codersdkdausresponse`
+- codersdk.DeleteExternalAuthByIDResponse — `reference/api/schemas#codersdkdeleteexternalauthbyidresponse`
+- codersdk.DeleteWebpushSubscription — `reference/api/schemas#codersdkdeletewebpushsubscription`
+- codersdk.DeleteWorkspaceAgentPortShareRequest — `reference/api/schemas#codersdkdeleteworkspaceagentportsharerequest`
+- codersdk.DeploymentConfig — `reference/api/schemas#codersdkdeploymentconfig`
+- codersdk.DeploymentStats — `reference/api/schemas#codersdkdeploymentstats`
+- codersdk.DeploymentValues — `reference/api/schemas#codersdkdeploymentvalues`
+- codersdk.DERP — `reference/api/schemas#codersdkderp`
+- codersdk.DERPConfig — `reference/api/schemas#codersdkderpconfig`
+- codersdk.DERPRegion — `reference/api/schemas#codersdkderpregion`
+- codersdk.DERPServerConfig — `reference/api/schemas#codersdkderpserverconfig`
+- codersdk.DiagnosticExtra — `reference/api/schemas#codersdkdiagnosticextra`
+- codersdk.DiagnosticSeverityString — `reference/api/schemas#codersdkdiagnosticseveritystring`
+- codersdk.DisplayApp — `reference/api/schemas#codersdkdisplayapp`
+- codersdk.DynamicParametersRequest — `reference/api/schemas#codersdkdynamicparametersrequest`
+- codersdk.DynamicParametersResponse — `reference/api/schemas#codersdkdynamicparametersresponse`
+- codersdk.DynamicTool — `reference/api/schemas#codersdkdynamictool`
+- codersdk.EditChatMessageRequest — `reference/api/schemas#codersdkeditchatmessagerequest`
+- codersdk.EditChatMessageResponse — `reference/api/schemas#codersdkeditchatmessageresponse`
+- codersdk.Entitlement — `reference/api/schemas#codersdkentitlement`
+- codersdk.Entitlements — `reference/api/schemas#codersdkentitlements`
+- codersdk.Experiment — `reference/api/schemas#codersdkexperiment`
+- codersdk.ExternalAgentCredentials — `reference/api/schemas#codersdkexternalagentcredentials`
+- codersdk.ExternalAPIKeyScopes — `reference/api/schemas#codersdkexternalapikeyscopes`
+- codersdk.ExternalAuth — `reference/api/schemas#codersdkexternalauth`
+- codersdk.ExternalAuthAppInstallation — `reference/api/schemas#codersdkexternalauthappinstallation`
+- codersdk.ExternalAuthConfig — `reference/api/schemas#codersdkexternalauthconfig`
+- codersdk.ExternalAuthDevice — `reference/api/schemas#codersdkexternalauthdevice`
+- codersdk.ExternalAuthLink — `reference/api/schemas#codersdkexternalauthlink`
+- codersdk.ExternalAuthUser — `reference/api/schemas#codersdkexternalauthuser`
+- codersdk.Feature — `reference/api/schemas#codersdkfeature`
+- codersdk.FriendlyDiagnostic — `reference/api/schemas#codersdkfriendlydiagnostic`
+- codersdk.GenerateAPIKeyResponse — `reference/api/schemas#codersdkgenerateapikeyresponse`
+- codersdk.GetInboxNotificationResponse — `reference/api/schemas#codersdkgetinboxnotificationresponse`
+- codersdk.GetUsersResponse — `reference/api/schemas#codersdkgetusersresponse`
+- codersdk.GetUserStatusCountsResponse — `reference/api/schemas#codersdkgetuserstatuscountsresponse`
+- codersdk.GithubAuthMethod — `reference/api/schemas#codersdkgithubauthmethod`
+- codersdk.GitSSHKey — `reference/api/schemas#codersdkgitsshkey`
+- codersdk.Group — `reference/api/schemas#codersdkgroup`
+- codersdk.GroupAIBudget — `reference/api/schemas#codersdkgroupaibudget`
+- codersdk.GroupMembersResponse — `reference/api/schemas#codersdkgroupmembersresponse`
+- codersdk.GroupSource — `reference/api/schemas#codersdkgroupsource`
+- codersdk.GroupSyncSettings — `reference/api/schemas#codersdkgroupsyncsettings`
+- codersdk.Healthcheck — `reference/api/schemas#codersdkhealthcheck`
+- codersdk.HealthcheckConfig — `reference/api/schemas#codersdkhealthcheckconfig`
+- codersdk.HTTPCookieConfig — `reference/api/schemas#codersdkhttpcookieconfig`
+- codersdk.InboxNotification — `reference/api/schemas#codersdkinboxnotification`
+- codersdk.InboxNotificationAction — `reference/api/schemas#codersdkinboxnotificationaction`
+- codersdk.InsightsReportInterval — `reference/api/schemas#codersdkinsightsreportinterval`
+- codersdk.InvalidatedPreset — `reference/api/schemas#codersdkinvalidatedpreset`
+- codersdk.InvalidatePresetsResponse — `reference/api/schemas#codersdkinvalidatepresetsresponse`
+- codersdk.IssueReconnectingPTYSignedTokenRequest — `reference/api/schemas#codersdkissuereconnectingptysignedtokenrequest`
+- codersdk.IssueReconnectingPTYSignedTokenResponse — `reference/api/schemas#codersdkissuereconnectingptysignedtokenresponse`
+- codersdk.JobErrorCode — `reference/api/schemas#codersdkjoberrorcode`
+- codersdk.License — `reference/api/schemas#codersdklicense`
+- codersdk.LinkConfig — `reference/api/schemas#codersdklinkconfig`
+- codersdk.ListInboxNotificationsResponse — `reference/api/schemas#codersdklistinboxnotificationsresponse`
+- codersdk.LoggingConfig — `reference/api/schemas#codersdkloggingconfig`
+- codersdk.LoginType — `reference/api/schemas#codersdklogintype`
+- codersdk.LoginWithPasswordRequest — `reference/api/schemas#codersdkloginwithpasswordrequest`
+- codersdk.LoginWithPasswordResponse — `reference/api/schemas#codersdkloginwithpasswordresponse`
+- codersdk.LogLevel — `reference/api/schemas#codersdkloglevel`
+- codersdk.LogSource — `reference/api/schemas#codersdklogsource`
+- codersdk.MatchedProvisioners — `reference/api/schemas#codersdkmatchedprovisioners`
+- codersdk.MinimalOrganization — `reference/api/schemas#codersdkminimalorganization`
+- codersdk.MinimalUser — `reference/api/schemas#codersdkminimaluser`
+- codersdk.NotificationMethodsResponse — `reference/api/schemas#codersdknotificationmethodsresponse`
+- codersdk.NotificationPreference — `reference/api/schemas#codersdknotificationpreference`
+- codersdk.NotificationsConfig — `reference/api/schemas#codersdknotificationsconfig`
+- codersdk.NotificationsEmailAuthConfig — `reference/api/schemas#codersdknotificationsemailauthconfig`
+- codersdk.NotificationsEmailConfig — `reference/api/schemas#codersdknotificationsemailconfig`
+- codersdk.NotificationsEmailTLSConfig — `reference/api/schemas#codersdknotificationsemailtlsconfig`
+- codersdk.NotificationsInboxConfig — `reference/api/schemas#codersdknotificationsinboxconfig`
+- codersdk.NotificationsSettings — `reference/api/schemas#codersdknotificationssettings`
+- codersdk.NotificationsWebhookConfig — `reference/api/schemas#codersdknotificationswebhookconfig`
+- codersdk.NotificationTemplate — `reference/api/schemas#codersdknotificationtemplate`
+- codersdk.NullHCLString — `reference/api/schemas#codersdknullhclstring`
+- codersdk.OAuth2AppEndpoints — `reference/api/schemas#codersdkoauth2appendpoints`
+- codersdk.OAuth2AuthorizationServerMetadata — `reference/api/schemas#codersdkoauth2authorizationservermetadata`
+- codersdk.OAuth2ClientConfiguration — `reference/api/schemas#codersdkoauth2clientconfiguration`
+- codersdk.OAuth2ClientRegistrationRequest — `reference/api/schemas#codersdkoauth2clientregistrationrequest`
+- codersdk.OAuth2ClientRegistrationResponse — `reference/api/schemas#codersdkoauth2clientregistrationresponse`
+- codersdk.OAuth2Config — `reference/api/schemas#codersdkoauth2config`
+- codersdk.OAuth2GithubConfig — `reference/api/schemas#codersdkoauth2githubconfig`
+- codersdk.OAuth2PKCECodeChallengeMethod — `reference/api/schemas#codersdkoauth2pkcecodechallengemethod`
+- codersdk.OAuth2ProtectedResourceMetadata — `reference/api/schemas#codersdkoauth2protectedresourcemetadata`
+- codersdk.OAuth2ProviderApp — `reference/api/schemas#codersdkoauth2providerapp`
+- codersdk.OAuth2ProviderAppSecret — `reference/api/schemas#codersdkoauth2providerappsecret`
+- codersdk.OAuth2ProviderAppSecretFull — `reference/api/schemas#codersdkoauth2providerappsecretfull`
+- codersdk.OAuth2ProviderGrantType — `reference/api/schemas#codersdkoauth2providergranttype`
+- codersdk.OAuth2ProviderResponseType — `reference/api/schemas#codersdkoauth2providerresponsetype`
+- codersdk.OAuth2TokenEndpointAuthMethod — `reference/api/schemas#codersdkoauth2tokenendpointauthmethod`
+- codersdk.OAuthConversionResponse — `reference/api/schemas#codersdkoauthconversionresponse`
+- codersdk.OIDCAuthMethod — `reference/api/schemas#codersdkoidcauthmethod`
+- codersdk.OIDCClaimsResponse — `reference/api/schemas#codersdkoidcclaimsresponse`
+- codersdk.OIDCConfig — `reference/api/schemas#codersdkoidcconfig`
+- codersdk.OptionType — `reference/api/schemas#codersdkoptiontype`
+- codersdk.Organization — `reference/api/schemas#codersdkorganization`
+- codersdk.OrganizationMember — `reference/api/schemas#codersdkorganizationmember`
+- codersdk.OrganizationMemberWithUserData — `reference/api/schemas#codersdkorganizationmemberwithuserdata`
+- codersdk.OrganizationSyncSettings — `reference/api/schemas#codersdkorganizationsyncsettings`
+- codersdk.PaginatedMembersResponse — `reference/api/schemas#codersdkpaginatedmembersresponse`
+- codersdk.ParameterFormType — `reference/api/schemas#codersdkparameterformtype`
+- codersdk.PatchGroupIDPSyncConfigRequest — `reference/api/schemas#codersdkpatchgroupidpsyncconfigrequest`
+- codersdk.PatchGroupIDPSyncMappingRequest — `reference/api/schemas#codersdkpatchgroupidpsyncmappingrequest`
+- codersdk.PatchGroupRequest — `reference/api/schemas#codersdkpatchgrouprequest`
+- codersdk.PatchOrganizationIDPSyncConfigRequest — `reference/api/schemas#codersdkpatchorganizationidpsyncconfigrequest`
+- codersdk.PatchOrganizationIDPSyncMappingRequest — `reference/api/schemas#codersdkpatchorganizationidpsyncmappingrequest`
+- codersdk.PatchRoleIDPSyncConfigRequest — `reference/api/schemas#codersdkpatchroleidpsyncconfigrequest`
+- codersdk.PatchRoleIDPSyncMappingRequest — `reference/api/schemas#codersdkpatchroleidpsyncmappingrequest`
+- codersdk.PatchTemplateVersionRequest — `reference/api/schemas#codersdkpatchtemplateversionrequest`
+- codersdk.PatchWorkspaceProxy — `reference/api/schemas#codersdkpatchworkspaceproxy`
+- codersdk.PauseTaskResponse — `reference/api/schemas#codersdkpausetaskresponse`
+- codersdk.Permission — `reference/api/schemas#codersdkpermission`
+- codersdk.PostOAuth2ProviderAppRequest — `reference/api/schemas#codersdkpostoauth2providerapprequest`
+- codersdk.PostWorkspaceUsageRequest — `reference/api/schemas#codersdkpostworkspaceusagerequest`
+- codersdk.PprofConfig — `reference/api/schemas#codersdkpprofconfig`
+- codersdk.PrebuildsConfig — `reference/api/schemas#codersdkprebuildsconfig`
+- codersdk.PrebuildsSettings — `reference/api/schemas#codersdkprebuildssettings`
+- codersdk.Preset — `reference/api/schemas#codersdkpreset`
+- codersdk.PresetParameter — `reference/api/schemas#codersdkpresetparameter`
+- codersdk.PreviewParameter — `reference/api/schemas#codersdkpreviewparameter`
+- codersdk.PreviewParameterOption — `reference/api/schemas#codersdkpreviewparameteroption`
+- codersdk.PreviewParameterStyling — `reference/api/schemas#codersdkpreviewparameterstyling`
+- codersdk.PreviewParameterValidation — `reference/api/schemas#codersdkpreviewparametervalidation`
+- codersdk.PRInsightsModelBreakdown — `reference/api/schemas#codersdkprinsightsmodelbreakdown`
+- codersdk.PRInsightsPullRequest — `reference/api/schemas#codersdkprinsightspullrequest`
+- codersdk.PRInsightsResponse — `reference/api/schemas#codersdkprinsightsresponse`
+- codersdk.PRInsightsSummary — `reference/api/schemas#codersdkprinsightssummary`
+- codersdk.PRInsightsTimeSeriesEntry — `reference/api/schemas#codersdkprinsightstimeseriesentry`
+- codersdk.PrometheusConfig — `reference/api/schemas#codersdkprometheusconfig`
+- codersdk.ProvisionerConfig — `reference/api/schemas#codersdkprovisionerconfig`
+- codersdk.ProvisionerDaemon — `reference/api/schemas#codersdkprovisionerdaemon`
+- codersdk.ProvisionerDaemonJob — `reference/api/schemas#codersdkprovisionerdaemonjob`
+- codersdk.ProvisionerDaemonStatus — `reference/api/schemas#codersdkprovisionerdaemonstatus`
+- codersdk.ProvisionerJob — `reference/api/schemas#codersdkprovisionerjob`
+- codersdk.ProvisionerJobInput — `reference/api/schemas#codersdkprovisionerjobinput`
+- codersdk.ProvisionerJobLog — `reference/api/schemas#codersdkprovisionerjoblog`
+- codersdk.ProvisionerJobMetadata — `reference/api/schemas#codersdkprovisionerjobmetadata`
+- codersdk.ProvisionerJobStatus — `reference/api/schemas#codersdkprovisionerjobstatus`
+- codersdk.ProvisionerJobType — `reference/api/schemas#codersdkprovisionerjobtype`
+- codersdk.ProvisionerKey — `reference/api/schemas#codersdkprovisionerkey`
+- codersdk.ProvisionerKeyDaemons — `reference/api/schemas#codersdkprovisionerkeydaemons`
+- codersdk.ProvisionerKeyTags — `reference/api/schemas#codersdkprovisionerkeytags`
+- codersdk.ProvisionerLogLevel — `reference/api/schemas#codersdkprovisionerloglevel`
+- codersdk.ProvisionerStorageMethod — `reference/api/schemas#codersdkprovisionerstoragemethod`
+- codersdk.ProvisionerTiming — `reference/api/schemas#codersdkprovisionertiming`
+- codersdk.ProxyHealthReport — `reference/api/schemas#codersdkproxyhealthreport`
+- codersdk.ProxyHealthStatus — `reference/api/schemas#codersdkproxyhealthstatus`
+- codersdk.PutExtendWorkspaceRequest — `reference/api/schemas#codersdkputextendworkspacerequest`
+- codersdk.PutOAuth2ProviderAppRequest — `reference/api/schemas#codersdkputoauth2providerapprequest`
+- codersdk.RateLimitConfig — `reference/api/schemas#codersdkratelimitconfig`
+- codersdk.RBACAction — `reference/api/schemas#codersdkrbacaction`
+- codersdk.RBACResource — `reference/api/schemas#codersdkrbacresource`
+- codersdk.ReducedUser — `reference/api/schemas#codersdkreduceduser`
+- codersdk.Region — `reference/api/schemas#codersdkregion`
+- codersdk.RegionsResponse-codersdk_Region — `reference/api/schemas#codersdkregionsresponse-codersdk_region`
+- codersdk.RegionsResponse-codersdk_WorkspaceProxy — `reference/api/schemas#codersdkregionsresponse-codersdk_workspaceproxy`
+- codersdk.Replica — `reference/api/schemas#codersdkreplica`
+- codersdk.RequestOneTimePasscodeRequest — `reference/api/schemas#codersdkrequestonetimepasscoderequest`
+- codersdk.ResolveAutostartResponse — `reference/api/schemas#codersdkresolveautostartresponse`
+- codersdk.ResourceType — `reference/api/schemas#codersdkresourcetype`
+- codersdk.Response — `reference/api/schemas#codersdkresponse`
+- codersdk.ResumeTaskResponse — `reference/api/schemas#codersdkresumetaskresponse`
+- codersdk.RetentionConfig — `reference/api/schemas#codersdkretentionconfig`
+- codersdk.Role — `reference/api/schemas#codersdkrole`
+- codersdk.RoleSyncSettings — `reference/api/schemas#codersdkrolesyncsettings`
+- codersdk.ServerSentEvent — `reference/api/schemas#codersdkserversentevent`
+- codersdk.ServerSentEventType — `reference/api/schemas#codersdkserversenteventtype`
+- codersdk.SessionCountDeploymentStats — `reference/api/schemas#codersdksessioncountdeploymentstats`
+- codersdk.SessionLifetime — `reference/api/schemas#codersdksessionlifetime`
+- codersdk.ShareableWorkspaceOwners — `reference/api/schemas#codersdkshareableworkspaceowners`
+- codersdk.SharedWorkspaceActor — `reference/api/schemas#codersdksharedworkspaceactor`
+- codersdk.SharedWorkspaceActorType — `reference/api/schemas#codersdksharedworkspaceactortype`
+- codersdk.SlimRole — `reference/api/schemas#codersdkslimrole`
+- codersdk.SSHConfig — `reference/api/schemas#codersdksshconfig`
+- codersdk.SSHConfigResponse — `reference/api/schemas#codersdksshconfigresponse`
+- codersdk.StatsCollectionConfig — `reference/api/schemas#codersdkstatscollectionconfig`
+- codersdk.SupportConfig — `reference/api/schemas#codersdksupportconfig`
+- codersdk.SwaggerConfig — `reference/api/schemas#codersdkswaggerconfig`
+- codersdk.Task — `reference/api/schemas#codersdktask`
+- codersdk.TaskLogEntry — `reference/api/schemas#codersdktasklogentry`
+- codersdk.TaskLogsResponse — `reference/api/schemas#codersdktasklogsresponse`
+- codersdk.TaskLogType — `reference/api/schemas#codersdktasklogtype`
+- codersdk.TaskSendRequest — `reference/api/schemas#codersdktasksendrequest`
+- codersdk.TasksListResponse — `reference/api/schemas#codersdktaskslistresponse`
+- codersdk.TaskState — `reference/api/schemas#codersdktaskstate`
+- codersdk.TaskStateEntry — `reference/api/schemas#codersdktaskstateentry`
+- codersdk.TaskStatus — `reference/api/schemas#codersdktaskstatus`
+- codersdk.TelemetryConfig — `reference/api/schemas#codersdktelemetryconfig`
+- codersdk.Template — `reference/api/schemas#codersdktemplate`
+- codersdk.TemplateACL — `reference/api/schemas#codersdktemplateacl`
+- codersdk.TemplateAppsType — `reference/api/schemas#codersdktemplateappstype`
+- codersdk.TemplateAppUsage — `reference/api/schemas#codersdktemplateappusage`
+- codersdk.TemplateAutostartRequirement — `reference/api/schemas#codersdktemplateautostartrequirement`
+- codersdk.TemplateAutostopRequirement — `reference/api/schemas#codersdktemplateautostoprequirement`
+- codersdk.TemplateBuilderConfig — `reference/api/schemas#codersdktemplatebuilderconfig`
+- codersdk.TemplateBuildTimeStats — `reference/api/schemas#codersdktemplatebuildtimestats`
+- codersdk.TemplateExample — `reference/api/schemas#codersdktemplateexample`
+- codersdk.TemplateGroup — `reference/api/schemas#codersdktemplategroup`
+- codersdk.TemplateInsightsIntervalReport — `reference/api/schemas#codersdktemplateinsightsintervalreport`
+- codersdk.TemplateInsightsReport — `reference/api/schemas#codersdktemplateinsightsreport`
+- codersdk.TemplateInsightsResponse — `reference/api/schemas#codersdktemplateinsightsresponse`
+- codersdk.TemplateParameterUsage — `reference/api/schemas#codersdktemplateparameterusage`
+- codersdk.TemplateParameterValue — `reference/api/schemas#codersdktemplateparametervalue`
+- codersdk.TemplateRole — `reference/api/schemas#codersdktemplaterole`
+- codersdk.TemplateUser — `reference/api/schemas#codersdktemplateuser`
+- codersdk.TemplateVersion — `reference/api/schemas#codersdktemplateversion`
+- codersdk.TemplateVersionExternalAuth — `reference/api/schemas#codersdktemplateversionexternalauth`
+- codersdk.TemplateVersionParameter — `reference/api/schemas#codersdktemplateversionparameter`
+- codersdk.TemplateVersionParameterOption — `reference/api/schemas#codersdktemplateversionparameteroption`
+- codersdk.TemplateVersionVariable — `reference/api/schemas#codersdktemplateversionvariable`
+- codersdk.TemplateVersionWarning — `reference/api/schemas#codersdktemplateversionwarning`
+- codersdk.TerminalFontName — `reference/api/schemas#codersdkterminalfontname`
+- codersdk.ThemeMode — `reference/api/schemas#codersdkthememode`
+- codersdk.ThinkingDisplayMode — `reference/api/schemas#codersdkthinkingdisplaymode`
+- codersdk.TimingStage — `reference/api/schemas#codersdktimingstage`
+- codersdk.TLSConfig — `reference/api/schemas#codersdktlsconfig`
+- codersdk.TokenConfig — `reference/api/schemas#codersdktokenconfig`
+- codersdk.TraceConfig — `reference/api/schemas#codersdktraceconfig`
+- codersdk.TransitionStats — `reference/api/schemas#codersdktransitionstats`
+- codersdk.UpdateActiveTemplateVersion — `reference/api/schemas#codersdkupdateactivetemplateversion`
+- codersdk.UpdateAIProviderRequest — `reference/api/schemas#codersdkupdateaiproviderrequest`
+- codersdk.UpdateAppearanceConfig — `reference/api/schemas#codersdkupdateappearanceconfig`
+- codersdk.UpdateChatACL — `reference/api/schemas#codersdkupdatechatacl`
+- codersdk.UpdateChatRequest — `reference/api/schemas#codersdkupdatechatrequest`
+- codersdk.UpdateChatRetentionDaysRequest — `reference/api/schemas#codersdkupdatechatretentiondaysrequest`
+- codersdk.UpdateCheckResponse — `reference/api/schemas#codersdkupdatecheckresponse`
+- codersdk.UpdateOrganizationRequest — `reference/api/schemas#codersdkupdateorganizationrequest`
+- codersdk.UpdateRoles — `reference/api/schemas#codersdkupdateroles`
+- codersdk.UpdateTaskInputRequest — `reference/api/schemas#codersdkupdatetaskinputrequest`
+- codersdk.UpdateTemplateACL — `reference/api/schemas#codersdkupdatetemplateacl`
+- codersdk.UpdateTemplateMeta — `reference/api/schemas#codersdkupdatetemplatemeta`
+- codersdk.UpdateUserAppearanceSettingsRequest — `reference/api/schemas#codersdkupdateuserappearancesettingsrequest`
+- codersdk.UpdateUserNotificationPreferences — `reference/api/schemas#codersdkupdateusernotificationpreferences`
+- codersdk.UpdateUserPasswordRequest — `reference/api/schemas#codersdkupdateuserpasswordrequest`
+- codersdk.UpdateUserPreferenceSettingsRequest — `reference/api/schemas#codersdkupdateuserpreferencesettingsrequest`
+- codersdk.UpdateUserProfileRequest — `reference/api/schemas#codersdkupdateuserprofilerequest`
+- codersdk.UpdateUserQuietHoursScheduleRequest — `reference/api/schemas#codersdkupdateuserquiethoursschedulerequest`
+- codersdk.UpdateUserSecretRequest — `reference/api/schemas#codersdkupdateusersecretrequest`
+- codersdk.UpdateUserSkillRequest — `reference/api/schemas#codersdkupdateuserskillrequest`
+- codersdk.UpdateWorkspaceACL — `reference/api/schemas#codersdkupdateworkspaceacl`
+- codersdk.UpdateWorkspaceAutomaticUpdatesRequest — `reference/api/schemas#codersdkupdateworkspaceautomaticupdatesrequest`
+- codersdk.UpdateWorkspaceAutostartRequest — `reference/api/schemas#codersdkupdateworkspaceautostartrequest`
+- codersdk.UpdateWorkspaceBuildStateRequest — `reference/api/schemas#codersdkupdateworkspacebuildstaterequest`
+- codersdk.UpdateWorkspaceDormancy — `reference/api/schemas#codersdkupdateworkspacedormancy`
+- codersdk.UpdateWorkspaceRequest — `reference/api/schemas#codersdkupdateworkspacerequest`
+- codersdk.UpdateWorkspaceSharingSettingsRequest — `reference/api/schemas#codersdkupdateworkspacesharingsettingsrequest`
+- codersdk.UpdateWorkspaceTTLRequest — `reference/api/schemas#codersdkupdateworkspacettlrequest`
+- codersdk.UploadChatFileResponse — `reference/api/schemas#codersdkuploadchatfileresponse`
+- codersdk.UploadResponse — `reference/api/schemas#codersdkuploadresponse`
+- codersdk.UpsertGroupAIBudgetRequest — `reference/api/schemas#codersdkupsertgroupaibudgetrequest`
+- codersdk.UpsertWorkspaceAgentPortShareRequest — `reference/api/schemas#codersdkupsertworkspaceagentportsharerequest`
+- codersdk.UsageAppName — `reference/api/schemas#codersdkusageappname`
+- codersdk.UsagePeriod — `reference/api/schemas#codersdkusageperiod`
+- codersdk.UsageStatsConfig — `reference/api/schemas#codersdkusagestatsconfig`
+- codersdk.User — `reference/api/schemas#codersdkuser`
+- codersdk.UserActivity — `reference/api/schemas#codersdkuseractivity`
+- codersdk.UserActivityInsightsReport — `reference/api/schemas#codersdkuseractivityinsightsreport`
+- codersdk.UserActivityInsightsResponse — `reference/api/schemas#codersdkuseractivityinsightsresponse`
+- codersdk.UserAppearanceSettings — `reference/api/schemas#codersdkuserappearancesettings`
+- codersdk.UserLatency — `reference/api/schemas#codersdkuserlatency`
+- codersdk.UserLatencyInsightsReport — `reference/api/schemas#codersdkuserlatencyinsightsreport`
+- codersdk.UserLatencyInsightsResponse — `reference/api/schemas#codersdkuserlatencyinsightsresponse`
+- codersdk.UserLoginType — `reference/api/schemas#codersdkuserlogintype`
+- codersdk.UserParameter — `reference/api/schemas#codersdkuserparameter`
+- codersdk.UserPreferenceSettings — `reference/api/schemas#codersdkuserpreferencesettings`
+- codersdk.UserQuietHoursScheduleConfig — `reference/api/schemas#codersdkuserquiethoursscheduleconfig`
+- codersdk.UserQuietHoursScheduleResponse — `reference/api/schemas#codersdkuserquiethoursscheduleresponse`
+- codersdk.UserSecret — `reference/api/schemas#codersdkusersecret`
+- codersdk.UserSkill — `reference/api/schemas#codersdkuserskill`
+- codersdk.UserSkillMetadata — `reference/api/schemas#codersdkuserskillmetadata`
+- codersdk.UserStatus — `reference/api/schemas#codersdkuserstatus`
+- codersdk.UserStatusChangeCount — `reference/api/schemas#codersdkuserstatuschangecount`
+- codersdk.ValidateUserPasswordRequest — `reference/api/schemas#codersdkvalidateuserpasswordrequest`
+- codersdk.ValidateUserPasswordResponse — `reference/api/schemas#codersdkvalidateuserpasswordresponse`
+- codersdk.ValidationError — `reference/api/schemas#codersdkvalidationerror`
+- codersdk.ValidationMonotonicOrder — `reference/api/schemas#codersdkvalidationmonotonicorder`
+- codersdk.VariableValue — `reference/api/schemas#codersdkvariablevalue`
+- codersdk.WebpushSubscription — `reference/api/schemas#codersdkwebpushsubscription`
+- codersdk.Workspace — `reference/api/schemas#codersdkworkspace`
+- codersdk.WorkspaceACL — `reference/api/schemas#codersdkworkspaceacl`
+- codersdk.WorkspaceAgent — `reference/api/schemas#codersdkworkspaceagent`
+- codersdk.WorkspaceAgentContainer — `reference/api/schemas#codersdkworkspaceagentcontainer`
+- codersdk.WorkspaceAgentContainerPort — `reference/api/schemas#codersdkworkspaceagentcontainerport`
+- codersdk.WorkspaceAgentDevcontainer — `reference/api/schemas#codersdkworkspaceagentdevcontainer`
+- codersdk.WorkspaceAgentDevcontainerAgent — `reference/api/schemas#codersdkworkspaceagentdevcontaineragent`
+- codersdk.WorkspaceAgentDevcontainerStatus — `reference/api/schemas#codersdkworkspaceagentdevcontainerstatus`
+- codersdk.WorkspaceAgentGitServerMessage — `reference/api/schemas#codersdkworkspaceagentgitservermessage`
+- codersdk.WorkspaceAgentGitServerMessageType — `reference/api/schemas#codersdkworkspaceagentgitservermessagetype`
+- codersdk.WorkspaceAgentHealth — `reference/api/schemas#codersdkworkspaceagenthealth`
+- codersdk.WorkspaceAgentLifecycle — `reference/api/schemas#codersdkworkspaceagentlifecycle`
+- codersdk.WorkspaceAgentListContainersResponse — `reference/api/schemas#codersdkworkspaceagentlistcontainersresponse`
+- codersdk.WorkspaceAgentListeningPort — `reference/api/schemas#codersdkworkspaceagentlisteningport`
+- codersdk.WorkspaceAgentListeningPortsResponse — `reference/api/schemas#codersdkworkspaceagentlisteningportsresponse`
+- codersdk.WorkspaceAgentLog — `reference/api/schemas#codersdkworkspaceagentlog`
+- codersdk.WorkspaceAgentLogSource — `reference/api/schemas#codersdkworkspaceagentlogsource`
+- codersdk.WorkspaceAgentPortShare — `reference/api/schemas#codersdkworkspaceagentportshare`
+- codersdk.WorkspaceAgentPortShareLevel — `reference/api/schemas#codersdkworkspaceagentportsharelevel`
+- codersdk.WorkspaceAgentPortShareProtocol — `reference/api/schemas#codersdkworkspaceagentportshareprotocol`
+- codersdk.WorkspaceAgentPortShares — `reference/api/schemas#codersdkworkspaceagentportshares`
+- codersdk.WorkspaceAgentRepoChanges — `reference/api/schemas#codersdkworkspaceagentrepochanges`
+- codersdk.WorkspaceAgentScript — `reference/api/schemas#codersdkworkspaceagentscript`
+- codersdk.WorkspaceAgentScriptStatus — `reference/api/schemas#codersdkworkspaceagentscriptstatus`
+- codersdk.WorkspaceAgentStartupScriptBehavior — `reference/api/schemas#codersdkworkspaceagentstartupscriptbehavior`
+- codersdk.WorkspaceAgentStatus — `reference/api/schemas#codersdkworkspaceagentstatus`
+- codersdk.WorkspaceApp — `reference/api/schemas#codersdkworkspaceapp`
+- codersdk.WorkspaceAppHealth — `reference/api/schemas#codersdkworkspaceapphealth`
+- codersdk.WorkspaceAppOpenIn — `reference/api/schemas#codersdkworkspaceappopenin`
+- codersdk.WorkspaceAppSharingLevel — `reference/api/schemas#codersdkworkspaceappsharinglevel`
+- codersdk.WorkspaceAppStatus — `reference/api/schemas#codersdkworkspaceappstatus`
+- codersdk.WorkspaceAppStatusState — `reference/api/schemas#codersdkworkspaceappstatusstate`
+- codersdk.WorkspaceBuild — `reference/api/schemas#codersdkworkspacebuild`
+- codersdk.WorkspaceBuildParameter — `reference/api/schemas#codersdkworkspacebuildparameter`
+- codersdk.WorkspaceBuildTimings — `reference/api/schemas#codersdkworkspacebuildtimings`
+- codersdk.WorkspaceConnectionLatencyMS — `reference/api/schemas#codersdkworkspaceconnectionlatencyms`
+- codersdk.WorkspaceDeploymentStats — `reference/api/schemas#codersdkworkspacedeploymentstats`
+- codersdk.WorkspaceGroup — `reference/api/schemas#codersdkworkspacegroup`
+- codersdk.WorkspaceHealth — `reference/api/schemas#codersdkworkspacehealth`
+- codersdk.WorkspaceProxy — `reference/api/schemas#codersdkworkspaceproxy`
+- codersdk.WorkspaceProxyStatus — `reference/api/schemas#codersdkworkspaceproxystatus`
+- codersdk.WorkspaceQuota — `reference/api/schemas#codersdkworkspacequota`
+- codersdk.WorkspaceResource — `reference/api/schemas#codersdkworkspaceresource`
+- codersdk.WorkspaceResourceMetadata — `reference/api/schemas#codersdkworkspaceresourcemetadata`
+- codersdk.WorkspaceRole — `reference/api/schemas#codersdkworkspacerole`
+- codersdk.WorkspaceSharingSettings — `reference/api/schemas#codersdkworkspacesharingsettings`
+- codersdk.WorkspacesResponse — `reference/api/schemas#codersdkworkspacesresponse`
+- codersdk.WorkspaceStatus — `reference/api/schemas#codersdkworkspacestatus`
+- codersdk.WorkspaceTransition — `reference/api/schemas#codersdkworkspacetransition`
+- codersdk.WorkspaceUser — `reference/api/schemas#codersdkworkspaceuser`
+- derp.BytesSentRecv — `reference/api/schemas#derpbytessentrecv`
+- derp.ServerInfoMessage — `reference/api/schemas#derpserverinfomessage`
+- health.Code — `reference/api/schemas#healthcode`
+- health.Message — `reference/api/schemas#healthmessage`
+- healthsdk.AccessURLReport — `reference/api/schemas#healthsdkaccessurlreport`
+- healthsdk.DatabaseReport — `reference/api/schemas#healthsdkdatabasereport`
+- healthsdk.DERPHealthReport — `reference/api/schemas#healthsdkderphealthreport`
+- healthsdk.DERPNodeReport — `reference/api/schemas#healthsdkderpnodereport`
+- healthsdk.DERPRegionReport — `reference/api/schemas#healthsdkderpregionreport`
+- healthsdk.HealthcheckReport — `reference/api/schemas#healthsdkhealthcheckreport`
+- healthsdk.HealthSection — `reference/api/schemas#healthsdkhealthsection`
+- healthsdk.HealthSettings — `reference/api/schemas#healthsdkhealthsettings`
+- healthsdk.ProvisionerDaemonsReport — `reference/api/schemas#healthsdkprovisionerdaemonsreport`
+- healthsdk.ProvisionerDaemonsReportItem — `reference/api/schemas#healthsdkprovisionerdaemonsreportitem`
+- healthsdk.STUNReport — `reference/api/schemas#healthsdkstunreport`
+- healthsdk.UpdateHealthSettings — `reference/api/schemas#healthsdkupdatehealthsettings`
+- healthsdk.WebsocketReport — `reference/api/schemas#healthsdkwebsocketreport`
+- healthsdk.WorkspaceProxyReport — `reference/api/schemas#healthsdkworkspaceproxyreport`
+- health.Severity — `reference/api/schemas#healthseverity`
+- key.NodePublic — `reference/api/schemas#keynodepublic`
+- netcheck.Report — `reference/api/schemas#netcheckreport`
+- oauth2.Token — `reference/api/schemas#oauth2token`
+- regexp.Regexp — `reference/api/schemas#regexpregexp`
+- serpent.Annotations — `reference/api/schemas#serpentannotations`
+- serpent.Group — `reference/api/schemas#serpentgroup`
+- serpent.HostPort — `reference/api/schemas#serpenthostport`
+- serpent.Option — `reference/api/schemas#serpentoption`
+- serpent.Regexp — `reference/api/schemas#serpentregexp`
+- serpent.Struct-array_codersdk_ExternalAuthConfig — `reference/api/schemas#serpentstruct-array_codersdk_externalauthconfig`
+- serpent.Struct-array_codersdk_LinkConfig — `reference/api/schemas#serpentstruct-array_codersdk_linkconfig`
+- serpent.URL — `reference/api/schemas#serpenturl`
+- serpent.ValueSource — `reference/api/schemas#serpentvaluesource`
+- tailcfg.DERPHomeParams — `reference/api/schemas#tailcfgderphomeparams`
+- tailcfg.DERPMap — `reference/api/schemas#tailcfgderpmap`
+- tailcfg.DERPNode — `reference/api/schemas#tailcfgderpnode`
+- tailcfg.DERPRegion — `reference/api/schemas#tailcfgderpregion`
+- url.Userinfo — `reference/api/schemas#urluserinfo`
+- uuid.NullUUID — `reference/api/schemas#uuidnulluuid`
+- workspaceapps.AccessMethod — `reference/api/schemas#workspaceappsaccessmethod`
+- workspaceapps.IssueTokenRequest — `reference/api/schemas#workspaceappsissuetokenrequest`
+- workspaceapps.Request — `reference/api/schemas#workspaceappsrequest`
+- workspaceapps.StatsReport — `reference/api/schemas#workspaceappsstatsreport`
+- workspacesdk.AgentConnectionInfo — `reference/api/schemas#workspacesdkagentconnectioninfo`
+- workspacesdk.AgentUpdate — `reference/api/schemas#workspacesdkagentupdate`
+- workspacesdk.BuildUpdate — `reference/api/schemas#workspacesdkbuildupdate`
+- workspacesdk.ConnectionWatchEvent — `reference/api/schemas#workspacesdkconnectionwatchevent`
+- workspacesdk.WatchError — `reference/api/schemas#workspacesdkwatcherror`
+- workspacesdk.WatchErrorCode — `reference/api/schemas#workspacesdkwatcherrorcode`
+- wsproxysdk.CryptoKeysResponse — `reference/api/schemas#wsproxysdkcryptokeysresponse`
+- wsproxysdk.DeregisterWorkspaceProxyRequest — `reference/api/schemas#wsproxysdkderegisterworkspaceproxyrequest`
+- wsproxysdk.IssueSignedAppTokenResponse — `reference/api/schemas#wsproxysdkissuesignedapptokenresponse`
+- wsproxysdk.RegisterWorkspaceProxyRequest — `reference/api/schemas#wsproxysdkregisterworkspaceproxyrequest`
+- wsproxysdk.RegisterWorkspaceProxyResponse — `reference/api/schemas#wsproxysdkregisterworkspaceproxyresponse`
+- wsproxysdk.ReportAppStatsRequest — `reference/api/schemas#wsproxysdkreportappstatsrequest`
+- Secrets — `reference/api/secrets`
+- Create a new user secret — `reference/api/secrets#create-a-new-user-secret`
+- Delete a user secret — `reference/api/secrets#delete-a-user-secret`
+- Get a user secret by name — `reference/api/secrets#get-a-user-secret-by-name`
+- List user secrets — `reference/api/secrets#list-user-secrets`
+- Update a user secret — `reference/api/secrets#update-a-user-secret`
+- Tasks — `reference/api/tasks`
+- Create a new AI task — `reference/api/tasks#create-a-new-ai-task`
+- Delete AI task — `reference/api/tasks#delete-ai-task`
+- Get AI task by ID or name — `reference/api/tasks#get-ai-task-by-id-or-name`
+- Get AI task logs — `reference/api/tasks#get-ai-task-logs`
+- List AI tasks — `reference/api/tasks#list-ai-tasks`
+- Pause task — `reference/api/tasks#pause-task`
+- Resume task — `reference/api/tasks#resume-task`
+- Send input to AI task — `reference/api/tasks#send-input-to-ai-task`
+- Update AI task input — `reference/api/tasks#update-ai-task-input`
+- Upload task log snapshot — `reference/api/tasks#upload-task-log-snapshot`
+- Templates — `reference/api/templates`
+- Archive template unused versions by template id — `reference/api/templates#archive-template-unused-versions-by-template-id`
+- Archive template version — `reference/api/templates#archive-template-version`
+- Cancel template version by ID — `reference/api/templates#cancel-template-version-by-id`
+- Cancel template version dry-run by job ID — `reference/api/templates#cancel-template-version-dry-run-by-job-id`
+- Create template by organization — `reference/api/templates#create-template-by-organization`
+- Create template version by organization — `reference/api/templates#create-template-version-by-organization`
+- Create template version dry-run — `reference/api/templates#create-template-version-dry-run`
+- Delete template by ID — `reference/api/templates#delete-template-by-id`
+- Evaluate dynamic parameters for template version — `reference/api/templates#evaluate-dynamic-parameters-for-template-version`
+- Get all templates — `reference/api/templates#get-all-templates`
+- Get external auth by template version — `reference/api/templates#get-external-auth-by-template-version`
+- Get logs by template version — `reference/api/templates#get-logs-by-template-version`
+- Get previous template version by organization, template, and name — `reference/api/templates#get-previous-template-version-by-organization-template-and-name`
+- Get resources by template version — `reference/api/templates#get-resources-by-template-version`
+- Get rich parameters by template version — `reference/api/templates#get-rich-parameters-by-template-version`
+- Get template DAUs by ID — `reference/api/templates#get-template-daus-by-id`
+- Get template examples — `reference/api/templates#get-template-examples`
+- Get template examples by organization — `reference/api/templates#get-template-examples-by-organization`
+- Get template settings by ID — `reference/api/templates#get-template-settings-by-id`
+- Get template variables by template version — `reference/api/templates#get-template-variables-by-template-version`
+- Get template version by ID — `reference/api/templates#get-template-version-by-id`
+- Get template version by organization, template, and name — `reference/api/templates#get-template-version-by-organization-template-and-name`
+- Get template version by template ID and name — `reference/api/templates#get-template-version-by-template-id-and-name`
+- Get template version dry-run by job ID — `reference/api/templates#get-template-version-dry-run-by-job-id`
+- Get template version dry-run logs by job ID — `reference/api/templates#get-template-version-dry-run-logs-by-job-id`
+- Get template version dry-run matched provisioners — `reference/api/templates#get-template-version-dry-run-matched-provisioners`
+- Get template version dry-run resources by job ID — `reference/api/templates#get-template-version-dry-run-resources-by-job-id`
+- Get template version presets — `reference/api/templates#get-template-version-presets`
+- Get templates by organization — `reference/api/templates#get-templates-by-organization`
+- Get templates by organization and template name — `reference/api/templates#get-templates-by-organization-and-template-name`
+- List template versions by template ID — `reference/api/templates#list-template-versions-by-template-id`
+- Open dynamic parameters WebSocket by template version — `reference/api/templates#open-dynamic-parameters-websocket-by-template-version`
+- Patch template version by ID — `reference/api/templates#patch-template-version-by-id`
+- Removed: Get parameters by template version — `reference/api/templates#removed-get-parameters-by-template-version`
+- Removed: Get schema by template version — `reference/api/templates#removed-get-schema-by-template-version`
+- Unarchive template version — `reference/api/templates#unarchive-template-version`
+- Update active template version by template ID — `reference/api/templates#update-active-template-version-by-template-id`
+- Update template settings by ID — `reference/api/templates#update-template-settings-by-id`
+- Users — `reference/api/users`
+- Activate user account — `reference/api/users#activate-user-account`
+- Assign role to user — `reference/api/users#assign-role-to-user`
+- Check initial user created — `reference/api/users#check-initial-user-created`
+- Create initial user — `reference/api/users#create-initial-user`
+- Create new session key — `reference/api/users#create-new-session-key`
+- Create new user — `reference/api/users#create-new-user`
+- Create token API key — `reference/api/users#create-token-api-key`
+- Delete API key — `reference/api/users#delete-api-key`
+- Delete user — `reference/api/users#delete-user`
+- Expire API key — `reference/api/users#expire-api-key`
+- Get API key by ID — `reference/api/users#get-api-key-by-id`
+- Get API key by token name — `reference/api/users#get-api-key-by-token-name`
+- Get authentication methods — `reference/api/users#get-authentication-methods`
+- Get autofill build parameters for user — `reference/api/users#get-autofill-build-parameters-for-user`
+- Get Github device auth — `reference/api/users#get-github-device-auth`
+- Get OIDC claims for the authenticated user — `reference/api/users#get-oidc-claims-for-the-authenticated-user`
+- Get organization by user and organization name — `reference/api/users#get-organization-by-user-and-organization-name`
+- Get organizations by user — `reference/api/users#get-organizations-by-user`
+- Get user appearance settings — `reference/api/users#get-user-appearance-settings`
+- Get user by name — `reference/api/users#get-user-by-name`
+- Get user Git SSH key — `reference/api/users#get-user-git-ssh-key`
+- Get user login type — `reference/api/users#get-user-login-type`
+- Get user preference settings — `reference/api/users#get-user-preference-settings`
+- Get user roles — `reference/api/users#get-user-roles`
+- Get user tokens — `reference/api/users#get-user-tokens`
+- Get users — `reference/api/users#get-users`
+- Log out user — `reference/api/users#log-out-user`
+- OAuth 2.0 GitHub Callback — `reference/api/users#oauth-20-github-callback`
+- OpenID Connect Callback — `reference/api/users#openid-connect-callback`
+- Regenerate user SSH key — `reference/api/users#regenerate-user-ssh-key`
+- Suspend user account — `reference/api/users#suspend-user-account`
+- Update user appearance settings — `reference/api/users#update-user-appearance-settings`
+- Update user password — `reference/api/users#update-user-password`
+- Update user preference settings — `reference/api/users#update-user-preference-settings`
+- Update user profile — `reference/api/users#update-user-profile`
+- WorkspaceProxies — `reference/api/workspaceproxies`
+- Get site-wide regions for workspace connections — `reference/api/workspaceproxies#get-site-wide-regions-for-workspace-connections`
+- Workspaces — `reference/api/workspaces`
+- Completely clears the workspace's user and group ACLs — `reference/api/workspaces#completely-clears-the-workspaces-user-and-group-acls`
+- Create user workspace — `reference/api/workspaces#create-user-workspace`
+- Create user workspace by organization — `reference/api/workspaces#create-user-workspace-by-organization`
+- Extend workspace deadline by ID — `reference/api/workspaces#extend-workspace-deadline-by-id`
+- Favorite workspace by ID — `reference/api/workspaces#favorite-workspace-by-id`
+- Get users available for workspace creation — `reference/api/workspaces#get-users-available-for-workspace-creation`
+- Get workspace ACLs — `reference/api/workspaces#get-workspace-acls`
+- Get workspace metadata by ID — `reference/api/workspaces#get-workspace-metadata-by-id`
+- Get workspace metadata by user and workspace name — `reference/api/workspaces#get-workspace-metadata-by-user-and-workspace-name`
+- Get workspace timings by ID — `reference/api/workspaces#get-workspace-timings-by-id`
+- List workspaces — `reference/api/workspaces#list-workspaces`
+- Post Workspace Usage by ID — `reference/api/workspaces#post-workspace-usage-by-id`
+- Resolve workspace autostart by id — `reference/api/workspaces#resolve-workspace-autostart-by-id`
+- Unfavorite workspace by ID — `reference/api/workspaces#unfavorite-workspace-by-id`
+- Update workspace ACL — `reference/api/workspaces#update-workspace-acl`
+- Update workspace automatic updates by ID — `reference/api/workspaces#update-workspace-automatic-updates-by-id`
+- Update workspace autostart schedule by ID — `reference/api/workspaces#update-workspace-autostart-schedule-by-id`
+- Update workspace dormancy status by id — `reference/api/workspaces#update-workspace-dormancy-status-by-id`
+- Update workspace metadata by ID — `reference/api/workspaces#update-workspace-metadata-by-id`
+- Update workspace TTL by ID — `reference/api/workspaces#update-workspace-ttl-by-id`
+- Watch workspace by ID — `reference/api/workspaces#watch-workspace-by-id`
+- Watch workspace by ID via WebSockets — `reference/api/workspaces#watch-workspace-by-id-via-websockets`
+- Workspace Agent Connection Watch — `reference/api/workspaces#workspace-agent-connection-watch`
+- Command Line — `reference/cli`
+- Description — `reference/cli#description`
+- Options — `reference/cli#options`
+- Subcommands — `reference/cli#subcommands`
+- Usage — `reference/cli#usage`
+- aibridge — `reference/cli/aibridge`
+- Subcommands — `reference/cli/aibridge#subcommands`
+- Usage — `reference/cli/aibridge#usage`
+- aibridge interceptions — `reference/cli/aibridge_interceptions`
+- Subcommands — `reference/cli/aibridge_interceptions#subcommands`
+- Usage — `reference/cli/aibridge_interceptions#usage`
+- aibridge interceptions list — `reference/cli/aibridge_interceptions_list`
+- Options — `reference/cli/aibridge_interceptions_list#options`
+- Usage — `reference/cli/aibridge_interceptions_list#usage`
+- autoupdate — `reference/cli/autoupdate`
+- Options — `reference/cli/autoupdate#options`
+- Usage — `reference/cli/autoupdate#usage`
+- boundary — `reference/cli/boundary`
+- Description — `reference/cli/boundary#description`
+- Options — `reference/cli/boundary#options`
+- Usage — `reference/cli/boundary#usage`
+- completion — `reference/cli/completion`
+- Options — `reference/cli/completion#options`
+- Usage — `reference/cli/completion#usage`
+- config-ssh — `reference/cli/config-ssh`
+- Description — `reference/cli/config-ssh#description`
+- Options — `reference/cli/config-ssh#options`
+- Usage — `reference/cli/config-ssh#usage`
+- create — `reference/cli/create`
+- Description — `reference/cli/create#description`
+- Options — `reference/cli/create#options`
+- Usage — `reference/cli/create#usage`
+- delete — `reference/cli/delete`
+- Description — `reference/cli/delete#description`
+- Options — `reference/cli/delete#options`
+- Usage — `reference/cli/delete#usage`
+- dotfiles — `reference/cli/dotfiles`
+- Description — `reference/cli/dotfiles#description`
+- Options — `reference/cli/dotfiles#options`
+- Usage — `reference/cli/dotfiles#usage`
+- external-auth — `reference/cli/external-auth`
+- Description — `reference/cli/external-auth#description`
+- Subcommands — `reference/cli/external-auth#subcommands`
+- Usage — `reference/cli/external-auth#usage`
+- external-auth access-token — `reference/cli/external-auth_access-token`
+- Description — `reference/cli/external-auth_access-token#description`
+- Options — `reference/cli/external-auth_access-token#options`
+- Usage — `reference/cli/external-auth_access-token#usage`
+- external-workspaces — `reference/cli/external-workspaces`
+- Options — `reference/cli/external-workspaces#options`
+- Subcommands — `reference/cli/external-workspaces#subcommands`
+- Usage — `reference/cli/external-workspaces#usage`
+- external-workspaces agent-instructions — `reference/cli/external-workspaces_agent-instructions`
+- Options — `reference/cli/external-workspaces_agent-instructions#options`
+- Usage — `reference/cli/external-workspaces_agent-instructions#usage`
+- external-workspaces create — `reference/cli/external-workspaces_create`
+- Description — `reference/cli/external-workspaces_create#description`
+- Options — `reference/cli/external-workspaces_create#options`
+- Usage — `reference/cli/external-workspaces_create#usage`
+- external-workspaces list — `reference/cli/external-workspaces_list`
+- Options — `reference/cli/external-workspaces_list#options`
+- Usage — `reference/cli/external-workspaces_list#usage`
+- favorite — `reference/cli/favorite`
+- Usage — `reference/cli/favorite#usage`
+- features — `reference/cli/features`
+- Subcommands — `reference/cli/features#subcommands`
+- Usage — `reference/cli/features#usage`
+- features list — `reference/cli/features_list`
+- Options — `reference/cli/features_list#options`
+- Usage — `reference/cli/features_list#usage`
+- groups — `reference/cli/groups`
+- Subcommands — `reference/cli/groups#subcommands`
+- Usage — `reference/cli/groups#usage`
+- groups create — `reference/cli/groups_create`
+- Options — `reference/cli/groups_create#options`
+- Usage — `reference/cli/groups_create#usage`
+- groups delete — `reference/cli/groups_delete`
+- Options — `reference/cli/groups_delete#options`
+- Usage — `reference/cli/groups_delete#usage`
+- groups edit — `reference/cli/groups_edit`
+- Options — `reference/cli/groups_edit#options`
+- Usage — `reference/cli/groups_edit#usage`
+- groups list — `reference/cli/groups_list`
+- Options — `reference/cli/groups_list#options`
+- Usage — `reference/cli/groups_list#usage`
+- licenses — `reference/cli/licenses`
+- Subcommands — `reference/cli/licenses#subcommands`
+- Usage — `reference/cli/licenses#usage`
+- licenses add — `reference/cli/licenses_add`
+- Options — `reference/cli/licenses_add#options`
+- Usage — `reference/cli/licenses_add#usage`
+- licenses delete — `reference/cli/licenses_delete`
+- Usage — `reference/cli/licenses_delete#usage`
+- licenses list — `reference/cli/licenses_list`
+- Options — `reference/cli/licenses_list#options`
+- Usage — `reference/cli/licenses_list#usage`
+- list — `reference/cli/list`
+- Options — `reference/cli/list#options`
+- Usage — `reference/cli/list#usage`
+- login — `reference/cli/login`
+- Description — `reference/cli/login#description`
+- Options — `reference/cli/login#options`
+- Subcommands — `reference/cli/login#subcommands`
+- Usage — `reference/cli/login#usage`
+- login token — `reference/cli/login_token`
+- Description — `reference/cli/login_token#description`
+- Usage — `reference/cli/login_token#usage`
+- logout — `reference/cli/logout`
+- Options — `reference/cli/logout#options`
+- Usage — `reference/cli/logout#usage`
+- logs — `reference/cli/logs`
+- Description — `reference/cli/logs#description`
+- Options — `reference/cli/logs#options`
+- Usage — `reference/cli/logs#usage`
+- netcheck — `reference/cli/netcheck`
+- Usage — `reference/cli/netcheck#usage`
+- notifications — `reference/cli/notifications`
+- Description — `reference/cli/notifications#description`
+- Subcommands — `reference/cli/notifications#subcommands`
+- Usage — `reference/cli/notifications#usage`
+- notifications custom — `reference/cli/notifications_custom`
+- Usage — `reference/cli/notifications_custom#usage`
+- notifications pause — `reference/cli/notifications_pause`
+- Usage — `reference/cli/notifications_pause#usage`
+- notifications resume — `reference/cli/notifications_resume`
+- Usage — `reference/cli/notifications_resume#usage`
+- notifications test — `reference/cli/notifications_test`
+- Usage — `reference/cli/notifications_test#usage`
+- open — `reference/cli/open`
+- Subcommands — `reference/cli/open#subcommands`
+- Usage — `reference/cli/open#usage`
+- open app — `reference/cli/open_app`
+- Options — `reference/cli/open_app#options`
+- Usage — `reference/cli/open_app#usage`
+- open vscode — `reference/cli/open_vscode`
+- Options — `reference/cli/open_vscode#options`
+- Usage — `reference/cli/open_vscode#usage`
+- organizations — `reference/cli/organizations`
+- Options — `reference/cli/organizations#options`
+- Subcommands — `reference/cli/organizations#subcommands`
+- Usage — `reference/cli/organizations#usage`
+- organizations create — `reference/cli/organizations_create`
+- Options — `reference/cli/organizations_create#options`
+- Usage — `reference/cli/organizations_create#usage`
+- organizations delete — `reference/cli/organizations_delete`
+- Options — `reference/cli/organizations_delete#options`
+- Usage — `reference/cli/organizations_delete#usage`
+- organizations list — `reference/cli/organizations_list`
+- Description — `reference/cli/organizations_list#description`
+- Options — `reference/cli/organizations_list#options`
+- Usage — `reference/cli/organizations_list#usage`
+- organizations members — `reference/cli/organizations_members`
+- Subcommands — `reference/cli/organizations_members#subcommands`
+- Usage — `reference/cli/organizations_members#usage`
+- organizations members add — `reference/cli/organizations_members_add`
+- Usage — `reference/cli/organizations_members_add#usage`
+- organizations members edit-roles — `reference/cli/organizations_members_edit-roles`
+- Usage — `reference/cli/organizations_members_edit-roles#usage`
+- organizations members list — `reference/cli/organizations_members_list`
+- Options — `reference/cli/organizations_members_list#options`
+- Usage — `reference/cli/organizations_members_list#usage`
+- organizations members remove — `reference/cli/organizations_members_remove`
+- Usage — `reference/cli/organizations_members_remove#usage`
+- organizations roles — `reference/cli/organizations_roles`
+- Subcommands — `reference/cli/organizations_roles#subcommands`
+- Usage — `reference/cli/organizations_roles#usage`
+- organizations roles create — `reference/cli/organizations_roles_create`
+- Description — `reference/cli/organizations_roles_create#description`
+- Options — `reference/cli/organizations_roles_create#options`
+- Usage — `reference/cli/organizations_roles_create#usage`
+- organizations roles show — `reference/cli/organizations_roles_show`
+- Options — `reference/cli/organizations_roles_show#options`
+- Usage — `reference/cli/organizations_roles_show#usage`
+- organizations roles update — `reference/cli/organizations_roles_update`
+- Description — `reference/cli/organizations_roles_update#description`
+- Options — `reference/cli/organizations_roles_update#options`
+- Usage — `reference/cli/organizations_roles_update#usage`
+- organizations settings — `reference/cli/organizations_settings`
+- Subcommands — `reference/cli/organizations_settings#subcommands`
+- Usage — `reference/cli/organizations_settings#usage`
+- organizations settings set — `reference/cli/organizations_settings_set`
+- Description — `reference/cli/organizations_settings_set#description`
+- Subcommands — `reference/cli/organizations_settings_set#subcommands`
+- Usage — `reference/cli/organizations_settings_set#usage`
+- organizations settings set group-sync — `reference/cli/organizations_settings_set_group-sync`
+- Usage — `reference/cli/organizations_settings_set_group-sync#usage`
+- organizations settings set organization-sync — `reference/cli/organizations_settings_set_organization-sync`
+- Usage — `reference/cli/organizations_settings_set_organization-sync#usage`
+- organizations settings set role-sync — `reference/cli/organizations_settings_set_role-sync`
+- Usage — `reference/cli/organizations_settings_set_role-sync#usage`
+- organizations settings set workspace-sharing — `reference/cli/organizations_settings_set_workspace-sharing`
+- Usage — `reference/cli/organizations_settings_set_workspace-sharing#usage`
+- organizations settings show — `reference/cli/organizations_settings_show`
+- Description — `reference/cli/organizations_settings_show#description`
+- Subcommands — `reference/cli/organizations_settings_show#subcommands`
+- Usage — `reference/cli/organizations_settings_show#usage`
+- organizations settings show group-sync — `reference/cli/organizations_settings_show_group-sync`
+- Usage — `reference/cli/organizations_settings_show_group-sync#usage`
+- organizations settings show organization-sync — `reference/cli/organizations_settings_show_organization-sync`
+- Usage — `reference/cli/organizations_settings_show_organization-sync#usage`
+- organizations settings show role-sync — `reference/cli/organizations_settings_show_role-sync`
+- Usage — `reference/cli/organizations_settings_show_role-sync#usage`
+- organizations settings show workspace-sharing — `reference/cli/organizations_settings_show_workspace-sharing`
+- Usage — `reference/cli/organizations_settings_show_workspace-sharing#usage`
+- organizations show — `reference/cli/organizations_show`
+- Description — `reference/cli/organizations_show#description`
+- Options — `reference/cli/organizations_show#options`
+- Usage — `reference/cli/organizations_show#usage`
+- ping — `reference/cli/ping`
+- Options — `reference/cli/ping#options`
+- Usage — `reference/cli/ping#usage`
+- port-forward — `reference/cli/port-forward`
+- Description — `reference/cli/port-forward#description`
+- Options — `reference/cli/port-forward#options`
+- Usage — `reference/cli/port-forward#usage`
+- prebuilds — `reference/cli/prebuilds`
+- Description — `reference/cli/prebuilds#description`
+- Subcommands — `reference/cli/prebuilds#subcommands`
+- Usage — `reference/cli/prebuilds#usage`
+- prebuilds pause — `reference/cli/prebuilds_pause`
+- Usage — `reference/cli/prebuilds_pause#usage`
+- prebuilds resume — `reference/cli/prebuilds_resume`
+- Usage — `reference/cli/prebuilds_resume#usage`
+- provisioner — `reference/cli/provisioner`
+- Subcommands — `reference/cli/provisioner#subcommands`
+- Usage — `reference/cli/provisioner#usage`
+- provisioner jobs — `reference/cli/provisioner_jobs`
+- Subcommands — `reference/cli/provisioner_jobs#subcommands`
+- Usage — `reference/cli/provisioner_jobs#usage`
+- provisioner jobs cancel — `reference/cli/provisioner_jobs_cancel`
+- Options — `reference/cli/provisioner_jobs_cancel#options`
+- Usage — `reference/cli/provisioner_jobs_cancel#usage`
+- provisioner jobs list — `reference/cli/provisioner_jobs_list`
+- Options — `reference/cli/provisioner_jobs_list#options`
+- Usage — `reference/cli/provisioner_jobs_list#usage`
+- provisioner keys — `reference/cli/provisioner_keys`
+- Subcommands — `reference/cli/provisioner_keys#subcommands`
+- Usage — `reference/cli/provisioner_keys#usage`
+- provisioner keys create — `reference/cli/provisioner_keys_create`
+- Options — `reference/cli/provisioner_keys_create#options`
+- Usage — `reference/cli/provisioner_keys_create#usage`
+- provisioner keys delete — `reference/cli/provisioner_keys_delete`
+- Options — `reference/cli/provisioner_keys_delete#options`
+- Usage — `reference/cli/provisioner_keys_delete#usage`
+- provisioner keys list — `reference/cli/provisioner_keys_list`
+- Options — `reference/cli/provisioner_keys_list#options`
+- Usage — `reference/cli/provisioner_keys_list#usage`
+- provisioner list — `reference/cli/provisioner_list`
+- Options — `reference/cli/provisioner_list#options`
+- Usage — `reference/cli/provisioner_list#usage`
+- provisioner start — `reference/cli/provisioner_start`
+- Options — `reference/cli/provisioner_start#options`
+- Usage — `reference/cli/provisioner_start#usage`
+- publickey — `reference/cli/publickey`
+- Options — `reference/cli/publickey#options`
+- Usage — `reference/cli/publickey#usage`
+- rename — `reference/cli/rename`
+- Options — `reference/cli/rename#options`
+- Usage — `reference/cli/rename#usage`
+- reset-password — `reference/cli/reset-password`
+- Options — `reference/cli/reset-password#options`
+- Usage — `reference/cli/reset-password#usage`
+- restart — `reference/cli/restart`
+- Options — `reference/cli/restart#options`
+- Usage — `reference/cli/restart#usage`
+- schedule — `reference/cli/schedule`
+- Subcommands — `reference/cli/schedule#subcommands`
+- Usage — `reference/cli/schedule#usage`
+- schedule extend — `reference/cli/schedule_extend`
+- Description — `reference/cli/schedule_extend#description`
+- Usage — `reference/cli/schedule_extend#usage`
+- schedule show — `reference/cli/schedule_show`
+- Description — `reference/cli/schedule_show#description`
+- Options — `reference/cli/schedule_show#options`
+- Usage — `reference/cli/schedule_show#usage`
+- schedule start — `reference/cli/schedule_start`
+- Description — `reference/cli/schedule_start#description`
+- Usage — `reference/cli/schedule_start#usage`
+- schedule stop — `reference/cli/schedule_stop`
+- Description — `reference/cli/schedule_stop#description`
+- Usage — `reference/cli/schedule_stop#usage`
+- secret — `reference/cli/secret`
+- Description — `reference/cli/secret#description`
+- Subcommands — `reference/cli/secret#subcommands`
+- Usage — `reference/cli/secret#usage`
+- secret create — `reference/cli/secret_create`
+- Description — `reference/cli/secret_create#description`
+- Options — `reference/cli/secret_create#options`
+- Usage — `reference/cli/secret_create#usage`
+- secret delete — `reference/cli/secret_delete`
+- Options — `reference/cli/secret_delete#options`
+- Usage — `reference/cli/secret_delete#usage`
+- secret list — `reference/cli/secret_list`
+- Description — `reference/cli/secret_list#description`
+- Options — `reference/cli/secret_list#options`
+- Usage — `reference/cli/secret_list#usage`
+- secret update — `reference/cli/secret_update`
+- Description — `reference/cli/secret_update#description`
+- Options — `reference/cli/secret_update#options`
+- Usage — `reference/cli/secret_update#usage`
+- server — `reference/cli/server`
+- Options — `reference/cli/server#options`
+- Subcommands — `reference/cli/server#subcommands`
+- Usage — `reference/cli/server#usage`
+- server create-admin-user — `reference/cli/server_create-admin-user`
+- Options — `reference/cli/server_create-admin-user#options`
+- Usage — `reference/cli/server_create-admin-user#usage`
+- server dbcrypt — `reference/cli/server_dbcrypt`
+- Subcommands — `reference/cli/server_dbcrypt#subcommands`
+- Usage — `reference/cli/server_dbcrypt#usage`
+- server dbcrypt decrypt — `reference/cli/server_dbcrypt_decrypt`
+- Options — `reference/cli/server_dbcrypt_decrypt#options`
+- Usage — `reference/cli/server_dbcrypt_decrypt#usage`
+- server dbcrypt delete — `reference/cli/server_dbcrypt_delete`
+- Options — `reference/cli/server_dbcrypt_delete#options`
+- Usage — `reference/cli/server_dbcrypt_delete#usage`
+- server dbcrypt rotate — `reference/cli/server_dbcrypt_rotate`
+- Options — `reference/cli/server_dbcrypt_rotate#options`
+- Usage — `reference/cli/server_dbcrypt_rotate#usage`
+- server fix-oidc-links — `reference/cli/server_fix-oidc-links`
+- Options — `reference/cli/server_fix-oidc-links#options`
+- Usage — `reference/cli/server_fix-oidc-links#usage`
+- server postgres-builtin-serve — `reference/cli/server_postgres-builtin-serve`
+- Options — `reference/cli/server_postgres-builtin-serve#options`
+- Usage — `reference/cli/server_postgres-builtin-serve#usage`
+- server postgres-builtin-url — `reference/cli/server_postgres-builtin-url`
+- Options — `reference/cli/server_postgres-builtin-url#options`
+- Usage — `reference/cli/server_postgres-builtin-url#usage`
+- show — `reference/cli/show`
+- Options — `reference/cli/show#options`
+- Usage — `reference/cli/show#usage`
+- speedtest — `reference/cli/speedtest`
+- Options — `reference/cli/speedtest#options`
+- Usage — `reference/cli/speedtest#usage`
+- ssh — `reference/cli/ssh`
+- Description — `reference/cli/ssh#description`
+- Options — `reference/cli/ssh#options`
+- Usage — `reference/cli/ssh#usage`
+- start — `reference/cli/start`
+- Options — `reference/cli/start#options`
+- Usage — `reference/cli/start#usage`
+- stat — `reference/cli/stat`
+- Options — `reference/cli/stat#options`
+- Subcommands — `reference/cli/stat#subcommands`
+- Usage — `reference/cli/stat#usage`
+- stat cpu — `reference/cli/stat_cpu`
+- Options — `reference/cli/stat_cpu#options`
+- Usage — `reference/cli/stat_cpu#usage`
+- stat disk — `reference/cli/stat_disk`
+- Options — `reference/cli/stat_disk#options`
+- Usage — `reference/cli/stat_disk#usage`
+- stat mem — `reference/cli/stat_mem`
+- Options — `reference/cli/stat_mem#options`
+- Usage — `reference/cli/stat_mem#usage`
+- state — `reference/cli/state`
+- Subcommands — `reference/cli/state#subcommands`
+- Usage — `reference/cli/state#usage`
+- state pull — `reference/cli/state_pull`
+- Options — `reference/cli/state_pull#options`
+- Usage — `reference/cli/state_pull#usage`
+- state push — `reference/cli/state_push`
+- Options — `reference/cli/state_push#options`
+- Usage — `reference/cli/state_push#usage`
+- stop — `reference/cli/stop`
+- Options — `reference/cli/stop#options`
+- Usage — `reference/cli/stop#usage`
+- support — `reference/cli/support`
+- Subcommands — `reference/cli/support#subcommands`
+- Usage — `reference/cli/support#usage`
+- support bundle — `reference/cli/support_bundle`
+- Description — `reference/cli/support_bundle#description`
+- Options — `reference/cli/support_bundle#options`
+- Usage — `reference/cli/support_bundle#usage`
+- task — `reference/cli/task`
+- Subcommands — `reference/cli/task#subcommands`
+- Usage — `reference/cli/task#usage`
+- task create — `reference/cli/task_create`
+- Description — `reference/cli/task_create#description`
+- Options — `reference/cli/task_create#options`
+- Usage — `reference/cli/task_create#usage`
+- task delete — `reference/cli/task_delete`
+- Description — `reference/cli/task_delete#description`
+- Options — `reference/cli/task_delete#options`
+- Usage — `reference/cli/task_delete#usage`
+- task list — `reference/cli/task_list`
+- Description — `reference/cli/task_list#description`
+- Options — `reference/cli/task_list#options`
+- Usage — `reference/cli/task_list#usage`
+- task logs — `reference/cli/task_logs`
+- Description — `reference/cli/task_logs#description`
+- Options — `reference/cli/task_logs#options`
+- Usage — `reference/cli/task_logs#usage`
+- task pause — `reference/cli/task_pause`
+- Description — `reference/cli/task_pause#description`
+- Options — `reference/cli/task_pause#options`
+- Usage — `reference/cli/task_pause#usage`
+- task resume — `reference/cli/task_resume`
+- Description — `reference/cli/task_resume#description`
+- Options — `reference/cli/task_resume#options`
+- Usage — `reference/cli/task_resume#usage`
+- task send — `reference/cli/task_send`
+- Description — `reference/cli/task_send#description`
+- Options — `reference/cli/task_send#options`
+- Usage — `reference/cli/task_send#usage`
+- task status — `reference/cli/task_status`
+- Description — `reference/cli/task_status#description`
+- Options — `reference/cli/task_status#options`
+- Usage — `reference/cli/task_status#usage`
+- templates — `reference/cli/templates`
+- Description — `reference/cli/templates#description`
+- Subcommands — `reference/cli/templates#subcommands`
+- Usage — `reference/cli/templates#usage`
+- templates archive — `reference/cli/templates_archive`
+- Options — `reference/cli/templates_archive#options`
+- Usage — `reference/cli/templates_archive#usage`
+- templates create — `reference/cli/templates_create`
+- Options — `reference/cli/templates_create#options`
+- Usage — `reference/cli/templates_create#usage`
+- templates delete — `reference/cli/templates_delete`
+- Options — `reference/cli/templates_delete#options`
+- Usage — `reference/cli/templates_delete#usage`
+- templates edit — `reference/cli/templates_edit`
+- Options — `reference/cli/templates_edit#options`
+- Usage — `reference/cli/templates_edit#usage`
+- templates init — `reference/cli/templates_init`
+- Options — `reference/cli/templates_init#options`
+- Usage — `reference/cli/templates_init#usage`
+- templates list — `reference/cli/templates_list`
+- Options — `reference/cli/templates_list#options`
+- Usage — `reference/cli/templates_list#usage`
+- templates presets — `reference/cli/templates_presets`
+- Description — `reference/cli/templates_presets#description`
+- Subcommands — `reference/cli/templates_presets#subcommands`
+- Usage — `reference/cli/templates_presets#usage`
+- templates presets list — `reference/cli/templates_presets_list`
+- Options — `reference/cli/templates_presets_list#options`
+- Usage — `reference/cli/templates_presets_list#usage`
+- templates pull — `reference/cli/templates_pull`
+- Options — `reference/cli/templates_pull#options`
+- Usage — `reference/cli/templates_pull#usage`
+- templates push — `reference/cli/templates_push`
+- Options — `reference/cli/templates_push#options`
+- Usage — `reference/cli/templates_push#usage`
+- templates versions — `reference/cli/templates_versions`
+- Description — `reference/cli/templates_versions#description`
+- Subcommands — `reference/cli/templates_versions#subcommands`
+- Usage — `reference/cli/templates_versions#usage`
+- templates versions archive — `reference/cli/templates_versions_archive`
+- Options — `reference/cli/templates_versions_archive#options`
+- Usage — `reference/cli/templates_versions_archive#usage`
+- templates versions list — `reference/cli/templates_versions_list`
+- Options — `reference/cli/templates_versions_list#options`
+- Usage — `reference/cli/templates_versions_list#usage`
+- templates versions promote — `reference/cli/templates_versions_promote`
+- Description — `reference/cli/templates_versions_promote#description`
+- Options — `reference/cli/templates_versions_promote#options`
+- Usage — `reference/cli/templates_versions_promote#usage`
+- templates versions unarchive — `reference/cli/templates_versions_unarchive`
+- Options — `reference/cli/templates_versions_unarchive#options`
+- Usage — `reference/cli/templates_versions_unarchive#usage`
+- tokens — `reference/cli/tokens`
+- Description — `reference/cli/tokens#description`
+- Subcommands — `reference/cli/tokens#subcommands`
+- Usage — `reference/cli/tokens#usage`
+- tokens create — `reference/cli/tokens_create`
+- Options — `reference/cli/tokens_create#options`
+- Usage — `reference/cli/tokens_create#usage`
+- tokens list — `reference/cli/tokens_list`
+- Options — `reference/cli/tokens_list#options`
+- Usage — `reference/cli/tokens_list#usage`
+- tokens remove — `reference/cli/tokens_remove`
+- Description — `reference/cli/tokens_remove#description`
+- Options — `reference/cli/tokens_remove#options`
+- Usage — `reference/cli/tokens_remove#usage`
+- tokens view — `reference/cli/tokens_view`
+- Options — `reference/cli/tokens_view#options`
+- Usage — `reference/cli/tokens_view#usage`
+- unfavorite — `reference/cli/unfavorite`
+- Usage — `reference/cli/unfavorite#usage`
+- update — `reference/cli/update`
+- Description — `reference/cli/update#description`
+- Options — `reference/cli/update#options`
+- Usage — `reference/cli/update#usage`
+- users — `reference/cli/users`
+- Subcommands — `reference/cli/users#subcommands`
+- Usage — `reference/cli/users#usage`
+- users activate — `reference/cli/users_activate`
+- Description — `reference/cli/users_activate#description`
+- Options — `reference/cli/users_activate#options`
+- Usage — `reference/cli/users_activate#usage`
+- users create — `reference/cli/users_create`
+- Options — `reference/cli/users_create#options`
+- Usage — `reference/cli/users_create#usage`
+- users delete — `reference/cli/users_delete`
+- Usage — `reference/cli/users_delete#usage`
+- users edit-roles — `reference/cli/users_edit-roles`
+- Options — `reference/cli/users_edit-roles#options`
+- Usage — `reference/cli/users_edit-roles#usage`
+- users list — `reference/cli/users_list`
+- Options — `reference/cli/users_list#options`
+- Usage — `reference/cli/users_list#usage`
+- users oidc-claims — `reference/cli/users_oidc-claims`
+- Description — `reference/cli/users_oidc-claims#description`
+- Options — `reference/cli/users_oidc-claims#options`
+- Usage — `reference/cli/users_oidc-claims#usage`
+- users show — `reference/cli/users_show`
+- Description — `reference/cli/users_show#description`
+- Options — `reference/cli/users_show#options`
+- Usage — `reference/cli/users_show#usage`
+- users suspend — `reference/cli/users_suspend`
+- Description — `reference/cli/users_suspend#description`
+- Options — `reference/cli/users_suspend#options`
+- Usage — `reference/cli/users_suspend#usage`
+- version — `reference/cli/version`
+- Options — `reference/cli/version#options`
+- Usage — `reference/cli/version#usage`
+- whoami — `reference/cli/whoami`
+- Options — `reference/cli/whoami#options`
+- Usage — `reference/cli/whoami#usage`
+## Run AI Coding Agents in Coder
+- Run AI Coding Agents in Coder — `ai-coder`
+- Agents in the IDE — `ai-coder#agents-in-the-ide`
+- Coder Agents — `ai-coder#coder-agents`
+- Govern AI activity with the AI Governance Add-On — `ai-coder#govern-ai-activity-with-the-ai-governance-add-on`
+- Agent Compatibility — `ai-coder/agent-compatibility`
+- Agent-specific notes — `ai-coder/agent-compatibility#agent-specific-notes`
+- Compatibility levels — `ai-coder/agent-compatibility#compatibility-levels`
+- Compatibility matrix — `ai-coder/agent-compatibility#compatibility-matrix`
+- Next steps — `ai-coder/agent-compatibility#next-steps`
+- Persistent storage — `ai-coder/agent-compatibility#persistent-storage`
+- Agent Firewall — `ai-coder/agent-firewall`
+- Audit Logs — `ai-coder/agent-firewall#audit-logs`
+- Configuration — `ai-coder/agent-firewall#configuration`
+- Features — `ai-coder/agent-firewall#features`
+- Getting Started with Agent Firewall — `ai-coder/agent-firewall#getting-started-with-agent-firewall`
+- Implementation Comparison: Namespaces+iptables vs Landlock V4 — `ai-coder/agent-firewall#implementation-comparison-namespacesiptables-vs-landlock-v4`
+- Jail Types — `ai-coder/agent-firewall#jail-types`
+- Supported Agents — `ai-coder/agent-firewall#supported-agents`
+- LandJail — `ai-coder/agent-firewall/landjail`
+- Overview — `ai-coder/agent-firewall/landjail#overview`
+- NS Jail — `ai-coder/agent-firewall/nsjail`
+- Architecture — `ai-coder/agent-firewall/nsjail#architecture`
+- Overview — `ai-coder/agent-firewall/nsjail#overview`
+- NS Jail on Docker — `ai-coder/agent-firewall/nsjail/docker`
+- Docker Seccomp Profile Considerations — `ai-coder/agent-firewall/nsjail/docker#docker-seccomp-profile-considerations`
+- Runtime and Permission Requirements for Running Boundary in Docker — `ai-coder/agent-firewall/nsjail/docker#runtime-and-permission-requirements-for-running-boundary-in-docker`
+- NS Jail on ECS — `ai-coder/agent-firewall/nsjail/ecs`
+- Runtime and Permission Requirements for Running Agent Firewall in ECS — `ai-coder/agent-firewall/nsjail/ecs#runtime-and-permission-requirements-for-running-agent-firewall-in-ecs`
+- NS Jail on Kubernetes — `ai-coder/agent-firewall/nsjail/k8s`
+- Runtime and Permission Requirements for Running Boundary in Kubernetes — `ai-coder/agent-firewall/nsjail/k8s#runtime-and-permission-requirements-for-running-boundary-in-kubernetes`
+- Rules Engine — `ai-coder/agent-firewall/rules-engine`
+- Multipath — `ai-coder/agent-firewall/rules-engine#multipath`
+- Overview — `ai-coder/agent-firewall/rules-engine#overview`
+- Special Meaning of Wildcard at Beginning and End — `ai-coder/agent-firewall/rules-engine#special-meaning-of-wildcard-at-beginning-and-end`
+- Wildcard Symbol for Domains — `ai-coder/agent-firewall/rules-engine#wildcard-symbol-for-domains`
+- Wildcard Symbol for Paths — `ai-coder/agent-firewall/rules-engine#wildcard-symbol-for-paths`
+- Version Compatibility — `ai-coder/agent-firewall/version`
+- Compatibility with Older Versions — `ai-coder/agent-firewall/version#compatibility-with-older-versions`
+- Recommended Versions — `ai-coder/agent-firewall/version#recommended-versions`
+- Summary — `ai-coder/agent-firewall/version#summary`
+- Coder Agents — `ai-coder/agents`
+- Built-in tools — `ai-coder/agents#built-in-tools`
+- Comparison to Coder Tasks — `ai-coder/agents#comparison-to-coder-tasks`
+- How it works — `ai-coder/agents#how-it-works`
+- LLM provider support — `ai-coder/agents#llm-provider-support`
+- Plan mode — `ai-coder/agents#plan-mode`
+- Product status — `ai-coder/agents#product-status`
+- Security benefits of the control plane architecture — `ai-coder/agents#security-benefits-of-the-control-plane-architecture`
+- What Coder Agents is and isn't — `ai-coder/agents#what-coder-agents-is-and-isnt`
+- Who Coder Agents is for — `ai-coder/agents#who-coder-agents-is-for`
+- Architecture — `ai-coder/agents/architecture`
+- Architecture at a glance — `ai-coder/agents/architecture#architecture-at-a-glance`
+- Chat state and persistence — `ai-coder/agents/architecture#chat-state-and-persistence`
+- Scaling and resource impact — `ai-coder/agents/architecture#scaling-and-resource-impact`
+- Security posture — `ai-coder/agents/architecture#security-posture`
+- The agent loop — `ai-coder/agents/architecture#the-agent-loop`
+- The same connection your IDE uses — `ai-coder/agents/architecture#the-same-connection-your-ide-uses`
+- Tool execution — `ai-coder/agents/architecture#tool-execution`
+- What runs where — `ai-coder/agents/architecture#what-runs-where`
+- Search Syntax — `ai-coder/agents/chat-search-syntax`
+- Examples — `ai-coder/agents/chat-search-syntax#examples`
+- Filters — `ai-coder/agents/chat-search-syntax#filters`
+- Notes — `ai-coder/agents/chat-search-syntax#notes`
+- Chat Sharing — `ai-coder/agents/chat-sharing`
+- Disable chat sharing — `ai-coder/agents/chat-sharing#disable-chat-sharing`
+- Share a chat — `ai-coder/agents/chat-sharing#share-a-chat`
+- Shared chat access — `ai-coder/agents/chat-sharing#shared-chat-access`
+- Extending Agents — `ai-coder/agents/extending-agents`
+- Personal skills — `ai-coder/agents/extending-agents#personal-skills`
+- Skills — `ai-coder/agents/extending-agents#skills`
+- Workspace MCP tools — `ai-coder/agents/extending-agents#workspace-mcp-tools`
+- Getting Started — `ai-coder/agents/getting-started`
+- Next steps — `ai-coder/agents/getting-started#next-steps`
+- Optimize your templates — `ai-coder/agents/getting-started#optimize-your-templates`
+- Prerequisites — `ai-coder/agents/getting-started#prerequisites`
+- Providing feedback — `ai-coder/agents/getting-started#providing-feedback`
+- Step 1: Configure an LLM provider and model — `ai-coder/agents/getting-started#step-1-configure-an-llm-provider-and-model`
+- Step 2: Grant Coder Agents User — `ai-coder/agents/getting-started#step-2-grant-coder-agents-user`
+- Step 3: Start your first Coder Agent — `ai-coder/agents/getting-started#step-3-start-your-first-coder-agent`
+- Things to know before you start — `ai-coder/agents/getting-started#things-to-know-before-you-start`
+- Models — `ai-coder/agents/models`
+- Credential selection — `ai-coder/agents/models#credential-selection`
+- Endpoint/base URL for OpenAI-compatible providers — `ai-coder/agents/models#endpointbase-url-for-openai-compatible-providers`
+- How developers select models — `ai-coder/agents/models#how-developers-select-models`
+- Model options — `ai-coder/agents/models#model-options`
+- Model overrides — `ai-coder/agents/models#model-overrides`
+- Models — `ai-coder/agents/models#models`
+- Provider credentials and security — `ai-coder/agents/models#provider-credentials-and-security`
+- Providers — `ai-coder/agents/models#providers`
+- User API keys (BYOK) — `ai-coder/agents/models#user-api-keys-byok`
+- Using an LLM proxy — `ai-coder/agents/models#using-an-llm-proxy`
+- Platform Controls — `ai-coder/agents/platform-controls`
+- Design philosophy — `ai-coder/agents/platform-controls#design-philosophy`
+- What platform teams control today — `ai-coder/agents/platform-controls#what-platform-teams-control-today`
+- Where we are headed — `ai-coder/agents/platform-controls#where-we-are-headed`
+- Why we take this approach — `ai-coder/agents/platform-controls#why-we-take-this-approach`
+- Auto-Archive — `ai-coder/agents/platform-controls/chat-auto-archive`
+- Audit trail — `ai-coder/agents/platform-controls/chat-auto-archive#audit-trail`
+- Configuration — `ai-coder/agents/platform-controls/chat-auto-archive#configuration`
+- How it works — `ai-coder/agents/platform-controls/chat-auto-archive#how-it-works`
+- Interaction with retention — `ai-coder/agents/platform-controls/chat-auto-archive#interaction-with-retention`
+- Notifications — `ai-coder/agents/platform-controls/chat-auto-archive#notifications`
+- Rollout advice — `ai-coder/agents/platform-controls/chat-auto-archive#rollout-advice`
+- Debug Data Retention — `ai-coder/agents/platform-controls/chat-debug-retention`
+- Configuration — `ai-coder/agents/platform-controls/chat-debug-retention#configuration`
+- How it works — `ai-coder/agents/platform-controls/chat-debug-retention#how-it-works`
+- Interaction with conversation retention — `ai-coder/agents/platform-controls/chat-debug-retention#interaction-with-conversation-retention`
+- Data Retention — `ai-coder/agents/platform-controls/chat-retention`
+- Configuration — `ai-coder/agents/platform-controls/chat-retention#configuration`
+- How it works — `ai-coder/agents/platform-controls/chat-retention#how-it-works`
+- Unarchive safety — `ai-coder/agents/platform-controls/chat-retention#unarchive-safety`
+- What gets deleted — `ai-coder/agents/platform-controls/chat-retention#what-gets-deleted`
+- Experiments — `ai-coder/agents/platform-controls/experiments`
+- Advisor — `ai-coder/agents/platform-controls/experiments#advisor`
+- Chat debug logging — `ai-coder/agents/platform-controls/experiments#chat-debug-logging`
+- Virtual desktop — `ai-coder/agents/platform-controls/experiments#virtual-desktop`
+- Git Providers — `ai-coder/agents/platform-controls/git-providers`
+- GitHub Enterprise configuration — `ai-coder/agents/platform-controls/git-providers#github-enterprise-configuration`
+- GitLab configuration — `ai-coder/agents/platform-controls/git-providers#gitlab-configuration`
+- Known limitations — `ai-coder/agents/platform-controls/git-providers#known-limitations`
+- Troubleshooting — `ai-coder/agents/platform-controls/git-providers#troubleshooting`
+- MCP Servers — `ai-coder/agents/platform-controls/mcp-servers`
+- Add an MCP server — `ai-coder/agents/platform-controls/mcp-servers#add-an-mcp-server`
+- Authentication — `ai-coder/agents/platform-controls/mcp-servers#authentication`
+- Coder identity headers — `ai-coder/agents/platform-controls/mcp-servers#coder-identity-headers`
+- Permissions — `ai-coder/agents/platform-controls/mcp-servers#permissions`
+- Tool governance — `ai-coder/agents/platform-controls/mcp-servers#tool-governance`
+- Template Optimization — `ai-coder/agents/platform-controls/template-optimization`
+- Checklist — `ai-coder/agents/platform-controls/template-optimization#checklist`
+- Configure network boundaries — `ai-coder/agents/platform-controls/template-optimization#configure-network-boundaries`
+- Create dedicated agent templates — `ai-coder/agents/platform-controls/template-optimization#create-dedicated-agent-templates`
+- Design template parameters for automation — `ai-coder/agents/platform-controls/template-optimization#design-template-parameters-for-automation`
+- Pre-install tools and dependencies — `ai-coder/agents/platform-controls/template-optimization#pre-install-tools-and-dependencies`
+- Restrict available templates — `ai-coder/agents/platform-controls/template-optimization#restrict-available-templates`
+- Scope permissions and credentials — `ai-coder/agents/platform-controls/template-optimization#scope-permissions-and-credentials`
+- Use prebuilt workspaces to reduce provisioning time — `ai-coder/agents/platform-controls/template-optimization#use-prebuilt-workspaces-to-reduce-provisioning-time`
+- Write discoverable template descriptions — `ai-coder/agents/platform-controls/template-optimization#write-discoverable-template-descriptions`
+- Spend Management — `ai-coder/agents/platform-controls/usage-insights`
+- Cost tracking — `ai-coder/agents/platform-controls/usage-insights#cost-tracking`
+- Usage limits — `ai-coder/agents/platform-controls/usage-insights#usage-limits`
+- Tasks to Chats API Migration — `ai-coder/agents/tasks-to-chats-migration`
+- CLI changes — `ai-coder/agents/tasks-to-chats-migration#cli-changes`
+- Endpoint mapping — `ai-coder/agents/tasks-to-chats-migration#endpoint-mapping`
+- Features available only in the Chats API — `ai-coder/agents/tasks-to-chats-migration#features-available-only-in-the-chats-api`
+- How to test your migration — `ai-coder/agents/tasks-to-chats-migration#how-to-test-your-migration`
+- Key architectural differences — `ai-coder/agents/tasks-to-chats-migration#key-architectural-differences`
+- Migration steps — `ai-coder/agents/tasks-to-chats-migration#migration-steps`
+- Response schema changes — `ai-coder/agents/tasks-to-chats-migration#response-schema-changes`
+- Template recommendations — `ai-coder/agents/tasks-to-chats-migration#template-recommendations`
+- When to migrate — `ai-coder/agents/tasks-to-chats-migration#when-to-migrate`
+- AI Gateway — `ai-coder/ai-gateway`
+- Next steps — `ai-coder/ai-gateway#next-steps`
+- When to use AI Gateway — `ai-coder/ai-gateway#when-to-use-ai-gateway`
+- AI Gateway Proxy — `ai-coder/ai-gateway/ai-gateway-proxy`
+- How it works — `ai-coder/ai-gateway/ai-gateway-proxy#how-it-works`
+- Next steps — `ai-coder/ai-gateway/ai-gateway-proxy#next-steps`
+- When to use AI Gateway Proxy — `ai-coder/ai-gateway/ai-gateway-proxy#when-to-use-ai-gateway-proxy`
+- Setup — `ai-coder/ai-gateway/ai-gateway-proxy/setup`
+- CA Certificate — `ai-coder/ai-gateway/ai-gateway-proxy/setup#ca-certificate`
+- Client Configuration — `ai-coder/ai-gateway/ai-gateway-proxy/setup#client-configuration`
+- Proxy Configuration — `ai-coder/ai-gateway/ai-gateway-proxy/setup#proxy-configuration`
+- Proxy TLS Configuration — `ai-coder/ai-gateway/ai-gateway-proxy/setup#proxy-tls-configuration`
+- Security Considerations — `ai-coder/ai-gateway/ai-gateway-proxy/setup#security-considerations`
+- Troubleshooting — `ai-coder/ai-gateway/ai-gateway-proxy/setup#troubleshooting`
+- Upstream proxy — `ai-coder/ai-gateway/ai-gateway-proxy/setup#upstream-proxy`
+- Auditing AI Sessions — `ai-coder/ai-gateway/audit`
+- Concepts — `ai-coder/ai-gateway/audit#concepts`
+- Conducting a forensic audit — `ai-coder/ai-gateway/audit#conducting-a-forensic-audit`
+- Human vs. Agent attribution — `ai-coder/ai-gateway/audit#human-vs-agent-attribution`
+- LLM reasoning capture — `ai-coder/ai-gateway/audit#llm-reasoning-capture`
+- Navigating the UI — `ai-coder/ai-gateway/audit#navigating-the-ui`
+- Next steps — `ai-coder/ai-gateway/audit#next-steps`
+- What we store — `ai-coder/ai-gateway/audit#what-we-store`
+- Authentication — `ai-coder/ai-gateway/auth`
+- AI Gateway Proxy authentication — `ai-coder/ai-gateway/auth#ai-gateway-proxy-authentication`
+- Bring Your Own Key (BYOK) — `ai-coder/ai-gateway/auth#bring-your-own-key-byok`
+- Create a Coder API token — `ai-coder/ai-gateway/auth#create-a-coder-api-token`
+- Retrieve your session token — `ai-coder/ai-gateway/auth#retrieve-your-session-token`
+- Rotate or revoke a token — `ai-coder/ai-gateway/auth#rotate-or-revoke-a-token`
+- Client Configuration — `ai-coder/ai-gateway/clients`
+- All Supported Clients — `ai-coder/ai-gateway/clients#all-supported-clients`
+- Authentication — `ai-coder/ai-gateway/clients#authentication`
+- Base URLs — `ai-coder/ai-gateway/clients#base-urls`
+- Compatibility — `ai-coder/ai-gateway/clients#compatibility`
+- Configuring In-Workspace Tools — `ai-coder/ai-gateway/clients#configuring-in-workspace-tools`
+- External and Desktop Clients — `ai-coder/ai-gateway/clients#external-and-desktop-clients`
+- Learn more — `ai-coder/ai-gateway/clients#learn-more`
+- Claude Code — `ai-coder/ai-gateway/clients/claude-code`
+- BYOK (Claude Subscription) — `ai-coder/ai-gateway/clients/claude-code#byok-claude-subscription`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/claude-code#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/claude-code#centralized-api-key`
+- Pre-configuring in Templates — `ai-coder/ai-gateway/clients/claude-code#pre-configuring-in-templates`
+- VS Code Extension — `ai-coder/ai-gateway/clients/claude-code#vs-code-extension`
+- Cline — `ai-coder/ai-gateway/clients/cline`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/cline#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/cline#centralized-api-key`
+- Configuration — `ai-coder/ai-gateway/clients/cline#configuration`
+- Codex — `ai-coder/ai-gateway/clients/codex`
+- BYOK (ChatGPT Subscription) — `ai-coder/ai-gateway/clients/codex#byok-chatgpt-subscription`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/codex#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/codex#centralized-api-key`
+- Pre-configuring in Templates — `ai-coder/ai-gateway/clients/codex#pre-configuring-in-templates`
+- GitHub Copilot — `ai-coder/ai-gateway/clients/copilot`
+- Copilot CLI — `ai-coder/ai-gateway/clients/copilot#copilot-cli`
+- JetBrains IDEs — `ai-coder/ai-gateway/clients/copilot#jetbrains-ides`
+- VS Code Copilot Extension — `ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension`
+- Factory — `ai-coder/ai-gateway/clients/factory`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/factory#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/factory#centralized-api-key`
+- JetBrains — `ai-coder/ai-gateway/clients/jetbrains`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/jetbrains#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/jetbrains#centralized-api-key`
+- Prerequisites — `ai-coder/ai-gateway/clients/jetbrains#prerequisites`
+- Using the AI Assistant — `ai-coder/ai-gateway/clients/jetbrains#using-the-ai-assistant`
+- Kilo Code — `ai-coder/ai-gateway/clients/kilo-code`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/kilo-code#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/kilo-code#centralized-api-key`
+- Mux — `ai-coder/ai-gateway/clients/mux`
+- Advanced: providers.jsonc — `ai-coder/ai-gateway/clients/mux#advanced-providersjsonc`
+- Configuration — `ai-coder/ai-gateway/clients/mux#configuration`
+- Environment variables — `ai-coder/ai-gateway/clients/mux#environment-variables`
+- Prerequisites — `ai-coder/ai-gateway/clients/mux#prerequisites`
+- Running Mux in a Coder workspace — `ai-coder/ai-gateway/clients/mux#running-mux-in-a-coder-workspace`
+- OpenCode — `ai-coder/ai-gateway/clients/opencode`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/opencode#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/opencode#centralized-api-key`
+- VS Code — `ai-coder/ai-gateway/clients/vscode`
+- Setup — `ai-coder/ai-gateway/clients/vscode#setup`
+- Zed — `ai-coder/ai-gateway/clients/zed`
+- Authentication — `ai-coder/ai-gateway/clients/zed#authentication`
+- BYOK (Personal API Key) — `ai-coder/ai-gateway/clients/zed#byok-personal-api-key`
+- Centralized API Key — `ai-coder/ai-gateway/clients/zed#centralized-api-key`
+- MCP Tools Injection — `ai-coder/ai-gateway/mcp`
+- Tool Injection — `ai-coder/ai-gateway/mcp#tool-injection`
+- Monitoring — `ai-coder/ai-gateway/monitoring`
+- Data Retention — `ai-coder/ai-gateway/monitoring#data-retention`
+- Exporting Data — `ai-coder/ai-gateway/monitoring#exporting-data`
+- Provider metrics — `ai-coder/ai-gateway/monitoring#provider-metrics`
+- Structured Logging — `ai-coder/ai-gateway/monitoring#structured-logging`
+- Tracing — `ai-coder/ai-gateway/monitoring#tracing`
+- Provider Configuration — `ai-coder/ai-gateway/providers`
+- Bring Your Own Key — `ai-coder/ai-gateway/providers#bring-your-own-key`
+- Database management of providers — `ai-coder/ai-gateway/providers#database-management-of-providers`
+- Failure modes — `ai-coder/ai-gateway/providers#failure-modes`
+- Key failover — `ai-coder/ai-gateway/providers#key-failover`
+- Monitoring and reloads — `ai-coder/ai-gateway/providers#monitoring-and-reloads`
+- Provider lifecycle — `ai-coder/ai-gateway/providers#provider-lifecycle`
+- Provider types — `ai-coder/ai-gateway/providers#provider-types`
+- Reference — `ai-coder/ai-gateway/reference`
+- Implementation Details — `ai-coder/ai-gateway/reference#implementation-details`
+- Supported APIs — `ai-coder/ai-gateway/reference#supported-apis`
+- Troubleshooting — `ai-coder/ai-gateway/reference#troubleshooting`
+- Setup — `ai-coder/ai-gateway/setup`
+- Activation — `ai-coder/ai-gateway/setup#activation`
+- API Dumps — `ai-coder/ai-gateway/setup#api-dumps`
+- Configure Providers — `ai-coder/ai-gateway/setup#configure-providers`
+- Data Retention — `ai-coder/ai-gateway/setup#data-retention`
+- Structured Logging — `ai-coder/ai-gateway/setup#structured-logging`
+- AI Governance Add-On — `ai-coder/ai-governance`
+- GA status and availability — `ai-coder/ai-governance#ga-status-and-availability`
+- How Coder Tasks usage is measured — `ai-coder/ai-governance#how-coder-tasks-usage-is-measured`
+- Identifying AI seat consumers — `ai-coder/ai-governance#identifying-ai-seat-consumers`
+- Use cases for AI Governance — `ai-coder/ai-governance#use-cases-for-ai-governance`
+- Who should use the AI Governance Add-On — `ai-coder/ai-governance#who-should-use-the-ai-governance-add-on`
+- Best Practices — `ai-coder/best-practices`
+- Identify Use Cases — `ai-coder/best-practices#identify-use-cases`
+- Keep it Simple — `ai-coder/best-practices#keep-it-simple`
+- Provide Agents with Proper Context — `ai-coder/best-practices#provide-agents-with-proper-context`
+- Security and Permissions — `ai-coder/best-practices#security-and-permissions`
+- Tasks CLI — `ai-coder/cli`
+- Custom Agents — `ai-coder/custom-agents`
+- Contributing — `ai-coder/custom-agents#contributing`
+- Example — `ai-coder/custom-agents#example`
+- Getting Started — `ai-coder/custom-agents#getting-started`
+- Pause and resume — `ai-coder/custom-agents#pause-and-resume`
+- Prerequisites — `ai-coder/custom-agents#prerequisites`
+- Create a GitHub to Coder Tasks Workflow — `ai-coder/github-to-tasks`
+- Background — `ai-coder/github-to-tasks#background`
+- Implementing the GHA — `ai-coder/github-to-tasks#implementing-the-gha`
+- Summary — `ai-coder/github-to-tasks#summary`
+- Troubleshooting — `ai-coder/github-to-tasks#troubleshooting`
+- In the IDE — `ai-coder/ide-agents`
+- Coder versus Local Development — `ai-coder/ide-agents#coder-versus-local-development`
+- How it works — `ai-coder/ide-agents#how-it-works`
+- IDE Support — `ai-coder/ide-agents#ide-support`
+- Pre-Configuring Extensions and Plugins — `ai-coder/ide-agents#pre-configuring-extensions-and-plugins`
+- MCP Server — `ai-coder/mcp-server`
+- Local MCP server — `ai-coder/mcp-server#local-mcp-server`
+- Remote MCP server — `ai-coder/mcp-server#remote-mcp-server`
+- Security & Agent Firewall — `ai-coder/security`
+- Separate API keys and scopes for agents — `ai-coder/security#separate-api-keys-and-scopes-for-agents`
+- Set Up Agent Firewall — `ai-coder/security#set-up-agent-firewall`
+- Set up Firewalls and Proxies — `ai-coder/security#set-up-firewalls-and-proxies`
+- Use Trusted Models — `ai-coder/security#use-trusted-models`
+- Coder Tasks — `ai-coder/tasks`
+- Architecture — `ai-coder/tasks#architecture`
+- Automatically name your tasks — `ai-coder/tasks#automatically-name-your-tasks`
+- Command Line Interface — `ai-coder/tasks#command-line-interface`
+- Customizing the Task UI — `ai-coder/tasks#customizing-the-task-ui`
+- Getting Started with Tasks — `ai-coder/tasks#getting-started-with-tasks`
+- Next Steps — `ai-coder/tasks#next-steps`
+- Opting out of Tasks — `ai-coder/tasks#opting-out-of-tasks`
+- Pausing and resuming tasks — `ai-coder/tasks#pausing-and-resuming-tasks`
+- Supported Agents (and Models) — `ai-coder/tasks#supported-agents-and-models`
+- Understanding Coder Tasks — `ai-coder/tasks-core-principles`
+- How Tasks Fit Into Coder — `ai-coder/tasks-core-principles#how-tasks-fit-into-coder`
+- How to Make a Task Template — `ai-coder/tasks-core-principles#how-to-make-a-task-template`
+- Task Template Design Principles — `ai-coder/tasks-core-principles#task-template-design-principles`
+- What is a Task? — `ai-coder/tasks-core-principles#what-is-a-task`
+- Why Use Tasks? — `ai-coder/tasks-core-principles#why-use-tasks`
+- Task Lifecycle — `ai-coder/tasks-lifecycle`
+- How tasks pause — `ai-coder/tasks-lifecycle#how-tasks-pause`
+- Next steps — `ai-coder/tasks-lifecycle#next-steps`
+- Requirements — `ai-coder/tasks-lifecycle#requirements`
+- Resuming a task — `ai-coder/tasks-lifecycle#resuming-a-task`
+- What gets preserved — `ai-coder/tasks-lifecycle#what-gets-preserved`
+- Tasks Migration Guide — `ai-coder/tasks-migration`
+- Coder Tasks format pre-2.28 — `ai-coder/tasks-migration#coder-tasks-format-pre-228`
+- Tasks format from 2.28 onwards — `ai-coder/tasks-migration#tasks-format-from-228-onwards`
+- Upgrade Steps — `ai-coder/tasks-migration#upgrade-steps`
+- Usage Data Reporting — `ai-coder/usage-data-reporting`
+## Tutorials
+- Istio Integration — `admin/integrations/istio`
+- Mirror Coder Registry with Artifactory — `install/registry-mirror-artifactory`
+- Caching Behavior — `install/registry-mirror-artifactory#caching-behavior`
+- Next Steps — `install/registry-mirror-artifactory#next-steps`
+- Prerequisites — `install/registry-mirror-artifactory#prerequisites`
+- Step 1: Create the Remote Terraform Repository — `install/registry-mirror-artifactory#step-1-create-the-remote-terraform-repository`
+- Step 2: Verify the Repository Configuration — `install/registry-mirror-artifactory#step-2-verify-the-repository-configuration`
+- Step 3: Configure Terraform CLI — `install/registry-mirror-artifactory#step-3-configure-terraform-cli`
+- Step 4: Update Template Module Sources — `install/registry-mirror-artifactory#step-4-update-template-module-sources`
+- Step 5: Configure Coder Server or Provisioners — `install/registry-mirror-artifactory#step-5-configure-coder-server-or-provisioners`
+- Supported Namespaces — `install/registry-mirror-artifactory#supported-namespaces`
+- Troubleshooting — `install/registry-mirror-artifactory#troubleshooting`
+- Tutorials — `tutorials`
+- Azure Federation — `tutorials/azure-federation`
+- Step 1: Generate Client Certificate and PKCS bundle — `tutorials/azure-federation#step-1-generate-client-certificate-and-pkcs-bundle`
+- Step 2: Create Azure Application and Service Principal — `tutorials/azure-federation#step-2-create-azure-application-and-service-principal`
+- Step 3: Assign Client Certificate to the Azure Application — `tutorials/azure-federation#step-3-assign-client-certificate-to-the-azure-application`
+- Step 4: Set Permissions on the Service Principal — `tutorials/azure-federation#step-4-set-permissions-on-the-service-principal`
+- Step 5: Configure Coder to use the Client Certificate — `tutorials/azure-federation#step-5-configure-coder-to-use-the-client-certificate`
+- Best practices — `tutorials/best-practices`
+- Organizations - best practices — `tutorials/best-practices/organizations`
+- Custom Roles — `tutorials/best-practices/organizations#custom-roles`
+- How Coder organizations work — `tutorials/best-practices/organizations#how-coder-organizations-work`
+- How to migrate to organizations — `tutorials/best-practices/organizations#how-to-migrate-to-organizations`
+- Identity Provider (SSO) Sync — `tutorials/best-practices/organizations#identity-provider-sso-sync`
+- Managing Organizations at Scale — `tutorials/best-practices/organizations#managing-organizations-at-scale`
+- Provisioner Isolation and Zero Trust — `tutorials/best-practices/organizations#provisioner-isolation-and-zero-trust`
+- When to use organizations — `tutorials/best-practices/organizations#when-to-use-organizations`
+- Security - best practices — `tutorials/best-practices/security-best-practices`
+- Coder Server — `tutorials/best-practices/security-best-practices#coder-server`
+- PostgreSQL — `tutorials/best-practices/security-best-practices#postgresql`
+- Provisioner daemons — `tutorials/best-practices/security-best-practices#provisioner-daemons`
+- Secrets — `tutorials/best-practices/security-best-practices#secrets`
+- Workspace proxies — `tutorials/best-practices/security-best-practices#workspace-proxies`
+- Workspace templates — `tutorials/best-practices/security-best-practices#workspace-templates`
+- Workspaces — `tutorials/best-practices/security-best-practices#workspaces`
+- Speed up your workspaces — `tutorials/best-practices/speed-up-templates`
+- Monitoring — `tutorials/best-practices/speed-up-templates#monitoring`
+- Provisioners — `tutorials/best-practices/speed-up-templates#provisioners`
+- Set up Terraform provider caching — `tutorials/best-practices/speed-up-templates#set-up-terraform-provider-caching`
+- Cloning Git Repositories — `tutorials/cloning-git-repositories`
+- Configuring Okta — `tutorials/configuring-okta`
+- (Advanced) Custom scopes to retrieve custom claims — `tutorials/configuring-okta#advanced-custom-scopes-to-retrieve-custom-claims`
+- (Easiest) Sync using Okta Groups — `tutorials/configuring-okta#easiest-sync-using-okta-groups`
+- (Easy) Mapping Okta profile attributes — `tutorials/configuring-okta#easy-mapping-okta-profile-attributes`
+- Troubleshooting — `tutorials/configuring-okta#troubleshooting`
+- Guide Title (Only Visible in GitHub) — `tutorials/example-guide`
+- Content — `tutorials/example-guide#content`
+- Format before push — `tutorials/example-guide#format-before-push`
+- Setting up the routes — `tutorials/example-guide#setting-up-the-routes`
+- Using an External Database — `tutorials/external-database`
+- Basic configuration — `tutorials/external-database#basic-configuration`
+- Custom schema — `tutorials/external-database#custom-schema`
+- Recommendation — `tutorials/external-database#recommendation`
+- Troubleshooting — `tutorials/external-database#troubleshooting`
+- FAQs — `tutorials/faqs`
+- Can I run Coder in an air-gapped or offline mode? (no Internet)? — `tutorials/faqs#can-i-run-coder-in-an-air-gapped-or-offline-mode-no-internet`
+- Can I use local or remote Terraform Modules in Coder templates? — `tutorials/faqs#can-i-use-local-or-remote-terraform-modules-in-coder-templates`
+- Create a randomized computer_name for an Azure VM — `tutorials/faqs#create-a-randomized-computer_name-for-an-azure-vm`
+- Do you have example JetBrains Gateway templates? — `tutorials/faqs#do-you-have-example-jetbrains-gateway-templates`
+- How can I resolve disconnects when connected to Coder via JetBrains Gateway? — `tutorials/faqs#how-can-i-resolve-disconnects-when-connected-to-coder-via-jetbrains-gateway`
+- How can I restrict inbound/outbound file transfers from Coder workspaces? — `tutorials/faqs#how-can-i-restrict-inboundoutbound-file-transfers-from-coder-workspaces`
+- How can I set up TLS for my deployment and not create a signed certificate? — `tutorials/faqs#how-can-i-set-up-tls-for-my-deployment-and-not-create-a-signed-certificate`
+- How do I add a Premium trial license? — `tutorials/faqs#how-do-i-add-a-premium-trial-license`
+- How do I change the access URL for my Coder server? — `tutorials/faqs#how-do-i-change-the-access-url-for-my-coder-server`
+- How do I configure NGINX as the reverse proxy in front of Coder? — `tutorials/faqs#how-do-i-configure-nginx-as-the-reverse-proxy-in-front-of-coder`
+- How do I hide some of the default icons in a workspace like VS Code Desktop, Terminal, SSH, Ports? — `tutorials/faqs#how-do-i-hide-some-of-the-default-icons-in-a-workspace-like-vs-code-desktop-terminal-ssh-ports`
+- How to find out Coder's latest Terraform provider version? — `tutorials/faqs#how-to-find-out-coders-latest-terraform-provider-version`
+- How to make a coder_app optional? — `tutorials/faqs#how-to-make-a-coder_app-optional`
+- I installed Coder and created a workspace but the icons do not load — `tutorials/faqs#i-installed-coder-and-created-a-workspace-but-the-icons-do-not-load`
+- I updated a template, and an existing workspace based on that template fails to start — `tutorials/faqs#i-updated-a-template-and-an-existing-workspace-based-on-that-template-fails-to-start`
+- I want to allow code-server to be accessible by other users in my deployment — `tutorials/faqs#i-want-to-allow-code-server-to-be-accessible-by-other-users-in-my-deployment`
+- I want to run Docker for my workspaces but not install Docker Desktop — `tutorials/faqs#i-want-to-run-docker-for-my-workspaces-but-not-install-docker-desktop`
+- I'm experiencing networking issues, so want to disable Tailscale, STUN, Direct connections and force use of websocket — `tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket`
+- I'm running coder on a VM with systemd but latest release installed isn't showing up — `tutorials/faqs#im-running-coder-on-a-vm-with-systemd-but-latest-release-installed-isnt-showing-up`
+- I'm using Caddy as my reverse proxy in front of Coder. How do I set up a wildcard domain for port forwarding? — `tutorials/faqs#im-using-caddy-as-my-reverse-proxy-in-front-of-coder-how-do-i-set-up-a-wildcard-domain-for-port-forwarding`
+- I'm using the built-in Postgres database and forgot admin email I set up — `tutorials/faqs#im-using-the-built-in-postgres-database-and-forgot-admin-email-i-set-up`
+- What options do I have for adding VS Code extensions into code-server, VS Code Desktop or Microsoft's Code Server? — `tutorials/faqs#what-options-do-i-have-for-adding-vs-code-extensions-into-code-server-vs-code-desktop-or-microsofts-code-server`
+- Why am I getting this "remote host doesn't meet VS Code Server's prerequisites" error when opening up VSCode remote in a Linux environment? — `tutorials/faqs#why-am-i-getting-this-remote-host-doesnt-meet-vs-code-servers-prerequisites-error-when-opening-up-vscode-remote-in-a-linux-environment`
+- Google to AWS Federation — `tutorials/gcp-to-aws`
+- 1. Get your Google service account OAuth Client ID — `tutorials/gcp-to-aws#1-get-your-google-service-account-oauth-client-id`
+- 2. Create AWS role — `tutorials/gcp-to-aws#2-create-aws-role`
+- 3. Assign permissions to the AWS role — `tutorials/gcp-to-aws#3-assign-permissions-to-the-aws-role`
+- 4. Generate the identity token for the service account — `tutorials/gcp-to-aws#4-generate-the-identity-token-for-the-service-account`
+- 5. Set identity token in Coder control plane — `tutorials/gcp-to-aws#5-set-identity-token-in-coder-control-plane`
+- 6. Configure the AWS Terraform provider — `tutorials/gcp-to-aws#6-configure-the-aws-terraform-provider`
+- Template ImagePullSecrets — `tutorials/image-pull-secret`
+- 1. Create Docker Config JSON File — `tutorials/image-pull-secret#1-create-docker-config-json-file`
+- 2. Create Kubernetes Secret — `tutorials/image-pull-secret#2-create-kubernetes-secret`
+- 3. Define ImagePullSecret in Terraform template — `tutorials/image-pull-secret#3-define-imagepullsecret-in-terraform-template`
+- 4. Push New Template Version — `tutorials/image-pull-secret#4-push-new-template-version`
+- Persistent Shared Workspaces — `tutorials/persistent-shared-workspaces`
+- 1. Create a service account — `tutorials/persistent-shared-workspaces#1-create-a-service-account`
+- 2. Generate an API token for the service account — `tutorials/persistent-shared-workspaces#2-generate-an-api-token-for-the-service-account`
+- 3. Create the workspace — `tutorials/persistent-shared-workspaces#3-create-the-workspace`
+- 4. Share the workspace — `tutorials/persistent-shared-workspaces#4-share-the-workspace`
+- 5. Rotate access — `tutorials/persistent-shared-workspaces#5-rotate-access`
+- 6. Automate access changes (optional) — `tutorials/persistent-shared-workspaces#6-automate-access-changes-optional`
+- Finding shared workspaces — `tutorials/persistent-shared-workspaces#finding-shared-workspaces`
+- Next steps — `tutorials/persistent-shared-workspaces#next-steps`
+- Prerequisites — `tutorials/persistent-shared-workspaces#prerequisites`
+- Troubleshooting — `tutorials/persistent-shared-workspaces#troubleshooting`
+- Postgres SSL — `tutorials/postgres-ssl`
+- Client verification (server verifies the client) — `tutorials/postgres-ssl#client-verification-server-verifies-the-client`
+- Server verification (client verifies the server) — `tutorials/postgres-ssl#server-verification-client-verifies-the-server`
+- Use Apache as a Reverse Proxy — `tutorials/reverse-proxy-apache`
+- Configure Apache — `tutorials/reverse-proxy-apache#configure-apache`
+- Create DNS provider credentials — `tutorials/reverse-proxy-apache#create-dns-provider-credentials`
+- Create the certificate — `tutorials/reverse-proxy-apache#create-the-certificate`
+- Install and configure LetsEncrypt Certbot — `tutorials/reverse-proxy-apache#install-and-configure-letsencrypt-certbot`
+- Refresh certificates automatically — `tutorials/reverse-proxy-apache#refresh-certificates-automatically`
+- Requirements — `tutorials/reverse-proxy-apache#requirements`
+- Use Caddy as a Reverse Proxy — `tutorials/reverse-proxy-caddy`
+- Generating wildcard certificates — `tutorials/reverse-proxy-caddy#generating-wildcard-certificates`
+- Getting started — `tutorials/reverse-proxy-caddy#getting-started`
+- Use NGINX as a Reverse Proxy — `tutorials/reverse-proxy-nginx`
+- Adding Coder deployment subdomain — `tutorials/reverse-proxy-nginx#adding-coder-deployment-subdomain`
+- Configure nginx — `tutorials/reverse-proxy-nginx#configure-nginx`
+- Create DNS provider credentials — `tutorials/reverse-proxy-nginx#create-dns-provider-credentials`
+- Create the certificate — `tutorials/reverse-proxy-nginx#create-the-certificate`
+- Install and configure LetsEncrypt Certbot — `tutorials/reverse-proxy-nginx#install-and-configure-letsencrypt-certbot`
+- Refresh certificates automatically — `tutorials/reverse-proxy-nginx#refresh-certificates-automatically`
+- Requirements — `tutorials/reverse-proxy-nginx#requirements`
+- Restart NGINX — `tutorials/reverse-proxy-nginx#restart-nginx`
+- Write a Template from Scratch — `tutorials/template-from-scratch`
+- 1. Create template files — `tutorials/template-from-scratch#1-create-template-files`
+- 2. Set up template providers — `tutorials/template-from-scratch#2-set-up-template-providers`
+- 3. coder_agent — `tutorials/template-from-scratch#3-coder_agent`
+- 4. coder_app — `tutorials/template-from-scratch#4-coder_app`
+- 5. Persistent and ephemeral resources — `tutorials/template-from-scratch#5-persistent-and-ephemeral-resources`
+- 6. Set up the Docker container — `tutorials/template-from-scratch#6-set-up-the-docker-container`
+- 7. Create the template in Coder — `tutorials/template-from-scratch#7-create-the-template-in-coder`
+- Before you start — `tutorials/template-from-scratch#before-you-start`
+- What's in a template — `tutorials/template-from-scratch#whats-in-a-template`
+- Test Templates Through CI/CD — `tutorials/testing-templates`
+- Creating the headless user — `tutorials/testing-templates#creating-the-headless-user`
+- Example GitHub Action Workflow — `tutorials/testing-templates#example-github-action-workflow`
+- Overview — `tutorials/testing-templates#overview`
+- Prerequisites — `tutorials/testing-templates#prerequisites`
+## User Guides
+- User Guides — `user-guides`
+- Coder Desktop — `user-guides/desktop`
+- Administrator Configuration — `user-guides/desktop#administrator-configuration`
+- How It Works — `user-guides/desktop#how-it-works`
+- Installation — `user-guides/desktop#installation`
+- Next Steps — `user-guides/desktop#next-steps`
+- Quick Start — `user-guides/desktop#quick-start`
+- Testing Your Connection — `user-guides/desktop#testing-your-connection`
+- Troubleshooting — `user-guides/desktop#troubleshooting`
+- Uninstalling — `user-guides/desktop#uninstalling`
+- What You'll Need — `user-guides/desktop#what-youll-need`
+- Coder Desktop Connect and Sync — `user-guides/desktop/desktop-connect-sync`
+- Coder Connect — `user-guides/desktop/desktop-connect-sync#coder-connect`
+- Sync a local directory with your workspace — `user-guides/desktop/desktop-connect-sync#sync-a-local-directory-with-your-workspace`
+- Troubleshooting — `user-guides/desktop/desktop-connect-sync#troubleshooting`
+- Dev Containers — `user-guides/devcontainers`
+- Features — `user-guides/devcontainers#features`
+- Getting started — `user-guides/devcontainers#getting-started`
+- How it works — `user-guides/devcontainers#how-it-works`
+- Limitations — `user-guides/devcontainers#limitations`
+- Next steps — `user-guides/devcontainers#next-steps`
+- Prerequisites — `user-guides/devcontainers#prerequisites`
+- Customizing dev containers — `user-guides/devcontainers/customizing-dev-containers`
+- Auto-start — `user-guides/devcontainers/customizing-dev-containers#auto-start`
+- Custom agent name — `user-guides/devcontainers/customizing-dev-containers#custom-agent-name`
+- Custom apps — `user-guides/devcontainers/customizing-dev-containers#custom-apps`
+- Display apps — `user-guides/devcontainers/customizing-dev-containers#display-apps`
+- Feature options as environment variables — `user-guides/devcontainers/customizing-dev-containers#feature-options-as-environment-variables`
+- Ignore a dev container — `user-guides/devcontainers/customizing-dev-containers#ignore-a-dev-container`
+- Next steps — `user-guides/devcontainers/customizing-dev-containers#next-steps`
+- Variable interpolation — `user-guides/devcontainers/customizing-dev-containers#variable-interpolation`
+- Troubleshooting dev containers — `user-guides/devcontainers/troubleshooting-dev-containers`
+- Dev container features not working — `user-guides/devcontainers/troubleshooting-dev-containers#dev-container-features-not-working`
+- Dev container not starting — `user-guides/devcontainers/troubleshooting-dev-containers#dev-container-not-starting`
+- Docker not available — `user-guides/devcontainers/troubleshooting-dev-containers#docker-not-available`
+- Finding your dev container agent — `user-guides/devcontainers/troubleshooting-dev-containers#finding-your-dev-container-agent`
+- Getting more help — `user-guides/devcontainers/troubleshooting-dev-containers#getting-more-help`
+- Slow container startup — `user-guides/devcontainers/troubleshooting-dev-containers#slow-container-startup`
+- SSH connection issues — `user-guides/devcontainers/troubleshooting-dev-containers#ssh-connection-issues`
+- VS Code connection issues — `user-guides/devcontainers/troubleshooting-dev-containers#vs-code-connection-issues`
+- Working with dev containers — `user-guides/devcontainers/working-with-dev-containers`
+- Dev container features — `user-guides/devcontainers/working-with-dev-containers#dev-container-features`
+- IDE integration (VS Code) — `user-guides/devcontainers/working-with-dev-containers#ide-integration-vs-code`
+- Port forwarding — `user-guides/devcontainers/working-with-dev-containers#port-forwarding`
+- Rebuilding dev containers — `user-guides/devcontainers/working-with-dev-containers#rebuilding-dev-containers`
+- SSH access — `user-guides/devcontainers/working-with-dev-containers#ssh-access`
+- Web terminal access — `user-guides/devcontainers/working-with-dev-containers#web-terminal-access`
+- Workspace Sharing — `user-guides/shared-workspaces`
+- Features — `user-guides/shared-workspaces#features`
+- Getting Started — `user-guides/shared-workspaces#getting-started`
+- User secrets — `user-guides/user-secrets`
+- Create a secret — `user-guides/user-secrets#create-a-secret`
+- How user secrets work — `user-guides/user-secrets#how-user-secrets-work`
+- How your secrets reach a workspace — `user-guides/user-secrets#how-your-secrets-reach-a-workspace`
+- Limits — `user-guides/user-secrets#limits`
+- List and delete secrets — `user-guides/user-secrets#list-and-delete-secrets`
+- Update a secret — `user-guides/user-secrets#update-a-secret`
+- Access Workspaces — `user-guides/workspace-access`
+- Antigravity — `user-guides/workspace-access#antigravity`
+- code-server — `user-guides/workspace-access#code-server`
+- Coder Desktop — `user-guides/workspace-access#coder-desktop`
+- Cursor — `user-guides/workspace-access#cursor`
+- JetBrains IDEs — `user-guides/workspace-access#jetbrains-ides`
+- Other Web IDEs — `user-guides/workspace-access#other-web-ides`
+- Ports and Port forwarding — `user-guides/workspace-access#ports-and-port-forwarding`
+- Remote Desktops — `user-guides/workspace-access#remote-desktops`
+- SSH — `user-guides/workspace-access#ssh`
+- Visual Studio Code — `user-guides/workspace-access#visual-studio-code`
+- Web Terminal — `user-guides/workspace-access#web-terminal`
+- Windsurf — `user-guides/workspace-access#windsurf`
+- Antigravity — `user-guides/workspace-access/antigravity`
+- Install Antigravity — `user-guides/workspace-access/antigravity#install-antigravity`
+- Install the Coder extension — `user-guides/workspace-access/antigravity#install-the-coder-extension`
+- Open a workspace in Antigravity — `user-guides/workspace-access/antigravity#open-a-workspace-in-antigravity`
+- Template configuration — `user-guides/workspace-access/antigravity#template-configuration`
+- code-server — `user-guides/workspace-access/code-server`
+- Differences between code-server and VS Code Web — `user-guides/workspace-access/code-server#differences-between-code-server-and-vs-code-web`
+- Cursor — `user-guides/workspace-access/cursor`
+- Install Cursor — `user-guides/workspace-access/cursor#install-cursor`
+- Install the Coder extension — `user-guides/workspace-access/cursor#install-the-coder-extension`
+- Open a workspace in Cursor — `user-guides/workspace-access/cursor#open-a-workspace-in-cursor`
+- Emacs TRAMP — `user-guides/workspace-access/emacs-tramp`
+- Connecting To A Workspace — `user-guides/workspace-access/emacs-tramp#connecting-to-a-workspace`
+- Directory Tracking — `user-guides/workspace-access/emacs-tramp#directory-tracking`
+- Language Servers (Code Completion) — `user-guides/workspace-access/emacs-tramp#language-servers-code-completion`
+- Filebrowser — `user-guides/workspace-access/filebrowser`
+- JetBrains IDEs — `user-guides/workspace-access/jetbrains`
+- JetBrains Fleet — `user-guides/workspace-access/jetbrains/fleet`
+- JetBrains Gateway — `user-guides/workspace-access/jetbrains/gateway`
+- JetBrains Gateway — `user-guides/workspace-access/jetbrains/gateway#jetbrains-gateway`
+- Manually Configuring A JetBrains Gateway Connection — `user-guides/workspace-access/jetbrains/gateway#manually-configuring-a-jetbrains-gateway-connection`
+- Using an existing JetBrains installation in the workspace — `user-guides/workspace-access/jetbrains/gateway#using-an-existing-jetbrains-installation-in-the-workspace`
+- JetBrains Toolbox — `user-guides/workspace-access/jetbrains/toolbox`
+- Additional Resources — `user-guides/workspace-access/jetbrains/toolbox#additional-resources`
+- Configure internal certificates — `user-guides/workspace-access/jetbrains/toolbox#configure-internal-certificates`
+- Connect — `user-guides/workspace-access/jetbrains/toolbox#connect`
+- Install the Coder provider for Toolbox — `user-guides/workspace-access/jetbrains/toolbox#install-the-coder-provider-for-toolbox`
+- Troubleshooting — `user-guides/workspace-access/jetbrains/toolbox#troubleshooting`
+- Use URI parameters — `user-guides/workspace-access/jetbrains/toolbox#use-uri-parameters`
+- Port Forwarding — `user-guides/workspace-access/port-forwarding`
+- Accessing workspace ports — `user-guides/workspace-access/port-forwarding#accessing-workspace-ports`
+- Coder Desktop — `user-guides/workspace-access/port-forwarding#coder-desktop`
+- Dashboard — `user-guides/workspace-access/port-forwarding#dashboard`
+- Port forwarding — `user-guides/workspace-access/port-forwarding#port-forwarding`
+- SSH — `user-guides/workspace-access/port-forwarding#ssh`
+- The coder port-forward command — `user-guides/workspace-access/port-forwarding#the-coder-port-forward-command`
+- Remote Desktop — `user-guides/workspace-access/remote-desktops`
+- Amazon DCV — `user-guides/workspace-access/remote-desktops#amazon-dcv`
+- RDP — `user-guides/workspace-access/remote-desktops#rdp`
+- VNC — `user-guides/workspace-access/remote-desktops#vnc`
+- Visual Studio Code — `user-guides/workspace-access/vscode`
+- Local telemetry — `user-guides/workspace-access/vscode#local-telemetry`
+- VS Code Desktop — `user-guides/workspace-access/vscode#vs-code-desktop`
+- VS Code extensions — `user-guides/workspace-access/vscode#vs-code-extensions`
+- Web IDEs and Coder Apps — `user-guides/workspace-access/web-ides`
+- Airflow — `user-guides/workspace-access/web-ides#airflow`
+- code-server — `user-guides/workspace-access/web-ides#code-server`
+- Jupyter Notebook — `user-guides/workspace-access/web-ides#jupyter-notebook`
+- JupyterLab — `user-guides/workspace-access/web-ides#jupyterlab`
+- RStudio — `user-guides/workspace-access/web-ides#rstudio`
+- SSH Fallback — `user-guides/workspace-access/web-ides#ssh-fallback`
+- VS Code Web — `user-guides/workspace-access/web-ides#vs-code-web`
+- Web Terminal — `user-guides/workspace-access/web-terminal`
+- Accessing the Terminal — `user-guides/workspace-access/web-terminal#accessing-the-terminal`
+- Advanced Usage — `user-guides/workspace-access/web-terminal#advanced-usage`
+- Architecture — `user-guides/workspace-access/web-terminal#architecture`
+- Configuration File Support — `user-guides/workspace-access/web-terminal#configuration-file-support`
+- Customization — `user-guides/workspace-access/web-terminal#customization`
+- Keyboard Shortcuts — `user-guides/workspace-access/web-terminal#keyboard-shortcuts`
+- Overview — `user-guides/workspace-access/web-terminal#overview`
+- Troubleshooting — `user-guides/workspace-access/web-terminal#troubleshooting`
+- URL Handling — `user-guides/workspace-access/web-terminal#url-handling`
+- Windsurf — `user-guides/workspace-access/windsurf`
+- Install the Coder extension — `user-guides/workspace-access/windsurf#install-the-coder-extension`
+- Install Windsurf — `user-guides/workspace-access/windsurf#install-windsurf`
+- Open a workspace in Windsurf — `user-guides/workspace-access/windsurf#open-a-workspace-in-windsurf`
+- Zed — `user-guides/workspace-access/zed`
+- Use Zed to connect to Coder via SSH — `user-guides/workspace-access/zed#use-zed-to-connect-to-coder-via-ssh`
+- Dotfiles — `user-guides/workspace-dotfiles`
+- From templates — `user-guides/workspace-dotfiles#from-templates`
+- Personalize script — `user-guides/workspace-dotfiles#personalize-script`
+- Setup script support — `user-guides/workspace-dotfiles#setup-script-support`
+- Workspace Lifecycle — `user-guides/workspace-lifecycle`
+- Broken workspace states — `user-guides/workspace-lifecycle#broken-workspace-states`
+- Deleting workspaces — `user-guides/workspace-lifecycle#deleting-workspaces`
+- Stopping workspaces — `user-guides/workspace-lifecycle#stopping-workspaces`
+- Workspace build times — `user-guides/workspace-lifecycle#workspace-build-times`
+- Workspace creation — `user-guides/workspace-lifecycle#workspace-creation`
+- Workspace ephemerality — `user-guides/workspace-lifecycle#workspace-ephemerality`
+- Workspace States — `user-guides/workspace-lifecycle#workspace-states`
+- Workspace Management — `user-guides/workspace-management`
+- Bulk operations — `user-guides/workspace-management#bulk-operations`
+- Creating workspaces — `user-guides/workspace-management#creating-workspaces`
+- Logging — `user-guides/workspace-management#logging`
+- Repairing workspaces — `user-guides/workspace-management#repairing-workspaces`
+- Starting and stopping workspaces — `user-guides/workspace-management#starting-and-stopping-workspaces`
+- Updating workspaces — `user-guides/workspace-management#updating-workspaces`
+- Workspace filtering — `user-guides/workspace-management#workspace-filtering`
+- Workspace resources — `user-guides/workspace-management#workspace-resources`
+- Workspace Scheduling — `user-guides/workspace-scheduling`
+- Activity detection — `user-guides/workspace-scheduling#activity-detection`
+- Autostart — `user-guides/workspace-scheduling#autostart`
+- Autostop — `user-guides/workspace-scheduling#autostop`
+- Autostop requirement — `user-guides/workspace-scheduling#autostop-requirement`
+- Dormancy — `user-guides/workspace-scheduling#dormancy`
+- Scheduling configuration examples — `user-guides/workspace-scheduling#scheduling-configuration-examples`
+- Where to find the schedule settings — `user-guides/workspace-scheduling#where-to-find-the-schedule-settings`

@@ -1,0 +1,16 @@
+---
+id: "tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"
+title: "FAQs"
+heading: "I'm experiencing networking issues, so want to disable Tailscale, STUN, Direct connections and force use of websocket"
+group: "Tutorials"
+order: 2633
+url: "/docs/tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"
+anchor: "im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"
+terms: ["experiencing","networking","issues","want","disable","tailscale","stun","direct","connections","force","websocket","explains","coder","normally","attempts","peer","cause","slow","those","unavailable","lists","flags","block","websockets","derp","simplify","troubleshooting","true","server","addresses","primary","developer","case","local","connecting","workspace","stack","intelligence","attempt","connection"]
+hash: "478b90db0483bd869e4922f749c563fc020a4b37bbb25acaa964b920b4d89881"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"CODER_BLOCK_DIRECT","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"code","literal":"true","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"code","literal":"CODER_DERP_SERVER_STUN_ADDRESSES","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"code","literal":"\"disable\"","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"code","literal":"CODER_DERP_FORCE_WEBSOCKETS","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"flag","literal":"--block-direct-connections","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"flag","literal":"--derp-server-stun-addresses","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"},{"kind":"flag","literal":"--derp-force-websockets","chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"}]
+sources: [{"chunkId":"tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket","url":"/docs/tutorials/faqs#im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket","anchor":"im-experiencing-networking-issues-so-want-to-disable-tailscale-stun-direct-connections-and-force-use-of-websocket"}]
+---
+
+Explains that Coder normally attempts peer-to-peer direct connections using UDP and STUN, which can cause slow connections when those are unavailable, and lists flags to block direct connections, disable STUN, and force websockets over DERP to simplify troubleshooting.

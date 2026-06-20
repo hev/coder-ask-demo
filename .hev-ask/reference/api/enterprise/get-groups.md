@@ -1,0 +1,16 @@
+---
+id: "reference/api/enterprise#get-groups"
+title: "Enterprise"
+heading: "Get groups"
+group: "Reference"
+order: 1239
+url: "/docs/reference/api/enterprise#get-groups"
+anchor: "get-groups"
+terms: ["groups","lists","filtered","organization","member","group","returning","members","metadata","example","request","curl","http","coder","server","8080","string","accept","application","json","session","token","array","item","avatar","display","name","created","email","service","account","last","seen","login","type","status","theme","preference","codersdk","userpreferencesettings"]
+hash: "9b5eadde9b9e8bdec4a20ad2d6493ffe3d66212e392ee43129f2d235233bd49a"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X GET http://coder-server:8080/api/v2/groups?organization=string\u0026has_member=string\u0026group_ids=string \\\n  -H 'Accept: application/json' \\\n  -H 'Coder-Session-Token: API_KEY'","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"GET /api/v2/groups","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"organization","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"has_member","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"group_ids","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"[array item]","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"» avatar_url","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"» display_name","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"» id","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"» members","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» avatar_url","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» created_at","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» email","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» id","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» is_service_account","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» last_seen_at","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» login_type","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» name","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» status","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» theme_preference","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"codersdk.UserPreferenceSettings","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» updated_at","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"»» username","chunkId":"reference/api/enterprise#get-groups"},{"kind":"code","literal":"» name","chunkId":"reference/api/enterprise#get-groups"}]
+sources: [{"chunkId":"reference/api/enterprise#get-groups","url":"/docs/reference/api/enterprise#get-groups","anchor":"get-groups"}]
+---
+
+Lists groups filtered by organization, member, and group IDs, returning each group with its members and metadata.

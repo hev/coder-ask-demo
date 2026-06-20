@@ -1,0 +1,16 @@
+---
+id: "install/releases/esr-224-229-upgrade#changes-to-be-aware-of"
+title: "Upgrading from ESR 2.24 to 2.29"
+heading: "Changes to be Aware of"
+group: "Install"
+order: 1071
+url: "/docs/install/releases/esr-224-229-upgrade#changes-to-be-aware-of"
+anchor: "changes-to-be-aware-of"
+terms: ["changes","aware","breaking","change","table","upgrade","covering","forced","workspace","stops","update","move","connection","events","separate","session","tokens","stored","keyring","oidc","sessions","tied","token","expiry","explicit","devcontainer","agent","selection","persistent","terraform","directories","removed","fields","stricter","task","lifecycle","checks","action","required","coder"]
+hash: "cb179c3e01040e221c6ee5932536cf52926809c55ed6701dc77803c01d842fbd"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"coder update","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"--use-keyring=false","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"coder login","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"task_app_id","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"codersdk.WorkspaceBuild","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"Task.WorkspaceAppID","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"offline_access","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"CODER_OIDC_SCOPES","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"openid,profile,email,offline_access","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"code","literal":"CODER_OIDC_AUTH_URL_PARAMS='{\"access_type\":\"offline\",\"prompt\":\"consent\"}'","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"value","literal":"2.24.X","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"value","literal":"2.24","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"value","literal":"2.25","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"value","literal":"2.29","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"value","literal":"coder.com","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"},{"kind":"value","literal":"e.g","chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of"}]
+sources: [{"chunkId":"install/releases/esr-224-229-upgrade#changes-to-be-aware-of","url":"/docs/install/releases/esr-224-229-upgrade#changes-to-be-aware-of","anchor":"changes-to-be-aware-of"}]
+---
+
+A breaking-change table for the 2.24-to-2.29 upgrade, covering forced workspace stops on update, the move of connection events to a separate Connection Log, session tokens stored in the OS keyring, OIDC sessions tied to token expiry, explicit devcontainer agent selection, persistent Terraform directories, removed SDK fields, and stricter agent and task lifecycle checks, with the action required for each.

@@ -1,0 +1,16 @@
+---
+id: "admin/templates/extending-templates/environment-variables#merge-strategies"
+title: "Environment Variables"
+heading: "Merge strategies"
+group: "Administration"
+order: 434
+url: "/docs/admin/templates/extending-templates/environment-variables#merge-strategies"
+anchor: "merge-strategies"
+terms: ["merge","strategies","describes","multiple","coder","resources","define","same","variable","replace","default","append","prepend","error","joining","values","colon","separator","suited","path","style","variables","failing","build","duplicate","definitions","resource","tools","agent","name","value","home","strategy","editor","coderenv","mergestrategy","attribute","control","combined","behavior"]
+hash: "72879014d4138b8f25e73b7d04b6bb37895277b0fbc3168b238ecbff60519d84"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"resource \"coder_env\" \"path_tools\" {\n  agent_id       = coder_agent.dev.id\n  name           = \"PATH\"\n  value          = \"/home/coder/tools/bin\"\n  merge_strategy = \"append\"\n}\n\nresource \"coder_env\" \"path_go\" {\n  agent_id       = coder_agent.dev.id\n  name           = \"PATH\"\n  value          = \"/home/coder/go/bin\"\n  merge_strategy = \"append\"\n}","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"resource \"coder_env\" \"editor\" {\n  agent_id       = coder_agent.dev.id\n  name           = \"EDITOR\"\n  value          = \"vim\"\n  merge_strategy = \"error\"\n}","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"coder_env","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"merge_strategy","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"replace","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"append","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"prepend","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"error","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"PATH","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"/home/coder/tools/bin:/home/coder/go/bin","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"code","literal":"EDITOR","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"},{"kind":"flag","literal":"-style","chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies"}]
+sources: [{"chunkId":"admin/templates/extending-templates/environment-variables#merge-strategies","url":"/docs/admin/templates/extending-templates/environment-variables#merge-strategies","anchor":"merge-strategies"}]
+---
+
+Describes the merge strategies for when multiple coder_env resources define the same variable (replace as the default, append, prepend, and error), with append and prepend joining values using a colon separator suited to PATH-style variables, and error failing the build on duplicate definitions.

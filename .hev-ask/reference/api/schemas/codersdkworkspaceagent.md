@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdkworkspaceagent"
+title: "Schemas"
+heading: "codersdk.WorkspaceAgent"
+group: "Reference"
+order: 1801
+url: "/docs/reference/api/schemas#codersdkworkspaceagent"
+anchor: "codersdkworkspaceagent"
+terms: ["codersdk","workspaceagent","schema","describing","workspace","agent","object","coder","public","version","apps","architecture","connection","timeout","seconds","created","directory","disconnected","display","environment","variables","property","expanded","first","connected","health","instance","last","latency","lifecycle","state","sources","logs","length","overflowed","name","operating","system","parent","apiversion"]
+hash: "825c83657bdbc3e758bddb875b723d61a5b33988d4555058c55a942869ede30c"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"api_version","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"apps","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"architecture","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"connection_timeout_seconds","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"created_at","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"directory","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"disconnected_at","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"display_apps","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"environment_variables","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"[any property]","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"expanded_directory","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"first_connected_at","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"health","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"id","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"instance_id","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"last_connected_at","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"latency","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"lifecycle_state","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"log_sources","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"logs_length","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"logs_overflowed","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"name","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"operating_system","chunkId":"reference/api/schemas#codersdkworkspaceagent"},{"kind":"code","literal":"parent_id","chunkId":"reference/api/schemas#codersdkworkspaceagent"}]
+sources: [{"chunkId":"reference/api/schemas#codersdkworkspaceagent","url":"/docs/reference/api/schemas#codersdkworkspaceagent","anchor":"codersdkworkspaceagent"}]
+---
+
+Schema describing the workspace agent object in the Coder SDK / public API.

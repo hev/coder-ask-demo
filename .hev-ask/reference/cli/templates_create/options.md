@@ -1,0 +1,16 @@
+---
+id: "reference/cli/templates_create#options"
+title: "templates create"
+heading: "Options"
+group: "Reference"
+order: 2437
+url: "/docs/reference/cli/templates_create#options"
+anchor: "options"
+terms: ["options","describes","deprecated","template","creation","including","restricting","access","everyone","group","supplying","terraform","variables","provisioner","tags","setting","default","failure","dormancy","thresholds","requiring","active","version","choosing","source","directory","ignoring","missing","lockfile","adding","message","private","file","variable","threshold","auto","deletion","require","ignore","cleanup"]
+hash: "6a058593d48f681c7878bb60f1121e8e3e431f08fcc9ac45890d6b918dbbe6a7"
+mode: "source-primary"
+facts: [{"kind":"flag","literal":"--private","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--variables-file","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--variable","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--var","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--provisioner-tag","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--default-ttl","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--failure-ttl","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--dormancy-threshold","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--dormancy-auto-deletion","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--require-active-version","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"-y","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--yes","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"-O","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--org","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"-d","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--directory","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--ignore-lockfile","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"-m","chunkId":"reference/cli/templates_create#options"},{"kind":"flag","literal":"--message","chunkId":"reference/cli/templates_create#options"},{"kind":"value","literal":"cleanup.This","chunkId":"reference/cli/templates_create#options"},{"kind":"value","literal":"coder.com","chunkId":"reference/cli/templates_create#options"},{"kind":"value","literal":"terraform.lock.hcl","chunkId":"reference/cli/templates_create#options"}]
+sources: [{"chunkId":"reference/cli/templates_create#options","url":"/docs/reference/cli/templates_create#options","anchor":"options"}]
+---
+
+Describes the deprecated template-creation options, including restricting access from the everyone group, supplying Terraform variables and provisioner tags, setting default/failure TTL and dormancy thresholds, requiring the active version, choosing the source directory, ignoring a missing lockfile, and adding a version message.

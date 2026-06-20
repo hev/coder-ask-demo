@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdkrbacresource"
+title: "Schemas"
+heading: "codersdk.RBACResource"
+group: "Reference"
+order: 1672
+url: "/docs/reference/api/schemas#codersdkrbacresource"
+anchor: "codersdkrbacresource"
+terms: ["codersdk","rbacresource","enumerated","string","type","coder","public","listing","allowed","values","rbac","resource","model","price","provider","seat","aibridge","interception","assign","role","audit","boundary","usage","chat","connection","crypto","debug","info","deployment","config","stats","file","group","member","idpsync","settings","inbox","notification","license","message"]
+hash: "b60106a080b7e29fb5072ba5a3040fef0298504e9668b9f7b28aaa91e87be429"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"\"*\"","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"ai_model_price","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"ai_provider","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"ai_seat","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"aibridge_interception","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"api_key","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"assign_org_role","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"assign_role","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"audit_log","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"boundary_usage","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"chat","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"connection_log","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"crypto_key","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"debug_info","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"deployment_config","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"deployment_stats","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"file","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"group","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"group_member","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"idpsync_settings","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"inbox_notification","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"license","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"notification_message","chunkId":"reference/api/schemas#codersdkrbacresource"},{"kind":"code","literal":"notification_preference","chunkId":"reference/api/schemas#codersdkrbacresource"}]
+sources: [{"chunkId":"reference/api/schemas#codersdkrbacresource","url":"/docs/reference/api/schemas#codersdkrbacresource","anchor":"codersdkrbacresource"}]
+---
+
+Enumerated string type in the Coder SDK / public API listing the allowed values for RBAC resource.

@@ -1,0 +1,16 @@
+---
+id: "ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"
+title: "GitHub Copilot"
+heading: "VS Code Copilot Extension"
+group: "Run AI Coding Agents in Coder"
+order: 865
+url: "/docs/ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"
+anchor: "vs-code-copilot-extension"
+terms: ["code","copilot","extension","explains","configuring","gateway","proxy","through","environment","variables","settings","coder","token","embedded","trusting","system","trust","store","also","covers","remote","case","runs","inside","workspace","certificate","configuration","must","done","http","https","host","8888","ctrl","json","systemcertificates","docs","github","marketplace","visualstudio"]
+hash: "3e2b0932719d1b7017ed788cdb4774e9e2ec798d83cd9458ef6dd4419a99f8b3"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"{\n    \"http.proxy\": \"https://coder:\u003cCODER_API_TOKEN\u003e@\u003cproxy-host\u003e:8888\"\n}","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"Ctrl+,","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"Cmd+,","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"HTTP: Proxy","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"https://coder:\u003cCODER_API_TOKEN\u003e@\u003cproxy-host\u003e:8888","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"settings.json","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"https://","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"http://","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"http.proxy","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"\u003cproxy-host\u003e","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"\u003cCODER_API_TOKEN\u003e","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"code","literal":"http.systemCertificates","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"value","literal":"docs.github.com","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"value","literal":"marketplace.visualstudio.com","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"},{"kind":"value","literal":"coder.coder-remote","chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension"}]
+sources: [{"chunkId":"ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension","url":"/docs/ai-coder/ai-gateway/clients/copilot#vs-code-copilot-extension","anchor":"vs-code-copilot-extension"}]
+---
+
+Explains configuring the VS Code Copilot extension to use AI Gateway Proxy through environment variables or VS Code proxy settings with the Coder token embedded, and trusting the proxy CA via the system trust store. It also covers the Coder Remote case where the extension runs inside the workspace, so proxy and certificate configuration must be done in the workspace environment.

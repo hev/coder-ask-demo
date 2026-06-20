@@ -1,0 +1,16 @@
+---
+id: "reference/api/schemas#codersdkprovisionerjob"
+title: "Schemas"
+heading: "codersdk.ProvisionerJob"
+group: "Reference"
+order: 1654
+url: "/docs/reference/api/schemas#codersdkprovisionerjob"
+anchor: "codersdkprovisionerjob"
+terms: ["codersdk","provisionerjob","schema","describing","provisioner","object","coder","public","available","workers","canceled","completed","created","error","code","file","initiator","input","logs","overflowed","metadata","organization","queue","position","size","started","status","tags","property","type","worker","name","insufficient","quota","required","template","variables","availableworkers","497f6eca","6276"]
+hash: "b9f3870b646a545096e8ae86a6b43eac0009132e09914f7720bb9042d82beaea"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"available_workers","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"canceled_at","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"completed_at","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"created_at","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"error","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"error_code","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"file_id","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"id","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"initiator_id","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"input","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"logs_overflowed","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"metadata","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"organization_id","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"queue_position","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"queue_size","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"started_at","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"status","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"tags","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"[any property]","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"type","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"worker_id","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"worker_name","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"INSUFFICIENT_QUOTA","chunkId":"reference/api/schemas#codersdkprovisionerjob"},{"kind":"code","literal":"REQUIRED_TEMPLATE_VARIABLES","chunkId":"reference/api/schemas#codersdkprovisionerjob"}]
+sources: [{"chunkId":"reference/api/schemas#codersdkprovisionerjob","url":"/docs/reference/api/schemas#codersdkprovisionerjob","anchor":"codersdkprovisionerjob"}]
+---
+
+Schema describing the provisioner job object in the Coder SDK / public API.

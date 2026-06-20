@@ -1,0 +1,16 @@
+---
+id: "reference/api/enterprise#oauth2-token-exchange"
+title: "Enterprise"
+heading: "OAuth2 token exchange"
+group: "Reference"
+order: 1269
+url: "/docs/reference/api/enterprise#oauth2-token-exchange"
+anchor: "oauth2-token-exchange"
+terms: ["oauth2","token","exchange","exchanges","authorization","code","client","credentials","refresh","access","supporting","multiple","grant","types","example","request","curl","post","http","coder","server","8080","tokens","accept","application","json","string","secret","type","expires","expiry","body","implicit","password","section","tools","ietf","samples","parameter","clientid"]
+hash: "9f223a80a0b9f89dbc7fab77679cd8427c30ed837c0af12ed49c61ffa48a7eed"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X POST http://coder-server:8080/oauth2/tokens \\\n  -H 'Accept: application/json'","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"client_id: string\nclient_secret: string\ncode: string\nrefresh_token: string\ngrant_type: authorization_code","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"{\n  \"access_token\": \"string\",\n  \"expires_in\": 0,\n  \"expiry\": \"string\",\n  \"refresh_token\": \"string\",\n  \"token_type\": \"string\"\n}","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"POST /oauth2/tokens","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"body","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"» client_id","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"» client_secret","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"» code","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"» refresh_token","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"» grant_type","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"authorization_code","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"client_credentials","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"implicit","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"password","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"code","literal":"refresh_token","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"value","literal":"section-6","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"value","literal":"tools.ietf.org","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"value","literal":"section-6.3.1","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"value","literal":"oauth2.Token","chunkId":"reference/api/enterprise#oauth2-token-exchange"},{"kind":"value","literal":"6.3.1","chunkId":"reference/api/enterprise#oauth2-token-exchange"}]
+sources: [{"chunkId":"reference/api/enterprise#oauth2-token-exchange","url":"/docs/reference/api/enterprise#oauth2-token-exchange","anchor":"oauth2-token-exchange"}]
+---
+
+Exchanges an authorization code, client credentials, or refresh token for an access token, supporting multiple grant types.

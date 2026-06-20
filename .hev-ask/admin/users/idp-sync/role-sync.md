@@ -1,0 +1,16 @@
+---
+id: "admin/users/idp-sync#role-sync"
+title: "IdP Sync"
+heading: "Role Sync"
+group: "Administration"
+order: 611
+url: "/docs/admin/users/idp-sync#role-sync"
+anchor: "role-sync"
+terms: ["role","sync","explains","configuring","oidc","provider","claims","roles","coder","including","custom","covers","dashboard","single","server","flag","configuration","notes","multiple","names","display","must","organizations","settings","show","name","json","field","mapping","null","admins","organization","admin","infra","provisioner","depending","identity","need","explicitly","request"]
+hash: "2d8b7f26c92e279b3e0ef8412abbca576abf4384303973d9a9d5035c9c3fc647"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"coder organizations settings show role-sync \\\n     --org \u003corg-name\u003e \\\n     \u003e role-sync.json","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"{\n       \"field\": \"\",\n       \"mapping\": null\n   }","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"{\n    \"field\": \"roles\",\n    \"mapping\": {\n        \"coder-admins\": [\"organization-admin\"],\n        \"infra-admins\": [\"provisioner-admin\"]\n    }\n}","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"coder organizations settings set role-sync \\\n  --org \u003corg-name\u003e \\\n  \u003c role-sync.json","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"# Depending on your identity provider configuration, you may need to explicitly request a \"roles\" scope\n   CODER_OIDC_SCOPES=openid,profile,email,offline_access,roles\n\n   # The following fields are required for role sync:\n   CODER_OIDC_USER_ROLE_FIELD=roles\n   CODER_OIDC_USER_ROLE_MAPPING='{\"TemplateAuthor\":[\"template-admin\",\"user-admin\"]}'","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"roles","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"coder-admins","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"Organization Admin","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"provisioner-admin","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"name","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"code","literal":"coder organization roles show --org=\u003cyour-org\u003e","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"flag","literal":"--oidc-user-role-field","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"value","literal":"raw.githubusercontent.com","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"value","literal":"v2.34.3","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"value","literal":"role-sync-empty.png","chunkId":"admin/users/idp-sync#role-sync"},{"kind":"value","literal":"role-sync.png","chunkId":"admin/users/idp-sync#role-sync"}]
+sources: [{"chunkId":"admin/users/idp-sync#role-sync","url":"/docs/admin/users/idp-sync#role-sync","anchor":"role-sync"}]
+---
+
+Explains configuring role sync from an OIDC provider's role claims so IdP roles map to Coder roles, including custom roles. Covers dashboard, CLI, and single-org server-flag configuration, and notes that a single IdP role can map to multiple Coder roles and that role names (not display names) must be used.

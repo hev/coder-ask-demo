@@ -1,0 +1,16 @@
+---
+id: "install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"
+title: "GCP Compute Engine"
+heading: "Launch a Coder instance from the Google Cloud Marketplace"
+group: "Install"
+order: 1017
+url: "/docs/install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"
+anchor: "launch-a-coder-instance-from-the-google-cloud-marketplace"
+terms: ["launch","coder","instance","google","cloud","marketplace","walks","through","launching","image","docker","installed","choosing","between","license","purchase","bring","keeping","default","firewall","settings","reaching","create","first","user","workspace","standard","secret","beacon","468405","workspan","public","422119","console","githubusercontent","github","start","publish","ubuntu","available"]
+hash: "a60bbbe6852f2e3a4c7b08d9a29a0250ca23b25bd6cc9123eebe19bbc69d09f1"
+mode: "agent-primary"
+facts: [{"kind":"code","literal":"e2-standard-4","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"secret-beacon-468405-p5","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"workspan-public-422119","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"22.04","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"console.cloud.google.com","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"raw.githubusercontent.com","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"v2.34.3","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"marketplace.png","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"github.com","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"launch.mp4","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"start.png","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"},{"kind":"value","literal":"workspace.png","chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace"}]
+sources: [{"chunkId":"install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace","url":"/docs/install/cloud/compute-engine#launch-a-coder-instance-from-the-google-cloud-marketplace","anchor":"launch-a-coder-instance-from-the-google-cloud-marketplace"}]
+---
+
+Walks through launching a Google Cloud Marketplace VM image with Coder and Docker pre-installed, choosing between a license-purchase or bring-your-own-license SKU, keeping default firewall and instance settings for POC use, and reaching the instance to create the first user and workspace.

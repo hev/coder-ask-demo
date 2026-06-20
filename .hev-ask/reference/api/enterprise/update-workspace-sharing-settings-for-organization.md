@@ -1,0 +1,16 @@
+---
+id: "reference/api/enterprise#update-workspace-sharing-settings-for-organization"
+title: "Enterprise"
+heading: "Update workspace sharing settings for organization"
+group: "Reference"
+order: 1296
+url: "/docs/reference/api/enterprise#update-workspace-sharing-settings-for-organization"
+anchor: "update-workspace-sharing-settings-for-organization"
+terms: ["update","workspace","sharing","settings","organization","updates","controlling","workspaces","shared","whether","disabled","example","request","curl","patch","http","coder","server","8080","organizations","content","type","application","json","accept","session","token","shareable","owners","none","true","globally","body","section","codersdk","updateworkspacesharingsettingsrequest","tools","ietf","workspacesharingsettings","code"]
+hash: "3e2239b85899408190b693e4a756818c7204c7183a385affacd9616bf2fd6077"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X PATCH http://coder-server:8080/api/v2/organizations/{organization}/settings/workspace-sharing \\\n  -H 'Content-Type: application/json' \\\n  -H 'Accept: application/json' \\\n  -H 'Coder-Session-Token: API_KEY'","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"code","literal":"{\n  \"shareable_workspace_owners\": \"none\",\n  \"sharing_disabled\": true\n}","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"code","literal":"{\n  \"shareable_workspace_owners\": \"none\",\n  \"sharing_disabled\": true,\n  \"sharing_globally_disabled\": true\n}","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"code","literal":"PATCH /api/v2/organizations/{organization}/settings/workspace-sharing","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"code","literal":"organization","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"code","literal":"body","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"value","literal":"section-6","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"value","literal":"codersdk.UpdateWorkspaceSharingSettingsRequest","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"value","literal":"tools.ietf.org","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"value","literal":"section-6.3.1","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"value","literal":"codersdk.WorkspaceSharingSettings","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"},{"kind":"value","literal":"6.3.1","chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization"}]
+sources: [{"chunkId":"reference/api/enterprise#update-workspace-sharing-settings-for-organization","url":"/docs/reference/api/enterprise#update-workspace-sharing-settings-for-organization","anchor":"update-workspace-sharing-settings-for-organization"}]
+---
+
+Updates an organization's workspace sharing settings, controlling who workspaces may be shared with and whether sharing is disabled.

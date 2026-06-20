@@ -1,0 +1,16 @@
+---
+id: "reference/api/workspaces#create-user-workspace-by-organization"
+title: "Workspaces"
+heading: "Create user workspace by organization"
+group: "Reference"
+order: 2000
+url: "/docs/reference/api/workspaces#create-user-workspace-by-organization"
+anchor: "create-user-workspace-by-organization"
+terms: ["create","user","workspace","organization","creates","within","specific","template","version","example","request","curl","post","http","coder","server","8080","organizations","members","workspaces","content","type","application","json","accept","session","token","automatic","updates","always","autostart","schedule","string","name","rich","parameter","values","value","c6d67e98","83ea"]
+hash: "5eee59966e1a2a29dbd03151935ae92b5e24e10e119f6a09bf14c76ba7795510"
+mode: "source-primary"
+facts: [{"kind":"code","literal":"# Example request using curl\ncurl -X POST http://coder-server:8080/api/v2/organizations/{organization}/members/{user}/workspaces \\\n  -H 'Content-Type: application/json' \\\n  -H 'Accept: application/json' \\\n  -H 'Coder-Session-Token: API_KEY'","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"code","literal":"{\n  \"automatic_updates\": \"always\",\n  \"autostart_schedule\": \"string\",\n  \"name\": \"string\",\n  \"rich_parameter_values\": [\n    {\n      \"name\": \"string\",\n      \"value\": \"string\"\n    }\n  ],\n  \"template_id\": \"c6d67e98-83ea-49f0-8812-e4abae2b68bc\",\n  \"template_version_id\": \"0ba39c92-1f1b-4c32-aa3e-9925d7713eb1\",\n  \"template_version_preset_id\": \"512a53a7-30da-446e-a1fc-713c630baff1\",\n  \"ttl_ms\": 0\n}","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"code","literal":"POST /api/v2/organizations/{organization}/members/{user}/workspaces","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"code","literal":"organization","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"code","literal":"user","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"code","literal":"body","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"value","literal":"section-6","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"value","literal":"codersdk.CreateWorkspaceRequest","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"value","literal":"tools.ietf.org","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"value","literal":"section-6.3.1","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"value","literal":"codersdk.Workspace","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"},{"kind":"value","literal":"6.3.1","chunkId":"reference/api/workspaces#create-user-workspace-by-organization"}]
+sources: [{"chunkId":"reference/api/workspaces#create-user-workspace-by-organization","url":"/docs/reference/api/workspaces#create-user-workspace-by-organization","anchor":"create-user-workspace-by-organization"}]
+---
+
+Creates a workspace for a user within a specific organization from a template version.
