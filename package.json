@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.10",
-    "@hevmind/ask": "^0.3.0",
+    "@hevmind/ask": "^0.3.4",
     "astro": "^5.0.0"
   },
   "devDependencies": {
